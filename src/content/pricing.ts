@@ -43,17 +43,17 @@ export const pricingTiers: PricingTier[] = [
   },
   {
     tier: 'ENTERPRISE & MANAGED',
-    tag: 'For large organisations, institutions & multi-market operations',
-    headline: 'End-to-end transformation, dedicated teams and governance.',
+    tag: 'For large organizations, institutions & multi-market operations',
+    headline: 'End-to-end modernization, dedicated teams, and structured governance.',
     features: [
-      'Comprehensive digital transformation or system modernization',
-      'Dedicated engineering squad or Offshore Development Centre (ODC)',
-      'Enterprise security, GDPR / privacy alignment & audit trails',
+      'Comprehensive platform modernization and custom system delivery',
+      'Dedicated engineering squad or Offshore Development Center (ODC)',
+      'Enterprise security controls, privacy alignment, and audit trails',
       'Multi-system ERP/CRM integration & data pipelines',
-      'Strict SLA-backed operational governance & monitoring',
+      'SLA-backed operational governance & monitoring',
       'Executive escalation paths & regular cadence reviews',
     ],
-    cta: 'Book a Consultation',
+    cta: 'Discuss Your Project',
     highlight: false,
   },
 ]
@@ -123,8 +123,8 @@ export const engagementModels = [
   },
   {
     id: '06',
-    name: 'Offshore Development Centre (ODC)',
-    desc: 'A structured, branded or virtual offshore team operating in Pakistan, serving a single client on an ongoing basis with agreed governance, security and staffing protocols.',
+    name: 'Offshore Development Center (ODC)',
+    desc: 'A structured remote engineering team dedicated to a single client on an ongoing basis with agreed governance, security, and staffing protocols.',
   },
   {
     id: '07',
@@ -143,7 +143,7 @@ export const engagementModels = [
   },
   {
     id: '10',
-    name: 'Training & Enablement Programme',
-    desc: 'Structured knowledge-transfer engagements to upskill client teams in AI tools, digital workflows, modern development practices or marketing operations.',
+    name: 'Training & Enablement Program',
+    desc: 'Structured knowledge-transfer engagements to upskill client teams in AI tools, digital workflows, modern development practices, or marketing operations.',
   },
 ]

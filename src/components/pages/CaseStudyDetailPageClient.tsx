@@ -113,19 +113,19 @@ export function CaseStudyDetailPageClient({
               </div>
             )}
 
-            {/* Verification badges */}
+            {/* Blueprint highlights */}
             <div className="flex flex-wrap items-center gap-6 pt-6 text-xs text-slate-400">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                <span className="text-slate-300 font-medium">Verified Enterprise Delivery</span>
+                <span className="text-slate-300 font-medium">Representative Architecture Blueprint</span>
               </div>
               <div className="flex items-center gap-2">
                 <TrendingUp className="w-4 h-4 text-blue-400" />
-                <span className="text-slate-300 font-medium">Production Scaled Architecture</span>
+                <span className="text-slate-300 font-medium">Scalable System Design</span>
               </div>
               <div className="flex items-center gap-2">
                 <Lock className="w-4 h-4 text-cyan-400" />
-                <span className="text-slate-300 font-medium">SOC 2 & Zero-Trust Governance</span>
+                <span className="text-slate-300 font-medium">Security &amp; Privacy by Design</span>
               </div>
             </div>
           </div>
@@ -187,7 +187,7 @@ export function CaseStudyDetailPageClient({
                       href={`/contact?subject=${encodeURIComponent(`Case Study Inquiry: ${caseStudy.title}`)}`}
                       className="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all duration-150 shadow-md shadow-blue-600/20"
                     >
-                      <span>Discuss Similar Architecture</span>
+                      <span>Discuss a Similar Project</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
@@ -207,7 +207,7 @@ export function CaseStudyDetailPageClient({
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute bottom-3 right-4 px-3 py-1 rounded-md bg-slate-950/75 backdrop-blur-md text-[11px] text-slate-300 font-mono">
-                    Verified Production Deployment
+                    Representative Architecture Blueprint
                   </div>
                 </div>
               )}
@@ -226,17 +226,17 @@ export function CaseStudyDetailPageClient({
                     </h2>
 
                     <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-normal">
-                      Pulse41 was engaged by an enterprise leadership team in the <strong className="text-slate-900 font-semibold">{caseStudy.industry.toLowerCase()}</strong> sector to architect, build, and deploy an uncompromising digital capability. Below is a structured examination of the initial business friction, our architectural blueprint, and the verified commercial outcomes achieved upon cutover.
+                      This reference architecture illustrates how Pulse41 approaches complex system engineering in the <strong className="text-slate-900 font-semibold">{caseStudy.industry.toLowerCase()}</strong> sector—covering operational bottlenecks, modular system design, and practical delivery controls.
                     </p>
 
                     <div className="p-6 rounded-2xl bg-blue-50/70 border border-blue-100 flex items-start gap-4">
                       <Sparkles className="w-5 h-5 text-blue-600 mt-1 flex-shrink-0" />
                       <div>
                         <div className="text-sm font-bold text-slate-900 mb-1">
-                          Delivery Highlights & Core Mandate
+                          Scoping &amp; Delivery Framework
                         </div>
                         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                          Delivered under strict milestone SLAs within {caseStudy.timeline || '12 weeks'}, featuring zero downtime during migration, SOC 2 alignment, and immediate operational ROI across distributed workflows.
+                          Typical engagements follow a {caseStudy.timeline || 'phased'} schedule governed by written milestones, staging verification, security reviews, and client acceptance sign-off.
                         </p>
                       </div>
                     </div>
@@ -354,7 +354,7 @@ export function CaseStudyDetailPageClient({
                     </div>
 
                     <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-4">
-                      Measurable Business Outcomes
+                      Target Operational Outcomes
                     </h2>
 
                     <p className="text-base sm:text-xl font-medium text-emerald-300 leading-relaxed mb-6">
@@ -366,21 +366,21 @@ export function CaseStudyDetailPageClient({
                       <div className="p-4 rounded-xl bg-slate-800/70 border border-slate-700/60 flex items-start gap-3.5">
                         <CheckCircle2 className="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" />
                         <span className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                          <strong className="text-white font-semibold">Immediate Throughput Elevation:</strong> Eliminating manual bottlenecks accelerated primary business cycles by over 3x within 30 days of cutover.
+                          <strong className="text-white font-semibold">Streamlined Workflow Execution:</strong> Replacing disconnected manual processes with structured APIs and automated handoffs reduces operational friction.
                         </span>
                       </div>
 
                       <div className="p-4 rounded-xl bg-slate-800/70 border border-slate-700/60 flex items-start gap-3.5">
                         <CheckCircle2 className="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" />
                         <span className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                          <strong className="text-white font-semibold">Zero-Downtime Stability:</strong> Production telemetry demonstrated 99.98% platform availability with automated health checks and failovers.
+                          <strong className="text-white font-semibold">Resilient Release Operations:</strong> Automated testing, staging validation, and rollback checklists support dependable production cutovers.
                         </span>
                       </div>
 
                       <div className="p-4 rounded-xl bg-slate-800/70 border border-slate-700/60 flex items-start gap-3.5">
                         <CheckCircle2 className="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" />
                         <span className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                          <strong className="text-white font-semibold">Reduced Operating Overhead:</strong> Streamlined automation reduced recurring administrative and reconciliation workloads by more than 40%.
+                          <strong className="text-white font-semibold">Clear Ownership &amp; Maintainability:</strong> Full documentation, clean repository handoff, and modular architecture simplify ongoing internal support.
                         </span>
                       </div>
                     </div>
@@ -424,13 +424,13 @@ export function CaseStudyDetailPageClient({
                       Deliver Similar Results for Your Enterprise
                     </h3>
                     <p className="text-sm sm:text-base text-slate-300 max-w-lg mx-auto mb-6 leading-relaxed font-normal">
-                      Schedule a confidential architecture review with Pulse41 practice leaders. We will evaluate your technical landscape and produce an actionable execution proposal.
+                      Schedule a technical discovery call with our engineering team. We will review your goals and outline a clear execution plan.
                     </p>
                     <Link
                       href={`/contact?subject=${encodeURIComponent(`Discovery Session: Similar to ${caseStudy.title}`)}`}
                       className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm transition-all duration-200 shadow-lg shadow-blue-600/30"
                     >
-                      <span>Request Architecture Discovery Session</span>
+                      <span>Start a Project</span>
                       <ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>

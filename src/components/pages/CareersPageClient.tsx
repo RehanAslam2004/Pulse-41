@@ -16,7 +16,7 @@ const defaultRoles = [
     dept: 'ENGINEERING',
     type: 'Full-Time',
     location: 'Pakistan + Remote',
-    desc: 'Architect and build robust, high-performance web applications and cloud integrations. Lead code reviews and mentor engineering peers across global client engagements.',
+    desc: 'Design and build reliable, high-performance web applications and cloud integrations. Lead code reviews and mentor engineers across global client engagements.',
   },
   {
     title: 'Applied AI & ML Systems Engineer',
@@ -231,7 +231,7 @@ export function CareersPageClient({
               DON&apos;T SEE YOUR SPECIFIC ROLE?
             </h2>
             <p style={{ fontSize: 17, color: '#8DADC8', margin: '0 0 40px', lineHeight: 1.7 }}>
-              We are constantly scouting for exceptional engineers, AI specialists, and delivery architects. Submit your portfolio for consideration.
+              We are always looking for skilled software engineers, AI specialists, and technical delivery leads. Submit your resume or portfolio for consideration.
             </p>
             <button
               type="button"

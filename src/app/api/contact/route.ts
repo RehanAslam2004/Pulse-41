@@ -19,9 +19,9 @@ export async function POST(request: Request) {
 
     const name = sanitize(body.name || '')
     const email = sanitize(body.email || '')
-    const company = sanitize(body.company || '')
-    const projectType = sanitize(body.projectType || '')
-    const budget = sanitize(body.budget || '')
+    const company = sanitize(body.company || '').slice(0, 120)
+    const projectType = sanitize(body.projectType || '').slice(0, 120)
+    const budget = sanitize(body.budget || '').slice(0, 80)
     const message = sanitize(body.message || '')
 
     // Validation checks
@@ -75,18 +75,9 @@ export async function POST(request: Request) {
       console.error('[Contact DB Connection Error]:', dbErr)
     }
 
-    console.info('[Contact Inquiry Received]:', {
-      name,
-      email,
-      company,
-      projectType,
-      budget,
-      timestamp: new Date().toISOString(),
-    })
-
     return NextResponse.json({
       success: true,
-      message: 'Inquiry received. A lead architect will contact you within 24 hours.',
+      message: 'Inquiry received. Our engineering team will review your project and follow up promptly.',
     })
   } catch (err) {
     console.error('[Contact API Error]:', err)

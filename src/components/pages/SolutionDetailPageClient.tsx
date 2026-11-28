@@ -291,14 +291,14 @@ export function SolutionDetailPageClient({
                     badge: 'IP PROTECTED',
                   },
                   {
-                    title: 'Enterprise SLAs & 24/7 Monitoring',
-                    desc: 'Guaranteed response times, uptime commitments, and proactive incident response.',
-                    badge: 'SLA BACKED',
+                    title: 'Structured Support & Monitoring',
+                    desc: 'Defined response windows, release governance, and operational monitoring scoped per SOW.',
+                    badge: 'SLA SCOPED',
                   },
                   {
-                    title: 'Security Compliance & Data Residency',
-                    desc: 'Built to conform to SOC2, ISO 27001, and international data privacy regulations.',
-                    badge: 'COMPLIANT',
+                    title: 'Security Controls & Data Residency',
+                    desc: 'Engineered with role-based access, encryption controls, and client-approved regional hosting.',
+                    badge: 'SECURITY FIRST',
                   },
                 ].map((item, i) => (
                   <div
@@ -318,9 +318,6 @@ export function SolutionDetailPageClient({
                         </p>
                       </div>
                     </div>
-                    <span className="self-start sm:self-center shrink-0 text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-[#3B82F6]/20 text-[#93C5FD] border border-[#3B82F6]/30">
-                      {item.badge}
-                    </span>
                   </div>
                 ))}
               </div>
@@ -333,8 +330,8 @@ export function SolutionDetailPageClient({
       <section className="relative pt-20 sm:pt-28 pb-10 bg-[#F8FAFC] border-b border-[#CBD5E1] overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 mb-4">
           <Reveal className="text-center max-w-2xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#3B82F6]/10 border border-[#3B82F6]/20 text-[#3B82F6] text-xs font-mono font-bold uppercase tracking-wider mb-4">
-              DEPLOYMENT &amp; INTEGRATION LIFECYCLE
+            <div className="text-xs font-bold tracking-[0.16em] text-[#2563EB] uppercase mb-3">
+              Implementation Process
             </div>
             <h2 className="text-[clamp(1.85rem,3.2vw,2.75rem)] font-extrabold text-[#1E293B] tracking-[-0.025em] mb-4 leading-tight">
               From Configuration to Enterprise Scale

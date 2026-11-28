@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Contact Us & Project Discovery | Pulse41',
     description:
-      'Reach out to Pulse41 for a complimentary architecture discovery session and transparent proposal within 24 hours.',
+      'Contact Pulse41 to discuss your software engineering, AI, cloud, or digital growth requirements and schedule a structured discovery call.',
   },
 }
 

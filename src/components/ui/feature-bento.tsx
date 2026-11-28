@@ -26,19 +26,18 @@ export const FeatureBento: React.FC<FeatureBentoProps> = ({ className = "" }) =>
 
           {/* Content */}
           <div className="relative z-10 space-y-4">
-            <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/20 rounded-full px-4 py-1.5 text-xs font-mono font-semibold tracking-wider uppercase text-blue-200 shadow-sm w-fit">
-              <span className="size-2 bg-emerald-400 rounded-full animate-pulse" />
-              10+ Global Sectors
+            <div className="text-xs font-semibold tracking-[0.16em] uppercase text-blue-300">
+              10 Core Industries
             </div>
 
             <h3 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-[1.05]">
-              Architected for
+              Built for
               <br />
               Industry Scale
             </h3>
 
             <p className="max-w-xl text-slate-200 text-sm sm:text-base leading-relaxed">
-              From high-growth SaaS and enterprise healthcare to unified digital commerce and regulated compliance platforms — purpose-built engineering across high-stakes industries.
+              From high-growth SaaS and healthcare platforms to unified digital commerce and compliance systems — dependable software engineering tailored to your sector.
             </p>
 
             {/* Sector Tags */}
@@ -69,14 +68,14 @@ export const FeatureBento: React.FC<FeatureBentoProps> = ({ className = "" }) =>
               <Cloud className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h4 className="text-4xl sm:text-5xl font-black text-white tracking-tight mb-1">
-                99.99%
+              <h4 className="text-3xl sm:text-4xl font-black text-white tracking-tight mb-1">
+                Cloud-Ready
               </h4>
               <p className="text-blue-100 font-bold text-base">
-                Cloud & Infrastructure SLA
+                Infrastructure &amp; DevOps
               </p>
               <p className="text-xs text-blue-200/80 mt-1">
-                High-availability zero unplanned downtime design
+                Automated CI/CD, observability, and resilient cloud hosting
               </p>
             </div>
           </div>
@@ -103,7 +102,7 @@ export const FeatureBento: React.FC<FeatureBentoProps> = ({ className = "" }) =>
           className="bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 rounded-3xl p-7 sm:p-8 text-white flex flex-col justify-between transition-all cursor-pointer group hover:shadow-2xl border border-slate-800 relative overflow-hidden"
         >
           <div className="flex justify-between items-start">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider bg-white/10 border border-white/15 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-blue-300">
+            <span className="text-xs font-bold uppercase tracking-[0.14em] text-blue-300">
               Sector Directory
             </span>
             <div className="size-11 bg-white/10 border border-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white group-hover:bg-blue-600 group-hover:border-blue-500 transition-all duration-300">
@@ -117,43 +116,39 @@ export const FeatureBento: React.FC<FeatureBentoProps> = ({ className = "" }) =>
               Industry Sectors
             </h4>
             <p className="text-xs sm:text-sm text-slate-400 mt-2">
-              Detailed architectures, relevant capabilities & case studies &rarr;
+              Sector capabilities, platforms &amp; blueprints &rarr;
             </p>
           </div>
         </Link>
 
-        {/* ── CARD 5: STATS CARD 2 (Bottom-Middle) — Verified Transactions ── */}
+        {/* ── CARD 5: CAPABILITY CARD (Bottom-Middle) — Security & Governance ── */}
         <div className="bg-slate-950 rounded-3xl p-7 sm:p-8 text-white flex flex-col justify-center gap-3 relative overflow-hidden group border border-slate-800/80 shadow-lg">
           <div className="absolute inset-0 bg-gradient-to-br from-blue-600/15 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-          <span className="absolute top-6 right-6 flex size-3">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-75" />
-            <span className="relative inline-flex size-3 rounded-full bg-blue-500" />
-          </span>
           <div className="relative z-10">
-            <span className="text-4xl sm:text-5xl font-black bg-gradient-to-r from-blue-200 via-blue-400 to-blue-600 bg-clip-text text-transparent tracking-tight">
-              50M+
+            <span className="text-3xl sm:text-4xl font-black bg-gradient-to-r from-blue-200 via-blue-400 to-blue-600 bg-clip-text text-transparent tracking-tight">
+              Security First
             </span>
             <p className="text-xs sm:text-sm uppercase tracking-widest text-slate-300 font-bold mt-2">
-              Verified Transactions
+              Privacy &amp; Access Controls
             </p>
             <p className="text-xs text-slate-500 mt-1">
-              Cryptographic audit logs & tamper-proof credentials
+              Role-based governance, encrypted data flows &amp; audit logs
             </p>
           </div>
         </div>
 
-        {/* ── CARD 6: STATS CARD 3 (Bottom-Right) — Delivery Commitment ── */}
+        {/* ── CARD 6: CAPABILITY CARD (Bottom-Right) — Delivery Ownership ── */}
         <div className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-3xl p-7 sm:p-8 text-white flex flex-col justify-center gap-3 relative overflow-hidden group shadow-lg hover:shadow-xl transition-all">
           <div className="absolute -bottom-10 -right-10 size-40 bg-white/15 rounded-full blur-3xl pointer-events-none" />
           <div className="relative z-10">
-            <span className="text-4xl sm:text-5xl font-black tracking-tight text-white">
-              100%
+            <span className="text-3xl sm:text-4xl font-black tracking-tight text-white">
+              Full IP
             </span>
             <p className="text-xs sm:text-sm uppercase tracking-widest text-blue-100 font-bold mt-2">
-              Delivery Commitment
+              Client Ownership
             </p>
             <p className="text-xs text-blue-200/90 mt-1">
-              Disciplined code craft with SLA-backed deliverables
+              Clean codebases, documentation &amp; milestone-based delivery
             </p>
           </div>
         </div>

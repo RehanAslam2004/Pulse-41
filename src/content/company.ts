@@ -1,19 +1,67 @@
 /* ── Pulse41 Corporate Content — Source of Truth ───────────────────── */
-/* From: P41-COR-CP-002 Global Corporate Profile V2.0               */
-/* Version 2.0 | September 2026 | International Capability Statement */
+/* Standardized American English, verified operational scope, and       */
+/* gated legal / payment configuration for pre-LLC & processor review.  */
+
+export type PaymentCardNetwork = 'visa' | 'mastercard' | 'amex' | 'discover'
 
 export const company = {
   name: 'Pulse41',
   legalName: 'Pulse41',
   tagline: 'TECH. THINK. THRIVE.',
-  edition: 'US and European Market Edition',
-  version: '2.0 (September 2026)',
-  hq: 'Pakistan + Remote',
+  edition: 'US & International Market Edition',
+  version: '2.1',
+  hq: 'Remote-First Delivery | Serving US, EU, UK & International Markets',
   email: 'contact@pulse41.com',
   website: 'https://pulse41.com',
 
-  // Page 2: Executive Profile
-  primaryRole: 'Technology delivery, product engineering and digital-growth partner',
+  /**
+   * Legal & payment configuration.
+   * Keep registeredAddress, governingLaw, and enabledCardNetworks empty until
+   * LLC formation, legal counsel sign-off, and merchant processor approval are active.
+   */
+  legalConfig: {
+    entityDisplayName: 'Pulse41',
+    contactEmail: 'contact@pulse41.com',
+    contactPath: '/contact',
+    lastUpdated: 'November 2026',
+    registeredAddress: '' as string,
+    governingLaw: '' as string,
+  },
+
+  paymentMethods: {
+    billingSummary: 'Invoice & Bank Transfer (per signed Statement of Work)',
+    /** Populate only after merchant processor approval and active card network enablement. */
+    enabledCardNetworks: [] as PaymentCardNetwork[],
+  },
+
+  /**
+   * Canonical 4-pillar service taxonomy shared across Homepage, Navigation, Services, and Footer.
+   */
+  coreServicePillars: [
+    {
+      label: 'Software Engineering',
+      href: '/services/software-engineering',
+      shortDesc: 'Custom web applications, SaaS platforms, portals, and enterprise integrations.',
+    },
+    {
+      label: 'AI & Automation',
+      href: '/ai-solutions',
+      shortDesc: 'Governed AI assistants, document processing, and workflow automation.',
+    },
+    {
+      label: 'Cloud & Cybersecurity',
+      href: '/services/cloud-devops',
+      shortDesc: 'Cloud architecture, CI/CD reliability, security controls, and managed operations.',
+    },
+    {
+      label: 'Digital Growth',
+      href: '/services/digital-marketing',
+      shortDesc: 'Technical SEO, analytics, conversion optimization, and demand generation.',
+    },
+  ],
+
+  // Executive Profile
+  primaryRole: 'Software engineering, applied AI, cloud, and digital technology partner',
   priorityMarkets: ['United States', 'European Union', 'United Kingdom', 'Selected international markets'],
   clientSegments: [
     'SMEs',
@@ -23,69 +71,69 @@ export const company = {
     'Public and social-impact organizations',
   ],
   deliveryModels: [
-    'Projects',
+    'Fixed-scope projects',
     'Retainers',
     'Dedicated teams',
     'Staff augmentation',
     'Managed services',
     'White-label delivery',
-    'Offshore development centre (ODC)',
+    'Offshore development center (ODC)',
     'Joint delivery',
     'Build-operate-transfer (BOT)',
-    'Training programmes',
+    'Training programs',
   ],
   differentiator:
-    'One accountable portfolio connecting technology delivery with market visibility, customer acquisition and measurable growth.',
+    'One accountable team connecting software engineering, applied AI, cloud operations, and measurable digital growth.',
 
   overview:
-    'Pulse41 is a technology and digital-growth partner helping organizations design, build, modernize and market digital products and services. The company combines software engineering, artificial intelligence, automation, cloud, cybersecurity, data, managed delivery and digital marketing in one governed service portfolio.',
+    'Pulse41 is an international technology partner helping organizations design, build, modernize, and grow digital products. We combine software engineering, AI and automation, cloud and cybersecurity, data systems, and digital marketing under one structured delivery model.',
 
   offshorePositioning:
-    'For clients in the United States and Europe, Pulse41 is positioned as an offshore and partner-ready delivery organization: commercially flexible, documentation-led and capable of working directly with end clients or behind consulting firms, agencies and technology partners through white-label arrangements.',
+    'For clients in the United States, United Kingdom, and Europe, Pulse41 provides documentation-led remote delivery—working directly with internal leadership teams or behind agencies and consultancies through white-label partnerships.',
 
   purpose:
-    'This profile presents the complete service and productized-solution portfolio available for international marketing. Individual engagements remain subject to discovery, due diligence, scope, data and security requirements, resource confirmation and a signed Statement of Work.',
+    'This site outlines Pulse41’s service practices and configurable solution packages. Every engagement is scoped through discovery and established only via an approved proposal, master agreement, and signed Statement of Work (SOW).',
 
-  // Page 3: Company Positioning
+  // Company Positioning
   vision:
-    'To become a trusted international technology and digital-growth partner known for practical innovation, responsible AI, dependable delivery and measurable commercial outcomes.',
+    'To be a dependable international technology partner recognized for disciplined software engineering, responsible AI, and clear commercial execution.',
 
   mission:
-    'To convert business challenges into secure digital products, intelligent workflows, scalable platforms and evidence-led growth programmes through disciplined engineering and transparent collaboration.',
+    'To turn complex operational challenges into reliable software products, practical automation, secure cloud platforms, and measurable digital growth.',
 
   brandPromise:
-    'Pulse41 connects technology capability with commercial momentum — from product strategy and engineering to launch, visibility, customer acquisition and ongoing optimization.',
+    'Pulse41 bridges engineering execution and business outcomes—from architecture and build to deployment, security, and ongoing support.',
 
   operatingPrinciples: [
     {
       principle: 'Business first',
       whatItMeans:
-        'Technology and marketing decisions begin with the client problem, customer, economics and expected outcome.',
+        'Engineering and digital decisions start with the business objective, user workflow, and operational economics.',
     },
     {
       principle: 'Documented delivery',
       whatItMeans:
-        'Scope, responsibilities, acceptance, risks, changes and decisions are recorded and controlled.',
+        'Scope, milestones, acceptance criteria, risks, and change requests are documented and agreed upon in writing.',
     },
     {
       principle: 'Responsible AI',
       whatItMeans:
-        'AI is proportionate to the use case, governed, monitored and subject to human approval where material.',
+        'AI systems are scoped to real workflows with access controls, evaluation checks, and human review for material actions.',
     },
     {
       principle: 'Security and privacy by design',
       whatItMeans:
-        'Access, data, infrastructure and third-party services are considered throughout delivery.',
+        'Access governance, data minimization, encryption, and third-party risk are addressed from architecture through release.',
     },
     {
       principle: 'Measurable performance',
       whatItMeans:
-        'Engineering, operations and marketing use agreed KPIs rather than activity claims alone.',
+        'Delivery, operations, and growth programs are tracked against defined KPIs rather than vanity activity metrics.',
     },
     {
       principle: 'Partner-ready execution',
       whatItMeans:
-        'Pulse41 supports direct, offshore, joint-delivery and white-label models with defined authority and accountability.',
+        'We support direct, dedicated-team, joint-delivery, and white-label engagements with clear accountability.',
     },
   ],
 
@@ -96,55 +144,54 @@ export const company = {
     }))
   },
 
-  // Page 14: US & European Market Delivery Standards
+  // US & European Market Delivery Standards
   marketDeliveryStandards: [
     {
       requirement: 'Privacy and data protection',
       response:
-        'Data mapping, least privilege, retention controls, consent-aware marketing, GDPR and applicable US state privacy-readiness support.',
+        'Data mapping, least-privilege access, retention controls, and readiness support for GDPR, UK GDPR, and applicable US state privacy frameworks.',
     },
     {
-      requirement: 'Security expectations',
+      requirement: 'Security engineering',
       response:
-        'Secure SDLC, access control, secrets management, logging, vulnerability management and evidence-based review.',
+        'Secure SDLC practices, role-based access control, secrets management, dependency scanning, and structured release reviews.',
     },
     {
       requirement: 'Accessibility',
       response:
-        'WCAG-aware design and testing for customer-facing websites, portals and documents where included in scope.',
+        'WCAG-aware interface design and testing for public websites, portals, and web applications where included in scope.',
     },
     {
       requirement: 'Commercial clarity',
       response:
-        'Defined SOW, milestones, acceptance criteria, change control, IP, confidentiality, third-party costs and support boundaries.',
+        'Defined SOW, milestones, acceptance criteria, change control, IP assignment terms, confidentiality, and support boundaries.',
     },
     {
-      requirement: 'Time-zone coverage',
+      requirement: 'Time-zone alignment',
       response:
-        'Agreed overlap windows, delivery cadence, escalation contacts and service hours based on the engagement model.',
+        'Structured working overlap windows for US, UK, and European teams with documented sprint updates and escalation paths.',
     },
     {
       requirement: 'Localization',
       response:
-        'Market-specific language, content, search intent, currency, tax and regulatory configuration subject to qualified review.',
+        'Market-specific copy, currency, tax, and regional workflow configuration subject to qualified client review.',
     },
     {
       requirement: 'Data residency and hosting',
       response:
-        'Client-approved hosting architecture, regions, subprocessors, backups and transfer controls.',
+        'Client-approved cloud hosting regions, sub-processor transparency, backup policies, and access controls.',
     },
     {
-      requirement: 'Marketing compliance',
+      requirement: 'Marketing governance',
       response:
-        'Consent, unsubscribe, cookies, claims, platform rules and campaign approvals incorporated into operating procedures.',
+        'Consent-aware analytics, unsubscribe handling, cookie controls, and transparent campaign approval workflows.',
     },
   ],
 
-  // Important Boundaries (Pages 2, 9, 11, 14, 17)
   legalBoundaries: [
-    'Pulse41 does not guarantee search rankings, platform approval, viral reach or fixed advertising outcomes.',
-    'Pulse41 may support readiness, technical controls, evidence and operational implementation. Legal advice, regulated certification, formal audits and specialist penetration testing are provided only by appropriately qualified parties where required.',
-    'Product names describe configurable solution packages. Availability, maturity, integrations, hosting, pricing and implementation scope must be confirmed for each client engagement.',
-    'All engagements are established only through an approved proposal, agreement and signed Statement of Work (SOW).',
+    'Pulse41 does not guarantee search engine rankings, third-party platform approvals, viral reach, or fixed advertising outcomes.',
+    'Pulse41 supports technical security controls, documentation, and readiness activities. Formal legal advice, statutory audits, regulated certifications, and licensed penetration testing are conducted by appropriately qualified independent parties where required.',
+    'Solution names represent configurable implementation packages. Final scope, integrations, hosting, timeline, and pricing are confirmed per client engagement.',
+    'All commercial commitments are established exclusively through a mutually executed agreement and signed Statement of Work (SOW).',
   ],
 }

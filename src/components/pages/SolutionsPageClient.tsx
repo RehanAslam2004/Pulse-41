@@ -54,7 +54,7 @@ const platformMetadata: Record<
   'pulse-contact': {
     category: 'cx',
     categoryLabel: 'Customer experience',
-    tags: ['Contact centre', 'Workforce management'],
+    tags: ['Contact center', 'Workforce management'],
     icon: Headphones,
   },
   'pulse-doc-ai': {
@@ -604,7 +604,7 @@ export function SolutionsPageClient({ solutionsData }: { solutionsData?: Solutio
                   href="/contact?subject=Architecture%20Discussion%3A%20AI%20Customer%20Experience%20Suite"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-200 border border-slate-700 font-semibold text-xs transition-all"
                 >
-                  Discuss architecture →
+                  Discuss this solution →
                 </Link>
               </div>
             </div>

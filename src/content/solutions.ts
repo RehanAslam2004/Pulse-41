@@ -46,7 +46,7 @@ export const solutions: Solution[] = [
   },
   {
     num: '02',
-    title: 'Omnichannel Contact Centre Platform',
+    title: 'Omnichannel Contact Center Platform',
     productName: 'PulseContact',
     slug: 'pulse-contact',
     tagline: 'Unified voice, messaging, CRM routing and workforce QA controls.',
@@ -257,7 +257,7 @@ export const solutions: Solution[] = [
       'Automated secrets management & key rotation',
       'Just-in-time access provisioning & approvals',
       'Continuous session security & anomaly detection',
-      'Immutable audit logs aligned with SOC 2 and ISO 27001',
+      'Immutable audit logs structured for security reviews and compliance evidence',
     ],
     capabilities: [
       'Enforce zero-trust principles across all corporate tools',

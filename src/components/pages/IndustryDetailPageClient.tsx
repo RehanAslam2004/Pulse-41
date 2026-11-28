@@ -133,7 +133,7 @@ export function IndustryDetailPageClient({
                   href={`/contact?subject=${encodeURIComponent(`Industry Inquiry: ${industry.name}`)}`}
                   className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-bold text-sm text-white bg-[#3B82F6] hover:bg-[#2563EB] transition-all duration-200 shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 text-decoration-none"
                 >
-                  <span>Consult Domain Architect</span>
+                  <span>Start a Project</span>
                   <span className="text-base">→</span>
                 </Link>
                 <Link
@@ -426,7 +426,7 @@ export function IndustryDetailPageClient({
                 </div>
 
                 <h2 className="text-[clamp(2rem,4vw,3.25rem)] font-extrabold text-white tracking-[-0.03em] mb-6 leading-tight max-w-2xl mx-auto">
-                  Architecting for {industry.name}?
+                  Building for {industry.name}?
                 </h2>
 
                 <p className="text-base sm:text-lg text-[#CBD5E1] max-w-xl mx-auto mb-10 leading-relaxed">
@@ -438,7 +438,7 @@ export function IndustryDetailPageClient({
                     href={`/contact?subject=${encodeURIComponent(`Sector Inquiry: ${industry.name}`)}`}
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-bold text-white bg-[#3B82F6] hover:bg-[#2563EB] transition-all duration-200 shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 text-sm tracking-wide text-decoration-none"
                   >
-                    <span>Consult Domain Architect</span>
+                    <span>Start a Project</span>
                     <span className="text-base">→</span>
                   </Link>
                   <Link

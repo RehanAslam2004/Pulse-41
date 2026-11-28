@@ -480,8 +480,8 @@ export function Navbar() {
                 transition: 'all 0.2s ease',
               }}
             >
-              <span className="p41-cta-full">Consult an Architect</span>
-              <span className="p41-cta-short">Consult</span>
+              <span className="p41-cta-full">Start a Project</span>
+              <span className="p41-cta-short">Start</span>
               <ArrowRight size={14} />
             </Link>
 
@@ -584,7 +584,7 @@ export function Navbar() {
                           margin: '0 0 24px',
                         }}
                       >
-                        End-to-end software engineering, applied AI, platform architecture, and cybersecurity built to scale across global markets.
+                        End-to-end software development, applied AI, cloud platforms, and cybersecurity built to scale across global markets.
                       </p>
                       <Link
                         href="/services"
@@ -1040,7 +1040,7 @@ export function Navbar() {
                             <ArrowRight size={13} className="opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
                           </div>
                           <div style={{ fontSize: 13, color: '#64748B', lineHeight: 1.45 }}>
-                            PCI-DSS compliant architectures, ledger engines, and payment orchestrations
+                            Secure fintech platforms, ledger engines, and payment integrations
                           </div>
                         </Link>
 
@@ -1285,11 +1285,11 @@ export function Navbar() {
                           style={{ textDecoration: 'none', display: 'block' }}
                         >
                           <div style={{ fontSize: 15, fontWeight: 700, color: '#2563EB', marginBottom: 3, display: 'flex', alignItems: 'center', gap: 6 }}>
-                            Privacy Policy
+                            Privacy &amp; Cookie Policies
                             <ArrowRight size={13} className="opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
                           </div>
                           <div style={{ fontSize: 13, color: '#64748B', lineHeight: 1.45 }}>
-                            Enterprise data safeguards, NDA adherence, and GDPR governance
+                            Data collection, retention, cookies, and B2B data processing terms
                           </div>
                         </Link>
 
@@ -1300,11 +1300,26 @@ export function Navbar() {
                           style={{ textDecoration: 'none', display: 'block' }}
                         >
                           <div style={{ fontSize: 15, fontWeight: 700, color: '#2563EB', marginBottom: 3, display: 'flex', alignItems: 'center', gap: 6 }}>
-                            Terms & Conditions
+                            Terms, Refunds &amp; Governance
                             <ArrowRight size={13} className="opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
                           </div>
                           <div style={{ fontSize: 13, color: '#64748B', lineHeight: 1.45 }}>
-                            Service terms, statements of work, and 100% IP transfer on payment
+                            Terms of service, SOW IP ownership, refund rules, and acceptable use
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/refund-policy"
+                          onClick={() => setActiveDropdown(null)}
+                          className="group"
+                          style={{ textDecoration: 'none', display: 'block' }}
+                        >
+                          <div style={{ fontSize: 15, fontWeight: 700, color: '#2563EB', marginBottom: 3, display: 'flex', alignItems: 'center', gap: 6 }}>
+                            Refund &amp; Cancellation Policy
+                            <ArrowRight size={13} className="opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                          </div>
+                          <div style={{ fontSize: 13, color: '#64748B', lineHeight: 1.45 }}>
+                            Clear cancellation and refund rules across projects, retainers, and consulting
                           </div>
                         </Link>
                       </div>
@@ -1706,7 +1721,42 @@ export function Navbar() {
                     onClick={() => setMobileMenuOpen(false)}
                     style={{ fontSize: 13, color: '#475569', textDecoration: 'none' }}
                   >
-                    Terms & Conditions
+                    Terms &amp; Conditions
+                  </Link>
+                  <Link
+                    href="/cookies"
+                    onClick={() => setMobileMenuOpen(false)}
+                    style={{ fontSize: 13, color: '#475569', textDecoration: 'none' }}
+                  >
+                    Cookie Policy
+                  </Link>
+                  <Link
+                    href="/refund-policy"
+                    onClick={() => setMobileMenuOpen(false)}
+                    style={{ fontSize: 13, color: '#475569', textDecoration: 'none' }}
+                  >
+                    Refund &amp; Cancellation Policy
+                  </Link>
+                  <Link
+                    href="/acceptable-use"
+                    onClick={() => setMobileMenuOpen(false)}
+                    style={{ fontSize: 13, color: '#475569', textDecoration: 'none' }}
+                  >
+                    Acceptable Use Policy
+                  </Link>
+                  <Link
+                    href="/accessibility"
+                    onClick={() => setMobileMenuOpen(false)}
+                    style={{ fontSize: 13, color: '#475569', textDecoration: 'none' }}
+                  >
+                    Accessibility Statement
+                  </Link>
+                  <Link
+                    href="/dpa"
+                    onClick={() => setMobileMenuOpen(false)}
+                    style={{ fontSize: 13, color: '#475569', textDecoration: 'none' }}
+                  >
+                    Data Processing Agreement (DPA)
                   </Link>
                 </div>
               )}
@@ -1777,7 +1827,7 @@ export function Navbar() {
                   fontWeight: 600,
                 }}
               >
-                Consult an Architect →
+                Start a Project →
               </Link>
             </div>
           </div>

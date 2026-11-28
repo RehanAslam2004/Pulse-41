@@ -22,6 +22,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/contact',
     '/privacy',
     '/terms',
+    '/cookies',
+    '/refund-policy',
+    '/acceptable-use',
+    '/accessibility',
+    '/dpa',
   ]
 
   const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({

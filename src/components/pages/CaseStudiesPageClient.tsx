@@ -3,7 +3,6 @@
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
 import { Reveal } from '@/components/motion/Reveal'
-import { TestimonialCarousel } from '@/components/sections/TestimonialCarousel'
 import {
   ArrowRight,
   ShieldCheck,
@@ -32,10 +31,10 @@ const FILTERS: { id: Filter; label: string }[] = [
 ]
 
 const PROOF_METRICS = [
-  { value: '100+', label: 'Production Deployments', desc: 'Across 12 enterprise sectors' },
-  { value: '99.9%', label: 'Delivery On-Time Rate', desc: 'Guaranteed milestone SLAs' },
-  { value: '14+', label: 'Global Markets Scaled', desc: 'Compliant cross-border ops' },
-  { value: 'Zero', label: 'Critical Security Breaches', desc: 'SOC 2 & zero-trust posture' },
+  { value: '9 Stages', label: 'Documented Lifecycle', desc: 'Discover through ongoing support' },
+  { value: 'SOW', label: 'Defined Milestones', desc: 'Written scope and acceptance gates' },
+  { value: 'US / EU / UK', label: 'Time-Zone Overlap', desc: 'Structured remote collaboration' },
+  { value: 'Full IP', label: 'Client Ownership', desc: 'Assigned upon final payment' },
 ]
 
 export function CaseStudiesPageClient({ caseStudies }: { caseStudies?: CaseStudyItem[] } = {}) {
@@ -74,16 +73,16 @@ export function CaseStudiesPageClient({ caseStudies }: { caseStudies?: CaseStudy
           <Reveal>
             <div className="max-w-4xl">
               <span className="text-xs font-bold text-blue-400 tracking-[0.2em] uppercase block mb-4">
-                Client Case Studies & Engineering Blueprints
+                Representative Architecture Blueprints
               </span>
               <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-[1.05]">
                 FROM CHALLENGE TO <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-white">
-                  MEASURABLE IMPACT.
+                  PRACTICAL DELIVERY.
                 </span>
               </h1>
               <p className="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl font-normal mb-10">
-                Explore how disciplined engineering, practical AI, and UX design converge to solve mission-critical operational challenges for ambitious enterprises.
+                Review our representative reference architectures showing how Pulse41 approaches software engineering, applied AI, and platform modernization across core sectors.
               </p>
             </div>
           </Reveal>
@@ -379,27 +378,6 @@ export function CaseStudiesPageClient({ caseStudies }: { caseStudies?: CaseStudy
         </div>
       </section>
 
-      {/* Client Testimonials Section */}
-      <section className="py-20 bg-slate-50 border-t border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal style={{ textAlign: 'center', marginBottom: 56 }}>
-            <span className="text-xs font-bold text-blue-600 uppercase tracking-widest block mb-2">
-              CLIENT TESTIMONIALS
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-              What Clients Value in Our Delivery
-            </h2>
-            <p className="text-base text-slate-600 max-w-xl mx-auto font-normal">
-              Direct reviews from engineering directors, CTOs, and founders across enterprise software and AI implementations.
-            </p>
-          </Reveal>
-
-          <Reveal type="scale">
-            <TestimonialCarousel />
-          </Reveal>
-        </div>
-      </section>
-
       {/* Project Kickoff CTA */}
       <section className="py-20 bg-gradient-to-br from-slate-950 via-[#0B132B] to-slate-950 text-white relative overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full blur-[160px] opacity-20 pointer-events-none bg-blue-600" />
@@ -419,7 +397,7 @@ export function CaseStudiesPageClient({ caseStudies }: { caseStudies?: CaseStudy
             </h2>
 
             <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mb-8 font-normal leading-relaxed">
-              Tell us about your technical requirements. Our principal architects will review your legacy constraints and propose a structured delivery blueprint.
+              Tell us about your technical requirements. Our engineering team will review your goals and propose a clear delivery plan.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
@@ -427,7 +405,7 @@ export function CaseStudiesPageClient({ caseStudies }: { caseStudies?: CaseStudy
                 href="/contact"
                 className="px-8 py-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition-all duration-200 shadow-xl shadow-blue-600/30 inline-flex items-center gap-2"
               >
-                <span>Schedule an Architecture Review</span>
+                <span>Start a Project</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
 

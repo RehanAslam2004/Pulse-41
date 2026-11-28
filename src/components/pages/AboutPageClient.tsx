@@ -5,39 +5,33 @@ import { C } from '@/lib/design/tokens'
 import { Reveal } from '@/components/motion/Reveal'
 import { company } from '@/content/company'
 import { ImageAutoSlider } from '@/components/ui/image-auto-slider'
-import { TestimonialCarousel } from '@/components/sections/TestimonialCarousel'
 import { CheckCircle2, ArrowRight } from 'lucide-react'
 
-const team = [
+const deliveryPractices = [
   {
-    name: 'Rehan & Leadership Team',
-    role: 'Executive Leadership & Direction',
-    bio: 'Guiding Pulse41 strategy and execution across enterprise software, AI integration, and global delivery.',
-    img: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop',
+    name: 'Software & Product Engineering',
+    role: 'Web, Mobile & SaaS Platforms',
+    bio: 'Architects and full-stack engineers building custom applications, APIs, portals, and enterprise integrations.',
   },
   {
-    name: 'Engineering Practice Lead',
-    role: 'Head of Software & Architecture',
-    bio: 'Directs cloud architecture, development standards, API integration and technical quality assurance.',
-    img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop',
+    name: 'Applied AI & Automation',
+    role: 'RAG, Copilots & Workflows',
+    bio: 'Specialists designing governed AI assistants, document intelligence pipelines, and workflow orchestration.',
   },
   {
-    name: 'AI & Data Lead',
-    role: 'Head of Applied AI & Automation',
-    bio: 'Drives practical generative AI implementation, RAG knowledge systems and workflow orchestration.',
-    img: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop',
+    name: 'Cloud & Security Engineering',
+    role: 'DevOps, Reliability & Controls',
+    bio: 'Platform engineers managing cloud infrastructure, CI/CD release gates, access controls, and observability.',
   },
   {
-    name: 'Product Experience Lead',
-    role: 'Head of Design & UX Systems',
-    bio: 'Oversees design systems, responsive interfaces, user accessibility and commercial product conversion.',
-    img: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop',
+    name: 'Product Design & UX',
+    role: 'Design Systems & Accessibility',
+    bio: 'Designers building responsive interfaces, reusable component systems, and WCAG-aware customer journeys.',
   },
   {
-    name: 'Client Engagement Lead',
-    role: 'Director of Delivery & Client Success',
-    bio: 'Ensures structured delivery, transparent milestones, SLA adherence and long-term client enablement.',
-    img: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&h=400&fit=crop',
+    name: 'Delivery & Client Governance',
+    role: 'SOWs, QA & Milestone Control',
+    bio: 'Delivery leads coordinating sprint cadence, acceptance criteria, documentation, and transparent reporting.',
   },
 ]
 
@@ -85,7 +79,7 @@ export function AboutPageClient() {
                 href="/contact"
                 className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-sm shadow-md shadow-[#2563EB]/25 hover:shadow-lg transition-all"
               >
-                <span>Consult an Architect</span>
+                <span>Start a Project</span>
                 <ArrowRight size={16} />
               </Link>
 
@@ -199,7 +193,7 @@ export function AboutPageClient() {
                     Converting Challenges into Scalable Platforms
                   </h3>
                   <p className="text-base text-slate-300 leading-relaxed font-normal">
-                    To convert business challenges into secure digital products, intelligent workflows, scalable platforms, and evidence-led growth programmes through disciplined engineering and transparent collaboration.
+                    To turn complex business challenges into reliable software products, practical automation, scalable cloud platforms, and measurable growth programs through disciplined engineering.
                   </p>
                 </div>
               </div>
@@ -269,73 +263,44 @@ export function AboutPageClient() {
         </div>
       </section>
 
-      {/* ── 6. THE TEAM POWERING DELIVERY (PRACTICE LEADERSHIP) ─────────── */}
+      {/* ── 6. PRACTICE STRUCTURE POWERING DELIVERY ──────────────────────── */}
       <section className="py-24 sm:py-28 px-4 sm:px-8 bg-[#F8FAFC] border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto">
           <Reveal className="mb-14">
             <div className="text-xs font-bold tracking-[0.2em] text-[#2563EB] uppercase mb-3">
-              PRACTICE LEADERSHIP
+              DELIVERY STRUCTURE
             </div>
             <h2 className="text-[clamp(2rem,3.2vw,2.75rem)] font-extrabold text-[#0F172A] tracking-[-0.025em] mb-2 leading-tight">
-              The Team Powering Delivery
+              Specialized Practices Behind Every Engagement
             </h2>
             <p className="text-base text-[#64748B]">
-              Principal architects, practice directors, and delivery leads orchestrating each engagement.
+              Cross-functional engineering, AI, cloud, design, and delivery leads organized around clear project milestones.
             </p>
           </Reveal>
 
-          {/* 5-Column Grid with Uniform Height & Fixed Aspect Ratios */}
+          {/* 5-Column Grid preserving exact layout */}
           <Reveal type="stagger" className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 sm:gap-6">
-            {team.map((m, i) => (
+            {deliveryPractices.map((m, i) => (
               <div
                 key={i}
                 className="group flex flex-col justify-between bg-white rounded-2xl overflow-hidden border border-[#E2E8F0] shadow-sm hover:shadow-lg hover:border-[#3B82F6]/40 transition-all duration-300"
               >
-                <div>
-                  <div className="h-56 sm:h-52 w-full overflow-hidden bg-slate-100 relative">
-                    <img
-                      src={m.img}
-                      alt={m.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="p-6">
+                  <div className="text-xs font-bold text-[#2563EB] tracking-[0.14em] uppercase mb-3">
+                    0{i + 1}
                   </div>
-
-                  <div className="p-5">
-                    <h3 className="font-bold text-sm text-[#0F172A] mb-1 leading-snug">
-                      {m.name}
-                    </h3>
-                    <div className="text-xs font-semibold text-[#2563EB] mb-3 leading-tight">
-                      {m.role}
-                    </div>
-                    <p className="text-xs text-[#64748B] leading-relaxed">
-                      {m.bio}
-                    </p>
+                  <h3 className="font-bold text-sm text-[#0F172A] mb-1 leading-snug">
+                    {m.name}
+                  </h3>
+                  <div className="text-xs font-semibold text-[#2563EB] mb-3 leading-tight">
+                    {m.role}
                   </div>
+                  <p className="text-xs text-[#64748B] leading-relaxed">
+                    {m.bio}
+                  </p>
                 </div>
               </div>
             ))}
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ── 7. CLIENT TESTIMONIALS (FROM CASE STUDY PAGE) ───────────────── */}
-      <section className="py-24 sm:py-28 px-4 sm:px-8 bg-white border-b border-[#E2E8F0]">
-        <div className="max-w-7xl mx-auto">
-          <Reveal className="text-center max-w-2xl mx-auto mb-14">
-            <div className="text-xs font-bold tracking-[0.2em] text-[#2563EB] uppercase mb-3">
-              CLIENT TESTIMONIALS
-            </div>
-            <h2 className="text-[clamp(2rem,3.2vw,2.75rem)] font-extrabold text-[#0F172A] tracking-[-0.03em] mb-3 leading-tight">
-              What Clients Value in Our Delivery
-            </h2>
-            <p className="text-sm sm:text-base text-[#64748B]">
-              Representative client reviews across enterprise software, applied AI, and global technology partnerships.
-            </p>
-          </Reveal>
-
-          <Reveal type="scale">
-            <TestimonialCarousel />
           </Reveal>
         </div>
       </section>

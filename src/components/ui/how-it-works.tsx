@@ -129,7 +129,7 @@ export const defaultDeploymentSteps: Step[] = [
     colorTheme: "navy",
   },
   {
-    title: "Model & Architect",
+    title: "Technical Design",
     description: "Design retrieval pipelines, test embeddings, and build agentic workflows.",
     colorTheme: "sky",
   },

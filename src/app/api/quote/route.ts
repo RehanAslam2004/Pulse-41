@@ -8,13 +8,13 @@ function sanitize(str: string): string {
 export async function POST(request: Request) {
   try {
     const body = await request.json()
-    const name = sanitize(body.name || '')
-    const email = sanitize(body.email || '')
-    const company = sanitize(body.company || '')
-    const tier = sanitize(body.tier || '')
-    const projectScope = sanitize(body.projectScope || '')
-    const budget = sanitize(body.budget || '')
-    const message = sanitize(body.message || '')
+    const name = sanitize(body.name || '').slice(0, 100)
+    const email = sanitize(body.email || '').slice(0, 150)
+    const company = sanitize(body.company || '').slice(0, 120)
+    const tier = sanitize(body.tier || '').slice(0, 80)
+    const projectScope = sanitize(body.projectScope || '').slice(0, 150)
+    const budget = sanitize(body.budget || '').slice(0, 80)
+    const message = sanitize(body.message || '').slice(0, 3000)
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     if (!email || !emailRegex.test(email)) {

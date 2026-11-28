@@ -8,8 +8,8 @@ function sanitize(str: string): string {
 export async function POST(request: Request) {
   try {
     const body = await request.json()
-    const email = sanitize(body.email || '')
-    const source = sanitize(body.source || 'website')
+    const email = sanitize(body.email || '').slice(0, 150)
+    const source = sanitize(body.source || 'website').slice(0, 80)
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     if (!email || !emailRegex.test(email) || email.length > 150) {

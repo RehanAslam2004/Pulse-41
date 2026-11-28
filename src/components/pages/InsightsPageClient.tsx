@@ -495,7 +495,7 @@ export function InsightsPageClient({ blogPosts }: { blogPosts?: BlogPostItem[] }
             </h2>
 
             <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mb-8 font-normal leading-relaxed">
-              Delivered monthly to 12,000+ technology leaders. Practical architectural deep-dives, benchmark research, and strategic engineering analysis. Zero fluff.
+              Delivered monthly. Practical engineering deep-dives, applied AI guides, and software delivery notes. Zero fluff.
             </p>
 
             {newsletterStatus === 'success' ? (

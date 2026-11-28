@@ -8,7 +8,7 @@ import { budgetRanges } from '@/content/pricing'
 const projectTypes = [
   'Applied AI & Intelligent Automation',
   'Custom Software & Web Engineering',
-  'Enterprise SaaS / Platform Architecture',
+  'Enterprise SaaS & Custom Platform',
   'Mobile Application Development',
   'Cloud, DevOps & Infrastructure',
   'Cybersecurity & Trust Assessment',
@@ -122,7 +122,7 @@ export function ContactPageClient() {
                 <span style={{ color: C.lightBlue }}>meaningful.</span>
               </h1>
               <p style={{ fontSize: 17, color: '#8DADC8', lineHeight: 1.75, margin: '0 0 40px', maxWidth: 420 }}>
-                Tell us about your challenge — our solution architects will review your requirements and respond within one business day with clear, practical guidance.
+                Tell us about your goals — our engineering team will review your requirements and respond within one business day with clear, practical next steps.
               </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 {[
@@ -221,7 +221,7 @@ export function ContactPageClient() {
                   </div>
                   <h3 style={{ fontSize: 22, fontWeight: 800, color: C.navy, margin: '0 0 12px' }}>Inquiry Submitted.</h3>
                   <p style={{ fontSize: 15, color: C.textMuted, lineHeight: 1.7, margin: 0 }}>
-                    Thank you for contacting Pulse41. A lead architect will review your project parameters and respond within one business day.
+                    Thank you for contacting Pulse41. Our engineering team will review your project details and follow up within one business day.
                   </p>
                 </div>
               ) : (
@@ -365,7 +365,7 @@ export function ContactPageClient() {
           <div className="p41-contact-bottom" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 32 }}>
             {[
               {
-                title: 'Architecture Discovery',
+                title: 'Technical Discovery',
                 desc: 'We start with a thorough technical discovery to understand your legacy stack, security controls, and timeline before committing scope.',
               },
               {

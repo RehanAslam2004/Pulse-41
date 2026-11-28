@@ -8,11 +8,11 @@ import { ServicesStack } from '@/components/ui/services-stack'
 const matrix = [
   { challenge: 'Manual & repetitive operational bottlenecks', capability: 'AI & Intelligent Automation', tech: 'GenAI, RPA, Agentic Workflows', result: 'Accelerated processing speed' },
   { challenge: 'Need for high-scale, custom digital products', capability: 'Software, Product & Digital Experience', tech: 'Next.js, React, Node, Mobile, APIs', result: 'Robust product velocity' },
-  { challenge: 'Infrastructure scaling & deployment friction', capability: 'Cloud, DevOps & Platform Engineering', tech: 'AWS, Azure, Docker, Kubernetes', result: '99.9% uptime & automated CI/CD' },
+  { challenge: 'Infrastructure scaling & deployment friction', capability: 'Cloud, DevOps & Platform Engineering', tech: 'AWS, Azure, Docker, Kubernetes', result: 'Automated CI/CD & resilient hosting' },
   { challenge: 'Vulnerabilities & regulatory compliance', capability: 'Cybersecurity & Digital Trust', tech: 'Zero Trust, Audits, Encryption', result: 'Proactive posture & audit readiness' },
   { challenge: 'Siloed data & lack of decision intelligence', capability: 'Data & Executive Intelligence', tech: 'Data Pipelines, Executive BI, ML Models', result: 'Unified visibility & insights' },
   { challenge: 'Inconsistent brand reach & client conversion', capability: 'Digital Marketing & Growth', tech: 'Performance, SEO, Brand Systems', result: 'Measurable audience growth' },
-  { challenge: 'Resource shortages & operational support', capability: 'Managed IT & Outsourcing', tech: 'ODC, 24/7 Monitoring, Staff Augmentation', result: 'Elastic engineering capacity' },
+  { challenge: 'Resource shortages & operational support', capability: 'Managed IT & Outsourcing', tech: 'ODC, Monitoring, Staff Augmentation', result: 'Flexible engineering capacity' },
   { challenge: 'Unclear technology roadmap & governance', capability: 'Consulting, Training & Assurance', tech: 'Architecture Audits, Enablement, Advisory', result: 'Strategic architectural clarity' },
 ]
 
@@ -79,45 +79,25 @@ export function ServicesPageClient({ servicesData }: { servicesData?: ServicePra
             <div className="hero-animate hero-d4 lg:col-span-6 xl:col-span-5">
               <div className="rounded-2xl p-6 sm:p-7 bg-[#1E293B]/80 border border-[#CBD5E1]/20 shadow-2xl backdrop-blur-md">
                 <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#CBD5E1]/10">
-                  <div className="text-xs font-mono tracking-widest text-[#93C5FD] uppercase font-bold">
-                    PRACTICE DIRECTORY (8)
+                  <div className="text-xs font-bold tracking-[0.16em] text-[#93C5FD] uppercase">
+                    Service Practices
                   </div>
-                  <span className="text-[11px] font-mono text-[#CBD5E1]/60">V2.0 ARCHITECTURE</span>
                 </div>
                 <div className="flex flex-col gap-2">
-                  {currentServices.map((s, i) => {
-                    const isFlagship = flagshipSlugs.includes(s.slug)
-                    return (
-                      <Link
-                        key={s.slug || i}
-                        href={`/services/${s.slug}`}
-                        className="group flex items-center justify-between p-3 rounded-xl bg-white/[0.03] hover:bg-[#3B82F6]/15 border border-[#CBD5E1]/10 hover:border-[#3B82F6]/40 transition-all duration-200 text-decoration-none"
-                      >
-                        <div className="flex items-center gap-3">
-                          <span className="text-xs font-mono font-bold text-[#93C5FD] w-6 group-hover:text-white transition-colors">
-                            {s.num}
-                          </span>
-                          <span className="text-sm font-semibold text-[#CBD5E1] group-hover:text-white transition-colors">
-                            {s.title}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span
-                            className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${
-                              isFlagship
-                                ? 'bg-[#3B82F6]/20 text-[#93C5FD] border border-[#3B82F6]/40'
-                                : 'bg-white/5 text-[#CBD5E1]/70 border border-white/10'
-                            }`}
-                          >
-                            {isFlagship ? 'FLAGSHIP' : 'EXTENDED'}
-                          </span>
-                          <span className="text-xs text-[#93C5FD] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all">
-                            →
-                          </span>
-                        </div>
-                      </Link>
-                    )
-                  })}
+                  {currentServices.map((s, i) => (
+                    <Link
+                      key={s.slug || i}
+                      href={`/services/${s.slug}`}
+                      className="group flex items-center justify-between p-3 rounded-xl bg-white/[0.03] hover:bg-[#3B82F6]/15 border border-[#CBD5E1]/10 hover:border-[#3B82F6]/40 transition-all duration-200 text-decoration-none"
+                    >
+                      <span className="text-sm font-semibold text-[#CBD5E1] group-hover:text-white transition-colors">
+                        {s.title}
+                      </span>
+                      <span className="text-xs text-[#93C5FD] opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all">
+                        →
+                      </span>
+                    </Link>
+                  ))}
                 </div>
               </div>
             </div>
@@ -134,14 +114,14 @@ export function ServicesPageClient({ servicesData }: { servicesData?: ServicePra
       <section id="extended-practices" className="relative bg-[#F8FAFC] py-24 sm:py-32 border-y border-[#CBD5E1]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <Reveal className="mb-14">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#3B82F6]/10 border border-[#3B82F6]/20 text-[#3B82F6] text-xs font-mono font-bold uppercase tracking-wider mb-4">
-              EXTENDED CAPABILITIES
+            <div className="text-xs font-bold tracking-[0.16em] text-[#2563EB] uppercase mb-3">
+              Additional Services
             </div>
             <h2 className="text-[clamp(1.85rem,3.2vw,2.75rem)] font-extrabold text-[#1E293B] tracking-[-0.025em] mb-4 leading-tight">
               Full-Spectrum Technology Delivery
             </h2>
             <p className="text-base sm:text-lg text-[#64748B] max-w-2xl leading-relaxed">
-              Complementing our core stacks with enterprise cloud modernization, business intelligence, 24/7 managed infrastructure, and executive advisory.
+              Complementing our core engineering practices with cloud modernization, business intelligence, managed IT operations, and technical advisory.
             </p>
           </Reveal>
 
@@ -152,10 +132,7 @@ export function ServicesPageClient({ servicesData }: { servicesData?: ServicePra
                 className="group relative flex flex-col justify-between bg-white rounded-2xl p-7 sm:p-9 border border-[#CBD5E1] shadow-sm hover:shadow-xl hover:border-[#3B82F6]/50 transition-all duration-300"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#CBD5E1]/60">
-                    <span className="text-xs font-mono font-bold text-[#3B82F6] bg-[#3B82F6]/10 px-2.5 py-1 rounded-md">
-                      PRACTICE {s.num}
-                    </span>
+                  <div className="flex items-center justify-end mb-4 pb-3 border-b border-[#CBD5E1]/60">
                     <Link
                       href={`/services/${s.slug}`}
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-[#3B82F6] group-hover:text-[#2563EB] transition-colors"
@@ -281,16 +258,16 @@ export function ServicesPageClient({ servicesData }: { servicesData?: ServicePra
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-[#3B82F6]/15 blur-[120px] rounded-full pointer-events-none" />
 
               <div className="relative z-10">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#3B82F6]/15 border border-[#3B82F6]/30 text-[#93C5FD] text-xs font-mono font-bold uppercase tracking-wider mb-6">
-                  ENTERPRISE ARCHITECTURE & ENGAGEMENT
+                <div className="text-xs font-bold tracking-[0.18em] text-[#93C5FD] uppercase mb-4">
+                  Get Started
                 </div>
 
                 <h2 className="text-[clamp(2rem,4vw,3.25rem)] font-extrabold text-white tracking-[-0.03em] mb-6 leading-tight max-w-2xl mx-auto">
-                  Ready to architect your next technical milestone?
+                  Ready to build your next software product?
                 </h2>
 
                 <p className="text-base sm:text-lg text-[#CBD5E1] max-w-xl mx-auto mb-10 leading-relaxed">
-                  Let's discuss your organization's technical needs and map out a practical, governed delivery roadmap.
+                  Tell us about your business goals and technical requirements. Our engineering team will review your scope and outline a clear delivery plan.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -298,21 +275,15 @@ export function ServicesPageClient({ servicesData }: { servicesData?: ServicePra
                     href="/contact"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-bold text-white bg-[#3B82F6] hover:bg-[#2563EB] transition-all duration-200 shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 text-sm tracking-wide"
                   >
-                    <span>Book an Architecture Discovery</span>
+                    <span>Start a Project</span>
                     <span className="text-base">→</span>
                   </Link>
                   <Link
-                    href="/contact"
+                    href="/solutions"
                     className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-xl font-semibold text-white bg-white/10 hover:bg-white/15 border border-[#CBD5E1]/30 transition-all duration-200 text-sm"
                   >
-                    Start a Conversation
+                    Explore Solutions
                   </Link>
-                </div>
-
-                <div className="mt-10 pt-8 border-t border-[#CBD5E1]/10 flex flex-wrap items-center justify-center gap-6 text-xs text-[#93C5FD]">
-                  <span>✦ Zero Obligation Discovery</span>
-                  <span>✦ Direct Principal Access</span>
-                  <span>✦ Governed Delivery Roadmap</span>
                 </div>
               </div>
             </div>

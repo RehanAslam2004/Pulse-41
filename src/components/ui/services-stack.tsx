@@ -650,22 +650,14 @@ const scenes: Record<string, Scene> = {
     still: 11.6,
     Draw: Legal,
     steps: [
-      [0, 1.8, "Incorporation"],
-      [1.8, 3.6, "Contracts"],
-      [3.6, 5, "IP assignment"],
-      [5, 7, "Cap table"],
-      [7, 9.4, "Compliance"],
-      [9.4, 13, "Data room"],
+      [0, 1.8, "Security Audits"],
+      [1.8, 3.6, "Access Control"],
+      [3.6, 5, "Secrets & IAM"],
+      [5, 7, "Encryption"],
+      [7, 9.4, "Privacy Readiness"],
+      [9.4, 13, "Incident Response"],
     ],
   },
-};
-
-const REDUCED = "(prefers-reduced-motion: reduce)";
-const subscribeReduced = (cb: () => void) => {
-  if (typeof window === "undefined") return () => {};
-  const m = window.matchMedia(REDUCED);
-  m.addEventListener("change", cb);
-  return () => m.removeEventListener("change", cb);
 };
 
 type Props = {
@@ -679,38 +671,59 @@ function ServiceAnimation({ id, title, onStep }: Props) {
   const scene = scenes[id];
   const svg = useRef<SVGSVGElement>(null);
   const [clock, setClock] = useState(0);
-  const reduced = useSyncExternalStore(
-    subscribeReduced,
-    () => (typeof window !== "undefined" ? window.matchMedia(REDUCED).matches : false),
-    () => false
-  );
   const loop = scene?.loop ?? 1;
 
   useEffect(() => {
     const el = svg.current;
-    if (!el || reduced) return;
+    if (!el) return;
     let raf = 0;
     let last = 0;
     let elapsed = 0;
+    let active = false;
+
     const tick = (now: number) => {
+      if (!active) return;
       if (last) elapsed += Math.min(0.1, (now - last) / 1000);
       last = now;
       setClock(elapsed % loop);
       raf = requestAnimationFrame(tick);
     };
-    const io = new IntersectionObserver(([entry]) => {
+
+    const start = () => {
+      if (active) return;
+      active = true;
+      last = 0;
+      raf = requestAnimationFrame(tick);
+    };
+
+    const stop = () => {
+      active = false;
       cancelAnimationFrame(raf);
       last = 0;
-      if (entry.isIntersecting) raf = requestAnimationFrame(tick);
-    });
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
     };
-  }, [reduced, loop]);
 
-  const t = reduced ? scene?.still ?? 0 : clock;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) start();
+        else stop();
+      },
+      { rootMargin: "140px 0px", threshold: 0.01 }
+    );
+    io.observe(el);
+
+    // Kick off immediately if already visible on initial render
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight + 140 && rect.bottom > -140) {
+      start();
+    }
+
+    return () => {
+      stop();
+      io.disconnect();
+    };
+  }, [loop]);
+
+  const t = clock;
   const step = scene?.steps.find(([a, b]) => t >= a && t < b)?.[2];
 
   useEffect(() => {
@@ -780,14 +793,14 @@ export const defaultServices: Service[] = [
   {
     id: "legal",
     title: "Cybersecurity & Digital Trust",
-    text: "We embed proactive security and privacy by design into every architecture — covering posture reviews, vulnerability assessments, IAM, and compliance readiness.",
+    text: "We build security and privacy controls into every platform — covering posture reviews, vulnerability management, IAM, and privacy readiness.",
     capabilities: [
-      "Incorporation",
-      "Cap table",
-      "Contracts",
-      "IP assignment",
-      "Compliance",
-      "Data room",
+      "Security Audits",
+      "Access Control",
+      "Secrets & IAM",
+      "Encryption",
+      "Privacy Readiness",
+      "Incident Response",
     ],
   },
   {
@@ -840,7 +853,7 @@ export function ServicesStack({
     const fit = () => {
       const vh = window.innerHeight;
       panels.forEach((panel) => {
-        panel.style.top = `${Math.min(0, vh - panel.offsetHeight)}px`;
+        panel.style.top = `${Math.min(72, vh - panel.offsetHeight)}px`;
       });
     };
     const update = () => {
@@ -986,10 +999,7 @@ function ServiceCard({ service: s }: { service: Service }) {
 }
 
 const GRAIN_CSS = `
-.ss-grain::after{content:"";position:absolute;top:0;left:0;width:140%;height:140%;opacity:.04;
-background-image:url(https://cdn.21st.dev/assets/mirror/07/0779a346a8a608cb9830a8892152beae5fd79088a7a4f4a50a9d9ebf435e5404.png);animation:ss-grain 8s steps(10) infinite}
-@keyframes ss-grain{0%{transform:translate(0)}10%,30%,50%,70%,90%{transform:translate(-5%,-10%)}20%,40%,60%,80%,100%{transform:translate(-15%,-20%)}}
-@media (prefers-reduced-motion: reduce){.ss-grain::after{animation:none}}
+.ss-grain::after{content:"";position:absolute;inset:0;opacity:.04;background-image:radial-gradient(rgba(147,197,253,0.4) 1px,transparent 1px);background-size:24px 24px}
 `;
 
 export default ServicesStack;

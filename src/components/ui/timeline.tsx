@@ -47,8 +47,8 @@ export const defaultTopJourneyData: JourneyItem[] = [
   {
     id: "step-03",
     stepNumber: "03",
-    stepTitle: "Architect",
-    content: "Solution, data, integration, security and hosting architecture.",
+    stepTitle: "Technical Design",
+    content: "System design, data modeling, integrations, security and hosting.",
   },
   {
     id: "step-05",
@@ -295,7 +295,7 @@ export default function Timeline({
               <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/95 via-[#0F172A]/35 to-transparent" />
               <div className="relative z-10">
                 <h3 className="text-xl font-bold text-white tracking-tight mb-1.5">
-                  P41 Delivery Discipline
+                  Our Engineering &amp; Delivery Process
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-200/90 leading-relaxed m-0">
                   Structured governance, automated testing, and verified production rollouts at every gate.

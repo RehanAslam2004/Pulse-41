@@ -32,7 +32,7 @@ const rawServices: ServicePracticeRaw[] = [
     tagline: 'Faster service, controlled automation, improved access to knowledge.',
     typicalOutcomes: 'Faster service, controlled automation, improved access to knowledge',
     description:
-      'We design and deploy governed AI systems that transform operations — from automated workflows and knowledge retrieval to conversational agents and predictive intelligence.',
+      'We build governed AI assistants, document intelligence pipelines, and workflow automations designed for real operational teams.',
     coreCapabilities: [
       'AI strategy & readiness',
       'RAG assistants & enterprise search',
@@ -200,10 +200,10 @@ const rawServices: ServicePracticeRaw[] = [
     coreCapabilities: [
       'Managed application support & defect resolution',
       'Managed infrastructure monitoring & patching',
-      'Offshore Development Centre (ODC) setup',
+      'Offshore Development Center (ODC) setup',
       'Dedicated engineering teams & staff augmentation',
       'White-label delivery for agencies and consultancies',
-      '24/7 availability reporting & escalation',
+      'Scheduled availability reporting & escalation',
       'Access reviews & backup verification',
       'Build-Operate-Transfer (BOT) models',
     ],
@@ -220,7 +220,7 @@ const rawServices: ServicePracticeRaw[] = [
     tagline: 'Better investment decisions, delivery control and adoption.',
     typicalOutcomes: 'Better investment decisions, delivery control and adoption',
     description:
-      'Strategic technology consulting, architecture audits, project turnaround, digital readiness assessments, and corporate training programmes.',
+      'Technology consulting, architecture reviews, project turnaround, readiness assessments, and hands-on technical training programs.',
     coreCapabilities: [
       'Technology strategy & digital roadmapping',
       'Architecture audits & technical due diligence',
@@ -229,7 +229,7 @@ const rawServices: ServicePracticeRaw[] = [
       'Hands-on engineering workshops & cohort training',
       'Requirement baselining (BRD/SRD/SRS)',
       'Vendor evaluation & RFP creation',
-      'Adoption & change enablement programmes',
+      'Adoption & change enablement programs',
     ],
     color: '#0D9488',
   },

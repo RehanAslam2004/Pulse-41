@@ -13,13 +13,13 @@ interface ConversionCTAProps {
 }
 
 export function ConversionCTA({
-  title = 'Ready to Architect Your Enterprise Solution?',
-  description = 'Schedule a confidential architecture briefing with our senior technical partners. We review your current stack, baseline requirements, and engineer a pilot blueprint within 10 business days.',
+  title = 'Ready to Build Your Next Software Project?',
+  description = 'Speak with our engineering team to review your goals, technical requirements, and delivery plan. We provide clear scoping and practical recommendations.',
   badge = 'PARTNER WITH PULSE41',
-  primaryCtaText = 'Request Architecture Briefing',
+  primaryCtaText = 'Start a Project',
   primaryCtaHref = '/contact',
-  secondaryCtaText = 'Explore All Solutions',
-  secondaryCtaHref = '/solutions',
+  secondaryCtaText = 'Explore Services',
+  secondaryCtaHref = '/services',
   accentColor = '#3B82F6',
 }: ConversionCTAProps) {
   return (
@@ -32,9 +32,8 @@ export function ConversionCTA({
       <div className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full blur-3xl opacity-15 pointer-events-none bg-blue-600" />
 
       <div className="relative z-10 max-w-3xl">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold tracking-wider uppercase mb-6">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>{badge}</span>
+        <div className="text-blue-400 text-xs font-semibold tracking-[0.16em] uppercase mb-4">
+          {badge}
         </div>
 
         <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white mb-4 leading-tight">

@@ -86,9 +86,9 @@ const responsibleAIPillars = [
     badge: 'DETERMINISTIC',
   },
   {
-    title: 'Compliance with international privacy frameworks',
-    desc: 'Engineered from day one for full GDPR compliance, HIPAA controls, and SOC2 readiness.',
-    badge: 'SOC2 READY',
+    title: 'Privacy-aware architecture & security governance',
+    desc: 'Designed with role-based access controls, data minimization, and readiness support for US and EU privacy frameworks.',
+    badge: 'PRIVACY BY DESIGN',
   },
 ]
 
@@ -110,7 +110,7 @@ export function AISolutionsPageClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-6 xl:col-span-6">
               <div className="hero-animate hero-d1 text-xs font-semibold tracking-[0.16em] uppercase text-blue-400 mb-4">
-                Enterprise Cognitive Architecture
+                Applied AI &amp; Automation
               </div>
 
               <h1 className="hero-animate hero-d2 text-[clamp(2.75rem,5.2vw,4.75rem)] font-extrabold leading-[1.02] text-white tracking-[-0.035em] mb-6">
@@ -291,9 +291,6 @@ export function AISolutionsPageClient() {
                         </p>
                       </div>
                     </div>
-                    <span className="self-start sm:self-center shrink-0 text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-[#3B82F6]/20 text-[#93C5FD] border border-[#3B82F6]/30">
-                      {pillar.badge}
-                    </span>
                   </div>
                 ))}
               </div>
@@ -306,11 +303,11 @@ export function AISolutionsPageClient() {
       <section className="relative pt-20 sm:pt-28 pb-10 bg-[#F8FAFC] border-b border-[#CBD5E1] overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 mb-4">
           <Reveal className="text-center max-w-2xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#3B82F6]/10 border border-[#3B82F6]/20 text-[#3B82F6] text-xs font-mono font-bold uppercase tracking-wider mb-4">
-              DEPLOYMENT METHODOLOGY
+            <div className="text-xs font-bold tracking-[0.16em] text-[#2563EB] uppercase mb-3">
+              Delivery Process
             </div>
             <h2 className="text-[clamp(1.85rem,3.2vw,2.75rem)] font-extrabold text-[#1E293B] tracking-[-0.025em] mb-4 leading-tight">
-              From Data Architecture to Production AI
+              From Data Engineering to Production AI
             </h2>
             <p className="text-base sm:text-lg text-[#64748B] leading-relaxed">
               A structured 6-phase engineering lifecycle ensuring zero operational disruption and auditable commercial value.
@@ -337,7 +334,7 @@ export function AISolutionsPageClient() {
 
               <div className="relative z-10">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#3B82F6]/15 border border-[#3B82F6]/30 text-[#93C5FD] text-xs font-mono font-bold uppercase tracking-wider mb-6">
-                  ENTERPRISE ARCHITECTURE CONSULTATION
+                  TECHNICAL CONSULTATION
                 </div>
 
                 <h2 className="text-[clamp(2rem,4vw,3.25rem)] font-extrabold text-white tracking-[-0.03em] mb-6 leading-tight max-w-2xl mx-auto">

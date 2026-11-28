@@ -42,7 +42,7 @@ export const industries: Industry[] = [
       'Data pipeline & analytics engineering',
       'Platform security & operational scaling',
     ],
-    relevantSolutions: ['PulseCore', 'PulseEngine', 'PulseNexus'],
+    relevantSolutions: ['PulseCore', 'PulseNexus', 'PulseVault'],
     primary: true,
   },
   {
@@ -58,14 +58,14 @@ export const industries: Industry[] = [
       'Billing, invoicing & practice management integrations',
       'Client relationship management (CRM) workflows',
     ],
-    relevantSolutions: ['PulseCore', 'PulseWork', 'PulseEngage'],
+    relevantSolutions: ['PulseCore', 'PulseWork', 'PulseDesk AI'],
     primary: true,
   },
   {
     name: 'Retail & E-commerce',
     slug: 'retail',
     Icon: ShoppingBag,
-    tagline: 'Unified digital commerce from storefront to fulfilment and loyalty',
+    tagline: 'Unified digital commerce from storefront to fulfillment and loyalty',
     description: 'Headless and platform-based stores, catalog and inventory workflows, customer journey optimization, automated campaigns.',
     capabilities: [
       'Headless & unified e-commerce architecture',
@@ -74,7 +74,7 @@ export const industries: Industry[] = [
       'Customer journey & conversion rate optimization',
       'Payment gateway & logistics API integrations',
     ],
-    relevantSolutions: ['PulseStore', 'PulseEngage', 'PulseNexus'],
+    relevantSolutions: ['PulseStore', 'PulseNexus', 'PulseDesk AI'],
     primary: true,
   },
   {
@@ -90,7 +90,7 @@ export const industries: Industry[] = [
       'Digital credential issuance & verification',
       'Multi-campus analytics & student engagement tracking',
     ],
-    relevantSolutions: ['PulseLearn', 'PulseCert', 'PulseDesk'],
+    relevantSolutions: ['PulseLearn', 'PulseCert', 'PulseDesk AI'],
     primary: true,
   },
   {
@@ -118,11 +118,11 @@ export const industries: Industry[] = [
     capabilities: [
       'Confidential patient & client self-service portals',
       'Automated appointment scheduling & intake forms',
-      'HIPAA & GDPR data protection architecture',
+      'Healthcare privacy and data protection controls',
       'Clinical workflow & care coordination tools',
       'Telehealth & multi-channel care communication',
     ],
-    relevantSolutions: ['PulseCore', 'PulseWork', 'PulseDesk'],
+    relevantSolutions: ['PulseCore', 'PulseWork', 'PulseDesk AI'],
     primary: true,
   },
   {
@@ -138,7 +138,7 @@ export const industries: Industry[] = [
       'Legacy ERP & factory systems integration',
       'Quality assurance & compliance logging',
     ],
-    relevantSolutions: ['PulseEngine', 'PulseWork', 'PulseNexus'],
+    relevantSolutions: ['PulseWork', 'PulseNexus', 'PulseDoc AI'],
     primary: false,
   },
   {
@@ -148,13 +148,13 @@ export const industries: Industry[] = [
     tagline: 'Accessible, citizen-first digital services and secure governance',
     description: 'Citizen service workflows, accessible portals, records management and secure inter-department tools.',
     capabilities: [
-      'WCAG-compliant, citizen-friendly digital services',
+      'WCAG-aware, accessible public digital services',
       'Secure records management & audit trails',
       'Inter-departmental workflow automation',
-      'Citizen inquiry & support routing (PulseDesk)',
+      'Citizen inquiry & support routing (PulseDesk AI)',
       'High-security hosting & data residency alignment',
     ],
-    relevantSolutions: ['PulseCore', 'PulseDesk', 'PulseVault'],
+    relevantSolutions: ['PulseCore', 'PulseDesk AI', 'PulseVault'],
     primary: false,
   },
   {
@@ -170,7 +170,7 @@ export const industries: Industry[] = [
       'Volunteer coordination & onboarding portals',
       'Grant lifecycle management & reporting',
     ],
-    relevantSolutions: ['PulseCore', 'PulseEngage', 'PulseDesk'],
+    relevantSolutions: ['PulseCore', 'PulseDesk AI', 'PulseDoc AI'],
     primary: false,
   },
   {
@@ -186,7 +186,7 @@ export const industries: Industry[] = [
       'Scalable cloud architecture designed for growth',
       'Offshore engineering teams with high velocity',
     ],
-    relevantSolutions: ['PulseCore', 'PulseEngine', 'PulseGrowth'],
+    relevantSolutions: ['PulseCore', 'PulseStore', 'PulseNexus'],
     primary: false,
   },
 ]

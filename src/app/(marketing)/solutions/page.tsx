@@ -5,7 +5,7 @@ import { getSolutions } from '@/lib/supabase/queries'
 export const metadata: Metadata = {
   title: 'Configurable Productized Solutions',
   description:
-    'Explore Pulse41 ten productized solution platforms: AI Customer Experience, Omnichannel Contact Centre, Enterprise Operations, Intelligent Automation and more.',
+    'Explore Pulse41 configurable solution packages: AI Customer Experience, Omnichannel Contact Center, Enterprise Operations, Intelligent Automation, and more.',
   openGraph: {
     title: 'Configurable Productized Solutions | Pulse41',
     description:

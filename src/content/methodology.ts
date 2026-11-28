@@ -23,8 +23,8 @@ export const methodology: MethodologyStep[] = [
   },
   {
     num: '03',
-    title: 'ARCHITECT',
-    description: 'Solution, data, integration, security and hosting architecture.',
+    title: 'TECHNICAL DESIGN',
+    description: 'System design, data modeling, integrations, security and cloud hosting.',
     focus: 'High-availability infrastructure, schema design, security model and API mapping.',
   },
   {

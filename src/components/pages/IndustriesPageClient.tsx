@@ -99,8 +99,8 @@ const sectorShowcaseDetails: Record<
         icon: Workflow,
       },
       {
-        title: 'Confidentiality & compliance vaults',
-        desc: 'Encrypted document repositories with audit logging and SOC 2 / GDPR adherence.',
+        title: 'Confidentiality & document vaults',
+        desc: 'Encrypted document repositories with role-based access controls and structured audit logging.',
         icon: Shield,
       },
     ],
@@ -172,13 +172,13 @@ const sectorShowcaseDetails: Record<
     ],
   },
   healthcare: {
-    headline: 'Compliant digital health and clinical telemetry.',
+    headline: 'Privacy-aware digital health and care portals.',
     description:
-      'We build HIPAA-compliant patient portals, remote care coordination tools, and secure clinical data integration pipelines.',
+      'We build secure patient portals, remote care coordination tools, and clinical data integration pipelines with privacy controls built in.',
     pillars: [
       {
-        title: 'HIPAA & GDPR clinical portals',
-        desc: 'Secure telehealth scheduling, patient records access, and encrypted physician messaging.',
+        title: 'Secure clinical & patient portals',
+        desc: 'Accessible telehealth scheduling, patient records access, and encrypted messaging workflows.',
         icon: Heart,
       },
       {
@@ -345,7 +345,7 @@ export function IndustriesPageClient({ industriesData }: { industriesData?: Indu
                   href="/contact?subject=Industry%20Consultation"
                   className="inline-flex items-center gap-2 text-sm font-semibold text-[#CBD5E1] hover:text-white transition-colors px-4 py-3"
                 >
-                  <span>Talk to an architect</span>
+                  <span>Discuss your project</span>
                   <ArrowRight size={14} />
                 </Link>
               </div>
@@ -572,7 +572,7 @@ export function IndustriesPageClient({ industriesData }: { industriesData?: Indu
                   Your industry. Our engineering expertise.
                 </h2>
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                  Speak with our solution architects about how we can help you solve industry-specific challenges and accelerate what&apos;s next.
+                  Speak with our engineering team about how we can solve industry-specific challenges and ship reliable software.
                 </p>
               </div>
 
@@ -580,7 +580,7 @@ export function IndustriesPageClient({ industriesData }: { industriesData?: Indu
                 href="/contact?subject=Consult%20an%20Architect"
                 className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-sm shadow-lg shadow-[#2563EB]/30 hover:shadow-xl transition-all shrink-0"
               >
-                <span>Consult an Architect</span>
+                <span>Start a Project</span>
                 <ArrowRight size={16} />
               </Link>
             </div>

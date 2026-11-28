@@ -1,202 +1,136 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { C } from '@/lib/design/tokens'
-import { Reveal } from '@/components/motion/Reveal'
-import { Scale, FileCheck, Code2, AlertTriangle, ShieldCheck, Mail } from 'lucide-react'
+import { Scale, Code2, FileCheck, CreditCard, ShieldCheck, AlertTriangle, Gavel } from 'lucide-react'
+import { LegalPageLayout, type LegalSection } from '@/components/legal/LegalPageLayout'
 
 export const metadata: Metadata = {
   title: 'Terms & Conditions',
   description:
-    'Pulse41 Terms & Conditions. Read the terms governing our digital engineering services, software delivery, intellectual property ownership, and advisory engagements.',
+    'Terms and Conditions governing use of pulse41.com and commercial software engineering, AI, cloud, and digital consulting engagements with Pulse41.',
   openGraph: {
     title: 'Terms & Conditions | Pulse41',
     description:
-      'Terms and conditions governing Pulse41 software engineering engagements, platform delivery, and enterprise consulting agreements.',
+      'Review Pulse41 website terms, Statement of Work governance, intellectual property ownership, billing, and limitation of liability.',
   },
 }
 
 export default function TermsPage() {
-  const sections = [
+  const sections: LegalSection[] = [
     {
       icon: Scale,
-      title: '1. Acceptance of Terms',
+      title: '1. Scope & Acceptance of Terms',
       content: (
-        <p style={{ margin: 0, color: C.textMuted, lineHeight: 1.75 }}>
-          By accessing the website at <strong style={{ color: C.navy }}>pulse41.com</strong> or entering into a Statement of Work (SOW), master service agreement (MSA), or trial consultation with Pulse41, you agree to comply with and be bound by these Terms & Conditions. If you do not agree to these terms, you should refrain from using our platforms and service channels.
+        <p className="m-0">
+          By accessing or using <strong className="text-slate-900">pulse41.com</strong>, you agree to these Terms &amp; Conditions and our{' '}
+          <Link href="/acceptable-use" className="text-[#2563EB] hover:underline">
+            Acceptable Use Policy
+          </Link>
+          . Information published on this website is provided for general informational purposes and does not constitute a binding offer, service-level guarantee, or legal advice.
         </p>
       ),
     },
     {
       icon: Code2,
-      title: '2. Engineering Services and Statements of Work',
+      title: '2. Professional Services & Statements of Work',
       content: (
         <>
-          <p style={{ margin: '0 0 12px', color: C.textMuted, lineHeight: 1.75 }}>
-            Pulse41 provides software engineering, artificial intelligence system integration, cloud infrastructure, and technical consulting. All professional services are governed by formal project agreements:
+          <p className="m-0">
+            All paid software engineering, AI, cloud, cybersecurity, digital marketing, and consulting services are governed by a separate written Master Services Agreement (MSA) or Statement of Work (SOW) signed by both Pulse41 and the client.
           </p>
-          <ul style={{ margin: 0, paddingLeft: 20, color: C.textMuted, lineHeight: 1.8, display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <li><strong style={{ color: C.navy }}>Statements of Work:</strong> Specific project milestones, deliverables, payment schedules, and team pod allocations are detailed in mutually executed SOWs.</li>
-            <li><strong style={{ color: C.navy }}>Sprint Cadence & Acceptance:</strong> Deliverables undergo client review cycles as outlined in project schedules. Written acceptance or documented revisions must follow agreed sprint timetables.</li>
-            <li><strong style={{ color: C.navy }}>Change Control:</strong> Revisions to project scopes, architectural additions, or accelerated timelines are documented through standard Change Requests.</li>
+          <ul className="m-0 pl-5 list-disc space-y-1.5">
+            <li>
+              <strong className="text-slate-900">Order of Precedence:</strong> If any term in a mutually executed MSA or SOW conflicts with these general website terms, the signed client agreement controls for that engagement.
+            </li>
+            <li>
+              <strong className="text-slate-900">Deliverables &amp; Acceptance:</strong> Project scope, milestones, review periods, acceptance criteria, and change requests are defined explicitly in the applicable SOW.
+            </li>
+            <li>
+              <strong className="text-slate-900">Client Responsibilities:</strong> Timely delivery depends on client provision of agreed requirements, access credentials, third-party accounts, and milestone feedback.
+            </li>
           </ul>
         </>
       ),
     },
     {
       icon: FileCheck,
-      title: '3. Intellectual Property Rights & Work Product',
+      title: '3. Intellectual Property Rights',
       content: (
         <>
-          <p style={{ margin: '0 0 12px', color: C.textMuted, lineHeight: 1.75 }}>
-            Client ownership and transparent licensing are core principles of our client relationships:
-          </p>
-          <ul style={{ margin: 0, paddingLeft: 20, color: C.textMuted, lineHeight: 1.8, display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <li><strong style={{ color: C.navy }}>Client Work Product:</strong> Upon full settlement of corresponding invoices, all bespoke source code, UI designs, and database schemas crafted specifically for the Client become the exclusive property of the Client.</li>
-            <li><strong style={{ color: C.navy }}>Pulse41 Pre-existing IP:</strong> Pulse41 retains ownership of its proprietary foundational frameworks, starter kits, and internal tooling. Clients receive a perpetual, royalty-free, non-exclusive license to utilize and modify integrated components within their delivered products.</li>
-            <li><strong style={{ color: C.navy }}>Open Source Dependencies:</strong> Third-party libraries and open-source packages incorporated into solutions remain subject to their respective licenses (MIT, Apache 2.0, BSD).</li>
+          <ul className="m-0 pl-5 list-disc space-y-1.5">
+            <li>
+              <strong className="text-slate-900">Website Content:</strong> All text, branding, logos, layouts, and visual materials on pulse41.com belong to Pulse41 or its licensors and may not be copied or redistributed without written permission.
+            </li>
+            <li>
+              <strong className="text-slate-900">Client Deliverables:</strong> Unless otherwise stated in a signed agreement, custom source code and project deliverables created specifically for a client are assigned to the client upon receipt of full payment for the corresponding invoices.
+            </li>
+            <li>
+              <strong className="text-slate-900">Pre-Existing Tools &amp; Open Source:</strong> Pulse41 retains ownership of pre-existing utilities, reusable components, and general engineering know-how. Third-party frameworks and open-source libraries remain subject to their respective licenses.
+            </li>
           </ul>
         </>
       ),
     },
     {
-      icon: ShieldCheck,
-      title: '4. Confidentiality & Non-Disclosure',
+      icon: CreditCard,
+      title: '4. Fees, Invoicing & Cancellations',
       content: (
-        <p style={{ margin: 0, color: C.textMuted, lineHeight: 1.75 }}>
-          Both parties agree to protect and treat as confidential all proprietary business, financial, and technical information disclosed during discussions or engineering engagements. Confidential information shall not be disclosed to any third party without prior written consent, except where required by lawful judicial order.
+        <p className="m-0">
+          Commercial fees, milestone deposits, retainer cycles, currency, tax responsibilities, and invoice due dates are specified in each executed proposal or SOW. Third-party cloud hosting, API usage, software licenses, and advertising spend are billed directly by or passed through to the client unless expressly included in writing. Cancellation and refund terms are detailed in our{' '}
+          <Link href="/refund-policy" className="text-[#2563EB] hover:underline">
+            Refund &amp; Cancellation Policy
+          </Link>
+          .
+        </p>
+      ),
+    },
+    {
+      icon: ShieldCheck,
+      title: '5. Confidentiality & Third-Party Services',
+      content: (
+        <p className="m-0">
+          Pulse41 treats non-public technical specifications, commercial details, and project materials shared during discovery or delivery as confidential and executes mutual Non-Disclosure Agreements (NDAs) upon request. Where solutions integrate third-party platforms (such as cloud providers, AI model APIs, or CRM systems), those services remain subject to the respective provider’s terms and availability.
         </p>
       ),
     },
     {
       icon: AlertTriangle,
-      title: '5. Warranties, Disclaimers, and Limitation of Liability',
+      title: '6. Disclaimers & Limitation of Liability',
       content: (
         <>
-          <p style={{ margin: '0 0 12px', color: C.textMuted, lineHeight: 1.75 }}>
-            Pulse41 warrants that all engineering work is executed in a professional, workmanlike manner adhering to industry-standard architectural best practices:
+          <p className="m-0">
+            This website and its informational content are provided on an &ldquo;as-is&rdquo; and &ldquo;as-available&rdquo; basis without warranties of any kind, whether express or implied. Pulse41 does not guarantee specific search engine rankings, third-party platform approvals, or commercial revenue outcomes.
           </p>
-          <ul style={{ margin: 0, paddingLeft: 20, color: C.textMuted, lineHeight: 1.8, display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <li>Except as explicitly stated in an active SOW, web resources and preliminary estimates are provided on an "as-is" basis.</li>
-            <li>Neither party shall be liable for indirect, incidental, consequential, or punitive damages arising from the use or inability to use delivered systems.</li>
-            <li>Pulse41's total cumulative liability for any claim arising under an engagement shall not exceed the total fees paid by the client under the specific Statement of Work in the six (6) months preceding the claim.</li>
-          </ul>
+          <p className="m-0">
+            To the maximum extent permitted by applicable law, Pulse41 is not liable for indirect, incidental, special, consequential, or punitive damages, or for loss of profits, revenue, or data arising out of your use of this website. Liability caps for contracted services are governed exclusively by the signed MSA or SOW.
+          </p>
+        </>
+      ),
+    },
+    {
+      icon: Gavel,
+      title: '7. Termination, Changes & Dispute Resolution',
+      content: (
+        <>
+          <p className="m-0">
+            We may suspend or restrict access to this website if a user violates these Terms or our Acceptable Use Policy. Termination rights for active client projects are governed by the notice and wind-down provisions in the signed SOW.
+          </p>
+          <p className="m-0">
+            Before initiating formal legal proceedings, both parties agree to attempt good-faith informal resolution by contacting <strong className="text-slate-900">contact@pulse41.com</strong>. Governing law and dispute venue for paid engagements are specified in the mutually executed client agreement. We may revise these website terms from time to time by updating the date at the top of this page.
+          </p>
         </>
       ),
     },
   ]
 
   return (
-    <div style={{ background: C.offWhite, minHeight: '100vh', paddingTop: 96, paddingBottom: 112 }}>
-      <div style={{ maxWidth: 960, margin: '0 auto', padding: '0 24px' }}>
-        {/* Header Breadcrumb */}
-        <div style={{ marginBottom: 24, fontSize: 13, color: C.textMuted, display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Link href="/" style={{ color: C.blue, textDecoration: 'none' }}>Home</Link>
-          <span>/</span>
-          <span style={{ color: C.navy, fontWeight: 600 }}>Terms & Conditions</span>
-        </div>
-
-        {/* Page Hero */}
-        <Reveal type="up">
-          <div style={{ marginBottom: 48 }}>
-            <div className="section-label" style={{ marginBottom: 12 }}>LEGAL & AGREEMENTS</div>
-            <h1 style={{ fontSize: 'clamp(36px, 4.5vw, 54px)', fontWeight: 800, color: C.navy, letterSpacing: '-0.03em', lineHeight: 1.1, margin: '0 0 16px' }}>
-              Terms & Conditions
-            </h1>
-            <p style={{ fontSize: 17, color: C.textMuted, lineHeight: 1.7, margin: '0 0 12px' }}>
-              These terms define the mutual obligations, intellectual property rights, and governance standards between Pulse41 and our clients.
-            </p>
-            <div style={{ fontSize: 13, color: '#64748B', fontWeight: 500 }}>
-              Last Updated: September 2026 · Version 2.1
-            </div>
-          </div>
-        </Reveal>
-
-        {/* Terms Sections */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
-          {sections.map((section, idx) => {
-            const Icon = section.icon
-            return (
-              <Reveal key={idx} type="up" delay={idx * 0.05}>
-                <div
-                  style={{
-                    background: '#FFFFFF',
-                    borderRadius: 16,
-                    border: '1px solid rgba(203, 213, 225, 0.6)',
-                    padding: '36px 40px',
-                    boxShadow: '0 4px 16px -2px rgba(15, 23, 42, 0.04)',
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 20 }}>
-                    <div
-                      style={{
-                        width: 40,
-                        height: 40,
-                        borderRadius: 10,
-                        background: '#EFF6FF',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: C.blue,
-                        flexShrink: 0,
-                      }}
-                    >
-                      <Icon size={20} />
-                    </div>
-                    <h2 style={{ fontSize: 22, fontWeight: 700, color: C.navy, margin: 0, letterSpacing: '-0.02em' }}>
-                      {section.title}
-                    </h2>
-                  </div>
-                  <div>{section.content}</div>
-                </div>
-              </Reveal>
-            )
-          })}
-        </div>
-
-        {/* Legal Contact Callout */}
-        <Reveal type="up" delay={0.3}>
-          <div
-            style={{
-              marginTop: 48,
-              background: C.navy,
-              borderRadius: 16,
-              padding: '36px 40px',
-              color: '#FFFFFF',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 16,
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <Mail size={22} color={C.lightBlue} />
-              <h3 style={{ fontSize: 20, fontWeight: 700, margin: 0, color: '#FFFFFF' }}>
-                Legal & Contractual Questions
-              </h3>
-            </div>
-            <p style={{ fontSize: 15, color: '#94A3B8', lineHeight: 1.7, margin: 0 }}>
-              For custom master services agreements, enterprise NDAs, or commercial procurement questions:
-            </p>
-            <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap', marginTop: 4 }}>
-              <div>
-                <span style={{ fontSize: 12, color: '#64748B', display: 'block', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 700 }}>
-                  Email
-                </span>
-                <a href="mailto:legal@pulse41.com" style={{ color: C.lightBlue, textDecoration: 'none', fontSize: 15, fontWeight: 600 }}>
-                  legal@pulse41.com
-                </a>
-              </div>
-              <div>
-                <span style={{ fontSize: 12, color: '#64748B', display: 'block', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 700 }}>
-                  Enterprise Desk
-                </span>
-                <span style={{ color: '#E2E8F0', fontSize: 15, fontWeight: 600 }}>
-                  contracts@pulse41.com
-                </span>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      </div>
-    </div>
+    <LegalPageLayout
+      currentPath="/terms"
+      eyebrow="LEGAL & AGREEMENTS"
+      title="Terms & Conditions"
+      subtitle="These Terms & Conditions govern access to pulse41.com and outline how Pulse41 structures commercial software engineering and consulting engagements."
+      sections={sections}
+      contactHeading="Commercial & Legal Questions"
+      contactBody="To request an NDA, Master Services Agreement, or Statement of Work template for your organization, contact our team:"
+    />
   )
 }

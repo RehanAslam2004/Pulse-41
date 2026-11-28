@@ -48,22 +48,22 @@ export function AnimatedTransitionText() {
         >
           {/* Line 1 */}
           <motion.span style={{ x: xLine1 }} className="relative block will-change-transform">
-            We architect digital
+            We build software
           </motion.span>
 
           {/* Line 2 */}
           <motion.span style={{ x: xLine2 }} className="block will-change-transform">
-            platforms{' '}
+            and{' '}
             <span className="bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#3B82F6] bg-clip-text text-transparent">
-              &amp; AI systems
+              technology
             </span>
           </motion.span>
 
           {/* Line 3 */}
           <motion.span style={{ x: xLine3 }} className="block will-change-transform">
-            that deliver{' '}
+            that move businesses{' '}
             <span className="relative inline-block px-[0.12em] text-[#0F172A]">
-              results
+              forward
               {/* Hand-drawn Pulse41 Blue ring around "results" */}
               <svg
                 aria-hidden="true"

@@ -6,10 +6,26 @@ export async function middleware(request: NextRequest) {
     request,
   })
 
+  const pathname = request.nextUrl.pathname
+  const isAdminPage = pathname.startsWith('/admin')
+  const isLoginPage = pathname === '/admin/login'
+  const isAdminApi = pathname.startsWith('/api/admin')
+  const isLoginApi = pathname === '/api/admin/auth/login'
+
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
+  // Fail CLOSED if auth backend env vars are missing
   if (!supabaseUrl || !supabaseKey) {
+    if (isAdminApi) {
+      return NextResponse.json(
+        { error: 'Service unavailable: Authentication provider is not configured.' },
+        { status: 503 }
+      )
+    }
+    if (isAdminPage && !isLoginPage) {
+      return NextResponse.redirect(new URL('/admin/login', request.url))
+    }
     return supabaseResponse
   }
 
@@ -38,12 +54,6 @@ export async function middleware(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
-  const pathname = request.nextUrl.pathname
-  const isAdminPage = pathname.startsWith('/admin')
-  const isLoginPage = pathname === '/admin/login'
-  const isAdminApi = pathname.startsWith('/api/admin')
-  const isLoginApi = pathname === '/api/admin/auth/login'
-
   const role = user?.app_metadata?.role
 
   // Protect Admin API Routes
@@ -61,8 +71,13 @@ export async function middleware(request: NextRequest) {
   if (isAdminPage) {
     if (isLoginPage) {
       if (user && role === 'admin') {
-        const nextUrl = request.nextUrl.searchParams.get('next') || '/admin'
-        return NextResponse.redirect(new URL(nextUrl, request.url))
+        const rawNext = request.nextUrl.searchParams.get('next') || '/admin'
+        // Prevent open redirects to external domains
+        const safeNext =
+          rawNext.startsWith('/') && !rawNext.startsWith('//') && !rawNext.includes('\\')
+            ? rawNext
+            : '/admin'
+        return NextResponse.redirect(new URL(safeNext, request.url))
       }
       return supabaseResponse
     }

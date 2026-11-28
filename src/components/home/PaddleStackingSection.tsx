@@ -55,7 +55,7 @@ const slides: SlideItem[] = [
       {
         icon: FileCheck2,
         label: 'Full IP Ownership',
-        detail: 'Source code and architecture transferred on handoff',
+        detail: 'Source code and technical documentation transferred on handoff',
       },
       {
         icon: Code2,
@@ -72,13 +72,13 @@ const slides: SlideItem[] = [
   {
     id: 'core-engineering',
     category: 'Software & Cloud',
-    title: 'Full-Lifecycle Software & Cloud Architecture',
+    title: 'Software Development & Cloud Solutions',
     description:
       'We build responsive web applications, portals, SaaS products, and enterprise integrations designed for long-term reliability and clean maintainability.',
-    highlight: 'TypeScript-first architecture, API integrations, and automated testing discipline.',
-    ctaText: 'Explore Engineering Services',
+    highlight: 'TypeScript-first engineering, API integrations, and automated testing discipline.',
+    ctaText: 'Explore Services',
     ctaHref: '/services',
-    panelTitle: 'Modern Application Architecture',
+    panelTitle: 'Modern Software Engineering',
     rows: [
       {
         icon: Globe2,
@@ -130,7 +130,7 @@ const slides: SlideItem[] = [
     category: 'Security & Infrastructure',
     title: 'Resilient Cloud & Privacy-Ready Security',
     description:
-      'Architected for stability and governance across cloud environments with least-privilege access controls, secrets management, and US/EU privacy alignment.',
+      'Built for reliability, security and scalability across cloud environments with least-privilege access controls, secrets management, and US/EU privacy alignment.',
     highlight: 'Security and privacy built into every stage of delivery and managed operations.',
     ctaText: 'Explore Cloud & Security',
     ctaHref: '/services',

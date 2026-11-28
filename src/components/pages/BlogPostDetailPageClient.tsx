@@ -139,15 +139,17 @@ export function BlogPostDetailPageClient({
                       <div className="w-7 h-7 rounded-lg bg-blue-600 text-white font-mono font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm">
                         {num}
                       </div>
-                      <div
-                        className="text-slate-700 leading-relaxed text-base sm:text-lg"
-                        dangerouslySetInnerHTML={{
-                          __html: text.replace(
-                            /\*\*(.*?)\*\*/g,
-                            '<strong class="text-slate-900 font-semibold">$1</strong>'
-                          ),
-                        }}
-                      />
+                      <div className="text-slate-700 leading-relaxed text-base sm:text-lg">
+                        {text.split(/(\*\*.*?\*\*)/g).map((part, pIdx) =>
+                          part.startsWith('**') && part.endsWith('**') ? (
+                            <strong key={pIdx} className="text-slate-900 font-semibold">
+                              {part.slice(2, -2)}
+                            </strong>
+                          ) : (
+                            <span key={pIdx}>{part}</span>
+                          )
+                        )}
+                      </div>
                     </div>
                   )
                 })}
@@ -160,21 +162,25 @@ export function BlogPostDetailPageClient({
             const lines = trimmed.split('\n')
             return (
               <ul key={idx} className="my-6 space-y-3 pl-2">
-                {lines.map((line, lIdx) => (
-                  <li key={lIdx} className="flex items-start gap-3 text-slate-700 leading-relaxed text-base sm:text-lg">
-                    <span className="w-2 h-2 rounded-full bg-blue-600 mt-2.5 flex-shrink-0" />
-                    <span
-                      dangerouslySetInnerHTML={{
-                        __html: line
-                          .replace(/^-\s+/, '')
-                          .replace(
-                            /\*\*(.*?)\*\*/g,
-                            '<strong class="text-slate-900 font-semibold">$1</strong>'
-                          ),
-                      }}
-                    />
-                  </li>
-                ))}
+                {lines.map((line, lIdx) => {
+                  const cleanLine = line.replace(/^-\s+/, '')
+                  return (
+                    <li key={lIdx} className="flex items-start gap-3 text-slate-700 leading-relaxed text-base sm:text-lg">
+                      <span className="w-2 h-2 rounded-full bg-blue-600 mt-2.5 flex-shrink-0" />
+                      <span>
+                        {cleanLine.split(/(\*\*.*?\*\*)/g).map((part, pIdx) =>
+                          part.startsWith('**') && part.endsWith('**') ? (
+                            <strong key={pIdx} className="text-slate-900 font-semibold">
+                              {part.slice(2, -2)}
+                            </strong>
+                          ) : (
+                            <span key={pIdx}>{part}</span>
+                          )
+                        )}
+                      </span>
+                    </li>
+                  )
+                })}
               </ul>
             )
           }
@@ -184,13 +190,17 @@ export function BlogPostDetailPageClient({
             <p
               key={idx}
               className="text-slate-700 leading-relaxed text-base sm:text-lg"
-              dangerouslySetInnerHTML={{
-                __html: trimmed.replace(
-                  /\*\*(.*?)\*\*/g,
-                  '<strong class="text-slate-900 font-semibold">$1</strong>'
-                ),
-              }}
-            />
+            >
+              {trimmed.split(/(\*\*.*?\*\*)/g).map((part, pIdx) =>
+                part.startsWith('**') && part.endsWith('**') ? (
+                  <strong key={pIdx} className="text-slate-900 font-semibold">
+                    {part.slice(2, -2)}
+                  </strong>
+                ) : (
+                  <span key={pIdx}>{part}</span>
+                )
+              )}
+            </p>
           )
         })}
       </div>
@@ -455,7 +465,7 @@ export function BlogPostDetailPageClient({
                         href="/contact"
                         className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-700"
                       >
-                        <span>Schedule a consultation with our architects</span>
+                        <span>Discuss your project with our team</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>
@@ -472,7 +482,7 @@ export function BlogPostDetailPageClient({
                       Pulse41 Executive Intelligence
                     </h3>
                     <p className="text-sm text-slate-300 mb-6 max-w-lg mx-auto leading-relaxed">
-                      Join 12,000+ technology leaders receiving our monthly whitepapers, architectural blueprints, and engineering benchmarks.
+                      Subscribe to receive practical engineering guides, AI implementation notes, and technology updates from Pulse41.
                     </p>
 
                     <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">

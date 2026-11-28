@@ -146,7 +146,7 @@ export function ServiceDetailPageClient({
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-1.5 h-1.5 rounded-full bg-[#3B82F6]" />
-                  <span className="text-[#CBD5E1]">ISO 27001 / SOC 2 Ready</span>
+                  <span className="text-[#CBD5E1]">Security &amp; Privacy Controls</span>
                 </div>
               </div>
             </div>
@@ -206,7 +206,7 @@ export function ServiceDetailPageClient({
                   </h3>
 
                   <p className="text-xs sm:text-[13px] text-[#64748B] leading-relaxed mb-4">
-                    Architected for enterprise resilience, deterministic execution, and seamless multi-system interoperability.
+                    Built for reliability, security and scalability across web, cloud, and enterprise systems.
                   </p>
                 </div>
 
@@ -281,7 +281,7 @@ export function ServiceDetailPageClient({
                   'Data minimization and controlled access perimeters',
                   'Security-aware architecture and verified code reviews',
                   'Formal sprint milestone verification and acceptance gates',
-                  'ISO 27001, SOC 2 and GDPR compliance alignment',
+                  'Security-aware engineering and privacy-readiness documentation',
                 ]).map((control, i) => (
                   <div
                     key={i}
@@ -433,7 +433,7 @@ export function ServiceDetailPageClient({
                 </h2>
 
                 <p className="text-base sm:text-lg text-[#CBD5E1] max-w-xl mx-auto mb-10 leading-relaxed">
-                  Engage our principal architects to review your technical requirements and configure a dedicated delivery pod.
+                  Speak with our engineering team to review your requirements and configure the right delivery model.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

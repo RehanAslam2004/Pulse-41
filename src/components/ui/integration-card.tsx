@@ -201,7 +201,7 @@ export function getIndustryNodes(slug: string, industryName?: string): Integrati
         { id: "ecom", name: "Headless E-Commerce", icon: Store, delay: 0.1, ...DEFAULT_COORDS[0], path: DEFAULT_PATHS[0] },
         { id: "pos", name: "Omnichannel POS Sync", icon: Boxes, delay: 0.25, ...DEFAULT_COORDS[1], path: DEFAULT_PATHS[1] },
         { id: "inv", name: "Real-Time Inventory Mesh", icon: Database, delay: 0.4, ...DEFAULT_COORDS[2], path: DEFAULT_PATHS[2] },
-        { id: "pay", name: "PCI-DSS Payment Gateways", icon: Lock, delay: 0.55, ...DEFAULT_COORDS[3], path: DEFAULT_PATHS[3] },
+        { id: "pay", name: "Payment Gateway APIs", icon: Lock, delay: 0.55, ...DEFAULT_COORDS[3], path: DEFAULT_PATHS[3] },
         { id: "crm", name: "Customer Loyalty Engine", icon: Workflow, delay: 0.7, ...DEFAULT_COORDS[4], path: DEFAULT_PATHS[4] },
         { id: "rec", name: "AI Recommendation Grid", icon: Cpu, delay: 0.85, ...DEFAULT_COORDS[5], path: DEFAULT_PATHS[5] },
       ];
