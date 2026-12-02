@@ -11,6 +11,7 @@ export async function middleware(request: NextRequest) {
   const isLoginPage = pathname === '/admin/login'
   const isAdminApi = pathname.startsWith('/api/admin')
   const isLoginApi = pathname === '/api/admin/auth/login'
+  const isMfaApi = pathname === '/api/admin/auth/mfa'
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
@@ -55,13 +56,29 @@ export async function middleware(request: NextRequest) {
   } = await supabase.auth.getUser()
 
   const role = user?.app_metadata?.role
+  const isAdminUser = Boolean(user && role === 'admin')
+
+  // Check whether this admin has an enrolled MFA factor that still requires AAL2 verification
+  let mfaPending = false
+  if (isAdminUser && !isLoginApi) {
+    const { data: aalData } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
+    if (aalData?.nextLevel === 'aal2' && aalData?.currentLevel !== 'aal2') {
+      mfaPending = true
+    }
+  }
 
   // Protect Admin API Routes
   if (isAdminApi && !isLoginApi) {
-    if (!user || role !== 'admin') {
+    if (!isAdminUser) {
       return NextResponse.json(
         { error: 'Unauthorized: Administrator access required.' },
         { status: 401 }
+      )
+    }
+    if (mfaPending && !isMfaApi) {
+      return NextResponse.json(
+        { error: 'Two-factor authentication verification required.' },
+        { status: 403 }
       )
     }
     return supabaseResponse
@@ -70,7 +87,7 @@ export async function middleware(request: NextRequest) {
   // Protect Admin UI Pages
   if (isAdminPage) {
     if (isLoginPage) {
-      if (user && role === 'admin') {
+      if (isAdminUser && !mfaPending) {
         const rawNext = request.nextUrl.searchParams.get('next') || '/admin'
         // Prevent open redirects to external domains
         const safeNext =
@@ -82,7 +99,7 @@ export async function middleware(request: NextRequest) {
       return supabaseResponse
     }
 
-    if (!user || role !== 'admin') {
+    if (!isAdminUser || mfaPending) {
       const loginUrl = new URL('/admin/login', request.url)
       loginUrl.searchParams.set('next', pathname)
       return NextResponse.redirect(loginUrl)

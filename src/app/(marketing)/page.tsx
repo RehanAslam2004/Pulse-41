@@ -25,7 +25,7 @@ export default async function HomePage() {
     <HomePageClient
       industriesData={industries}
       blogPostsData={blogPosts}
-      caseStudyData={caseStudies[0]}
+      caseStudiesData={caseStudies}
     />
   )
 }

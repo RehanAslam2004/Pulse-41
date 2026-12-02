@@ -45,7 +45,7 @@ const solutionDeploymentSteps: Step[] = [
   },
   {
     title: 'Security Lock',
-    description: 'Conduct penetration testing, encryption audits, and compliance validation.',
+    description: 'Conduct security reviews, vulnerability scanning, encryption checks, and readiness validation.',
     colorTheme: 'blue',
   },
   {

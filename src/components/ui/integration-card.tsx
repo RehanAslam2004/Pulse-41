@@ -126,7 +126,7 @@ export function getServiceNodes(slug: string): IntegrationItem[] {
       return [
         { id: "iam", name: "Zero Trust IAM", icon: Key, delay: 0.1, ...DEFAULT_COORDS[0], path: DEFAULT_PATHS[0] },
         { id: "soc2", name: "SOC 2 & ISO 27001", icon: Shield, delay: 0.25, ...DEFAULT_COORDS[1], path: DEFAULT_PATHS[1] },
-        { id: "pen", name: "Penetration Testing", icon: Lock, delay: 0.4, ...DEFAULT_COORDS[2], path: DEFAULT_PATHS[2] },
+        { id: "pen", name: "Vulnerability Scanning", icon: Lock, delay: 0.4, ...DEFAULT_COORDS[2], path: DEFAULT_PATHS[2] },
         { id: "enc", name: "End-to-End Encryption", icon: Key, delay: 0.55, ...DEFAULT_COORDS[3], path: DEFAULT_PATHS[3] },
         { id: "secops", name: "24/7 SIEM & Detection", icon: Activity, delay: 0.7, ...DEFAULT_COORDS[4], path: DEFAULT_PATHS[4] },
         { id: "audit", name: "Auditable Access Logs", icon: FileCheck, delay: 0.85, ...DEFAULT_COORDS[5], path: DEFAULT_PATHS[5] },

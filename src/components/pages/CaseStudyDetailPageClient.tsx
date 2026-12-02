@@ -66,7 +66,7 @@ export function CaseStudyDetailPageClient({
             {/* Badges row */}
             <div className="flex flex-wrap items-center gap-3 mb-6 text-xs">
               <span className="px-3 py-1 rounded-md bg-blue-600 text-white font-bold text-[10px] tracking-wider uppercase shadow-sm">
-                {caseStudy.tag} DELIVERY BLUEPRINT
+                {caseStudy.tag} REFERENCE BLUEPRINT
               </span>
               <span className="text-slate-600">·</span>
               <span className="text-slate-300 font-semibold tracking-wider uppercase text-[11px] flex items-center gap-1.5">
@@ -117,7 +117,7 @@ export function CaseStudyDetailPageClient({
             <div className="flex flex-wrap items-center gap-6 pt-6 text-xs text-slate-400">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                <span className="text-slate-300 font-medium">Representative Architecture Blueprint</span>
+                <span className="text-slate-300 font-medium">Reference Blueprint</span>
               </div>
               <div className="flex items-center gap-2">
                 <TrendingUp className="w-4 h-4 text-blue-400" />

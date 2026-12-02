@@ -29,6 +29,10 @@ export interface SignInPageProps {
   onResetPassword?: () => void
   backLink?: React.ReactNode
   showSocial?: boolean
+  mfaRequired?: boolean
+  mfaCode?: string
+  onMfaCodeChange?: (val: string) => void
+  onCancelMfa?: () => void
 }
 
 // --- SUB-COMPONENTS ---
@@ -70,6 +74,10 @@ export const SignInPage: React.FC<SignInPageProps> = ({
   onSignIn,
   onResetPassword,
   backLink,
+  mfaRequired = false,
+  mfaCode = '',
+  onMfaCodeChange,
+  onCancelMfa,
 }) => {
   const [showPassword, setShowPassword] = useState(false)
   const [rememberMe, setRememberMe] = useState(true)
@@ -111,71 +119,109 @@ export const SignInPage: React.FC<SignInPageProps> = ({
             )}
 
             <form className="space-y-4" onSubmit={onSignIn}>
-              <div className="animate-element animate-delay-300">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-600 block mb-1.5">
-                  Email Address
-                </label>
-                <GlassInputWrapper>
-                  <input
-                    name="email"
-                    type="email"
-                    required
-                    value={emailValue}
-                    onChange={(e) => onEmailChange?.(e.target.value)}
-                    placeholder="Enter your corporate email address"
-                    className="w-full bg-transparent text-sm p-3.5 rounded-2xl focus:outline-none text-slate-900 placeholder-slate-400"
-                  />
-                </GlassInputWrapper>
-              </div>
-
-              <div className="animate-element animate-delay-400">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-600 block mb-1.5">
-                  Password
-                </label>
-                <GlassInputWrapper>
-                  <div className="relative">
-                    <input
-                      name="password"
-                      type={showPassword ? 'text' : 'password'}
-                      required
-                      value={passwordValue}
-                      onChange={(e) => onPasswordChange?.(e.target.value)}
-                      placeholder="Enter your password"
-                      className="w-full bg-transparent text-sm p-3.5 pr-12 rounded-2xl focus:outline-none text-slate-900 placeholder-slate-400"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer"
-                      aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    >
-                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
+              {mfaRequired ? (
+                <>
+                  <div className="animate-element animate-delay-300">
+                    <label className="text-xs font-bold uppercase tracking-wider text-slate-600 block mb-1.5">
+                      Authenticator Verification Code
+                    </label>
+                    <GlassInputWrapper>
+                      <input
+                        name="mfaCode"
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="one-time-code"
+                        maxLength={6}
+                        required
+                        value={mfaCode}
+                        onChange={(e) => onMfaCodeChange?.(e.target.value.replace(/[^\d]/g, '').slice(0, 6))}
+                        placeholder="Enter 6-digit TOTP code"
+                        className="w-full bg-transparent text-base tracking-[0.3em] font-mono p-3.5 rounded-2xl focus:outline-none text-slate-900 placeholder-slate-400"
+                      />
+                    </GlassInputWrapper>
                   </div>
-                </GlassInputWrapper>
-              </div>
 
-              <div className="animate-element animate-delay-500 flex items-center justify-between text-xs pt-1">
-                <label className="flex items-center gap-2 cursor-pointer select-none text-slate-600 hover:text-slate-900">
-                  <input
-                    type="checkbox"
-                    checked={rememberMe}
-                    onChange={(e) => setRememberMe(e.target.checked)}
-                    className="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
-                  />
-                  <span>Keep me signed in</span>
-                </label>
+                  {onCancelMfa && (
+                    <div className="flex justify-end text-xs">
+                      <button
+                        type="button"
+                        onClick={onCancelMfa}
+                        className="hover:underline text-slate-500 hover:text-slate-700 font-semibold cursor-pointer"
+                      >
+                        Use a different account
+                      </button>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <>
+                  <div className="animate-element animate-delay-300">
+                    <label className="text-xs font-bold uppercase tracking-wider text-slate-600 block mb-1.5">
+                      Email Address
+                    </label>
+                    <GlassInputWrapper>
+                      <input
+                        name="email"
+                        type="email"
+                        required
+                        value={emailValue}
+                        onChange={(e) => onEmailChange?.(e.target.value)}
+                        placeholder="Enter your corporate email address"
+                        className="w-full bg-transparent text-sm p-3.5 rounded-2xl focus:outline-none text-slate-900 placeholder-slate-400"
+                      />
+                    </GlassInputWrapper>
+                  </div>
 
-                {onResetPassword && (
-                  <button
-                    type="button"
-                    onClick={onResetPassword}
-                    className="hover:underline text-blue-600 hover:text-blue-700 font-semibold cursor-pointer"
-                  >
-                    Reset password
-                  </button>
-                )}
-              </div>
+                  <div className="animate-element animate-delay-400">
+                    <label className="text-xs font-bold uppercase tracking-wider text-slate-600 block mb-1.5">
+                      Password
+                    </label>
+                    <GlassInputWrapper>
+                      <div className="relative">
+                        <input
+                          name="password"
+                          type={showPassword ? 'text' : 'password'}
+                          required
+                          value={passwordValue}
+                          onChange={(e) => onPasswordChange?.(e.target.value)}
+                          placeholder="Enter your password"
+                          className="w-full bg-transparent text-sm p-3.5 pr-12 rounded-2xl focus:outline-none text-slate-900 placeholder-slate-400"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowPassword(!showPassword)}
+                          className="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer"
+                          aria-label={showPassword ? 'Hide password' : 'Show password'}
+                        >
+                          {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                        </button>
+                      </div>
+                    </GlassInputWrapper>
+                  </div>
+
+                  <div className="animate-element animate-delay-500 flex items-center justify-between text-xs pt-1">
+                    <label className="flex items-center gap-2 cursor-pointer select-none text-slate-600 hover:text-slate-900">
+                      <input
+                        type="checkbox"
+                        checked={rememberMe}
+                        onChange={(e) => setRememberMe(e.target.checked)}
+                        className="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                      />
+                      <span>Keep me signed in</span>
+                    </label>
+
+                    {onResetPassword && (
+                      <button
+                        type="button"
+                        onClick={onResetPassword}
+                        className="hover:underline text-blue-600 hover:text-blue-700 font-semibold cursor-pointer"
+                      >
+                        Reset password
+                      </button>
+                    )}
+                  </div>
+                </>
+              )}
 
               <button
                 type="submit"
@@ -185,10 +231,10 @@ export const SignInPage: React.FC<SignInPageProps> = ({
                 {loading ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Authenticating...</span>
+                    <span>{mfaRequired ? 'Verifying Code...' : 'Authenticating...'}</span>
                   </>
                 ) : (
-                  <span>Sign In</span>
+                  <span>{mfaRequired ? 'Verify & Sign In' : 'Sign In'}</span>
                 )}
               </button>
             </form>

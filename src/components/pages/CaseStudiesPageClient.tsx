@@ -22,7 +22,7 @@ import type { CaseStudyItem } from '@/lib/supabase/queries'
 type Filter = 'ALL' | 'AI' | 'SOFTWARE' | 'WEB' | 'MOBILE' | 'DATA'
 
 const FILTERS: { id: Filter; label: string }[] = [
-  { id: 'ALL', label: 'All Deliveries' },
+  { id: 'ALL', label: 'All Blueprints' },
   { id: 'AI', label: 'Applied AI' },
   { id: 'SOFTWARE', label: 'Software Engineering' },
   { id: 'WEB', label: 'Web Platforms' },
@@ -73,7 +73,7 @@ export function CaseStudiesPageClient({ caseStudies }: { caseStudies?: CaseStudy
           <Reveal>
             <div className="max-w-4xl">
               <span className="text-xs font-bold text-blue-400 tracking-[0.2em] uppercase block mb-4">
-                Representative Architecture Blueprints
+                Reference Blueprints
               </span>
               <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-[1.05]">
                 FROM CHALLENGE TO <br />
@@ -115,7 +115,7 @@ export function CaseStudiesPageClient({ caseStudies }: { caseStudies?: CaseStudy
       <nav className="sticky top-16 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-1 sm:gap-2 overflow-x-auto py-3 no-scrollbar">
-            {FILTERS.map((f) => {
+            {FILTERS.filter((f) => f.id === 'ALL' || (filterCounts[f.id] ?? 0) > 0).map((f) => {
               const count = filterCounts[f.id] ?? 0
               const isActive = activeFilter === f.id
 
@@ -152,7 +152,7 @@ export function CaseStudiesPageClient({ caseStudies }: { caseStudies?: CaseStudy
               <div className="flex items-center justify-between mb-6">
                 <span className="text-xs font-bold text-blue-600 uppercase tracking-widest flex items-center gap-2">
                   <Sparkles className="w-3.5 h-3.5" />
-                  Featured Delivery Blueprint
+                  Featured Reference Blueprint
                 </span>
                 <span className="text-xs text-slate-500 font-medium">Enterprise Modernization</span>
               </div>
@@ -253,10 +253,10 @@ export function CaseStudiesPageClient({ caseStudies }: { caseStudies?: CaseStudy
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-4 border-b border-slate-200">
             <div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                {activeFilter === 'ALL' ? 'Sector Delivery Profiles' : `${activeFilter} Case Studies`}
+                {activeFilter === 'ALL' ? 'Reference Blueprints' : `${activeFilter} Reference Blueprints`}
               </h2>
               <p className="text-sm text-slate-500 mt-1">
-                Showing {filtered.length} verified production delivery {filtered.length === 1 ? 'profile' : 'profiles'}
+                Showing {filtered.length} reference {filtered.length === 1 ? 'blueprint' : 'blueprints'}
               </p>
             </div>
           </div>
@@ -359,14 +359,14 @@ export function CaseStudiesPageClient({ caseStudies }: { caseStudies?: CaseStudy
 
                     {/* Bottom CTA Link */}
                     <div className="flex items-center justify-between">
-                      <span className="text-xs text-slate-400 font-medium">
-                        Verified Production Deployment
+                      <span className="text-xs text-slate-500 font-medium">
+                        Reference Blueprint
                       </span>
                       <Link
                         href={`/case-studies/${cs.slug}`}
                         className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-700 group/link"
                       >
-                        <span>View Delivery Blueprint</span>
+                        <span>View Reference Blueprint</span>
                         <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-1" />
                       </Link>
                     </div>

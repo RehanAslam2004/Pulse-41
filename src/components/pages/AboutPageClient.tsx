@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { C } from '@/lib/design/tokens'
 import { Reveal } from '@/components/motion/Reveal'
 import { company } from '@/content/company'
-import { ImageAutoSlider } from '@/components/ui/image-auto-slider'
 import { CheckCircle2, ArrowRight } from 'lucide-react'
 
 const deliveryPractices = [
@@ -47,10 +46,10 @@ export function AboutPageClient() {
             clipPath: 'polygon(14% 0, 100% 0, 100% 100%, 0% 100%)',
           }}
         >
-          {/* Engineering workspace photo */}
+          {/* Abstract engineering visual */}
           <img
-            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80"
-            alt="Pulse41 Engineering & Delivery"
+            src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80"
+            alt="Abstract circuit and computing hardware representing Pulse41 software engineering"
             className="w-full h-full object-cover"
           />
           {/* Subtle gradient overlay to blend into the brand */}
@@ -202,30 +201,7 @@ export function AboutPageClient() {
         </div>
       </section>
 
-      {/* ── 4. CULTURAL PERSPECTIVE GALLERY ─────────────────────────────── */}
-      <section className="py-24 sm:py-28 bg-[#0F172A] text-white border-b border-slate-800 relative overflow-hidden">
-        {/* Ambient Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-[#3B82F6]/10 blur-[140px] rounded-full pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
-          <Reveal className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            <div className="text-xs font-bold tracking-[0.2em] text-[#93C5FD] uppercase mb-3">
-              OUR PERSPECTIVE
-            </div>
-            <h2 className="text-[clamp(2rem,3.5vw,3rem)] font-extrabold text-white tracking-[-0.03em] mb-4 leading-tight">
-              Global Vision &amp; Disciplined Craft
-            </h2>
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              A look into the environments, mindset, and standards powering Pulse41 engineering and strategic delivery.
-            </p>
-          </Reveal>
-        </div>
-
-        {/* 21st.dev Infinite Scroll Auto Slider */}
-        <ImageAutoSlider speedSeconds={35} />
-      </section>
-
-      {/* ── 5. US & EUROPEAN MARKET DELIVERY STANDARDS ──────────────────── */}
+      {/* ── 4. US & EUROPEAN MARKET DELIVERY STANDARDS ──────────────────── */}
       <section className="py-24 sm:py-28 px-4 sm:px-8 bg-white border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto">
           <Reveal className="text-center max-w-3xl mx-auto mb-16">

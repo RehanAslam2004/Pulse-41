@@ -42,7 +42,7 @@ const industryDeploymentSteps: Step[] = [
   },
   {
     title: 'Compliance Gating',
-    description: 'Conduct security penetration testing, audit log validation, and governance sign-off.',
+    description: 'Conduct application security reviews, vulnerability scanning, audit log validation, and governance sign-off.',
     colorTheme: 'blue',
   },
   {
@@ -276,7 +276,7 @@ export function IndustryDetailPageClient({
                   },
                   {
                     title: 'Formal Acceptance Gating & Certification',
-                    desc: 'Independent code verification and security penetration testing before institutional sign-off.',
+                    desc: 'Structured code reviews and vulnerability scanning (with licensed penetration testing coordinated via independent partners where required).',
                     badge: 'SOC2 / ISO READY',
                   },
                 ].map((item, i) => (

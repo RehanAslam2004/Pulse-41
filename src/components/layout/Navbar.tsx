@@ -442,27 +442,8 @@ export function Navbar() {
             </nav>
           </div>
 
-          {/* ── 3. RIGHT ACTION AREA (LOGIN + CONSULT CTA + HAMBURGER) ── */}
+          {/* ── 3. RIGHT ACTION AREA (CONSULT CTA + HAMBURGER) ── */}
           <div className="p41-actions-wrap" style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
-            {/* Login button (desktop only; mobile uses Admin Login inside drawer) */}
-            <Link
-              href="/admin/login"
-              style={{
-                fontFamily: 'var(--font-inter, Inter, sans-serif)',
-                fontSize: 14,
-                fontWeight: 600,
-                color: '#1E293B',
-                textDecoration: 'none',
-                padding: '8px 16px',
-                borderRadius: 8,
-                transition: 'color 0.15s, background-color 0.15s',
-                alignItems: 'center',
-                whiteSpace: 'nowrap',
-              }}
-              className="p41-login-desktop hover:text-blue-600 hover:bg-slate-100"
-            >
-              Login
-            </Link>
 
             {/* Primary CTA */}
             <Link
@@ -1793,26 +1774,8 @@ export function Navbar() {
               Case Studies
             </Link>
 
-            {/* Mobile Actions: Login & Consult */}
+            {/* Mobile Actions: Primary CTA */}
             <div style={{ marginTop: 'auto', paddingTop: 24, display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <Link
-                href="/admin/login"
-                onClick={() => setMobileMenuOpen(false)}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  height: 44,
-                  borderRadius: 8,
-                  border: '1px solid #CBD5E1',
-                  color: C.navy,
-                  textDecoration: 'none',
-                  fontSize: 15,
-                  fontWeight: 600,
-                }}
-              >
-                Admin Login
-              </Link>
 
               <Link
                 href="/contact"

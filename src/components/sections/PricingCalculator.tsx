@@ -41,7 +41,7 @@ const DURATIONS = [
 /* ── Add-on Options ─────────────────────────────────────────────────── */
 const ADDONS = [
   { id: 'sla', label: '24/7 Priority SLA', price: 1500, unit: '/mo', desc: 'Round-the-clock incident response' },
-  { id: 'security', label: 'Security Audit', price: 2000, unit: 'once', desc: 'Full penetration testing & report' },
+  { id: 'security', label: 'Security Review & Vulnerability Scan', price: 2000, unit: 'once', desc: 'Application security review, vulnerability scan & remediation report' },
   { id: 'cicd', label: 'CI/CD Pipeline Setup', price: 1000, unit: 'once', desc: 'Automated deployment workflows' },
 ]
 

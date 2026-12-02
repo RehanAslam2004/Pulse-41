@@ -268,13 +268,6 @@ export function Footer() {
                 {item.label}
               </Link>
             ))}
-            <Link
-              href="/admin/login"
-              style={{ fontSize: 13, color: '#475569', textDecoration: 'none', transition: 'color 0.2s' }}
-              className="hover:text-blue-400"
-            >
-              Admin Portal
-            </Link>
           </div>
         </div>
       </div>

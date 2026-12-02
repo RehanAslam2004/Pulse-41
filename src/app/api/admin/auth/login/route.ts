@@ -147,12 +147,29 @@ export async function POST(request: Request) {
       )
     }
 
-    // 6. Successful Authentication: Reset Rate Limit
+    // 6. Successful Password Authentication: Reset Rate Limit
     rateLimitMap.delete(rateLimitKey)
+
+    // 7. Check if TOTP MFA (AAL2) is enrolled and required for this admin account
+    const { data: aalData } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
+    if (aalData?.nextLevel === 'aal2' && aalData?.currentLevel !== 'aal2') {
+      const { data: factorsData } = await supabase.auth.mfa.listFactors()
+      const verifiedTotp = factorsData?.totp?.find((f) => f.status === 'verified')
+      if (verifiedTotp) {
+        console.log(`[SECURITY AUDIT] Admin password verified; awaiting TOTP MFA for ${normalizedEmail} from ${ip}`)
+        return NextResponse.json({
+          success: true,
+          requiresMfa: true,
+          factorId: verifiedTotp.id,
+        })
+      }
+    }
+
     console.log(`[SECURITY AUDIT] Successful admin sign-in: ${normalizedEmail} from ${ip}`)
 
     return NextResponse.json({
       success: true,
+      requiresMfa: false,
       user: {
         id: data.user.id,
         email: data.user.email,

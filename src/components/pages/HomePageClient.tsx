@@ -11,46 +11,53 @@ import { ProudClientsSection } from '@/components/home/ProudClientsSection'
 import Timeline from '@/components/ui/timeline'
 import { InsideStudioSection } from '@/components/home/InsideStudioSection'
 import CaseStackScroll, {
-  defaultPulseCaseCards,
   type CaseCard,
+  type CaseFaceKind,
 } from '@/components/ui/case-stack-scroll'
 import { FeatureBento } from '@/components/ui/feature-bento'
 
 import type { Industry } from '@/content/industries'
 import { fallbackBlogPosts } from '@/content/blog'
+import { fallbackCaseStudies } from '@/content/case-studies'
 import type { BlogPostItem, CaseStudyItem } from '@/lib/supabase/queries'
+
+function resolveCaseFace(slug: string, tag: string): CaseFaceKind | undefined {
+  if (slug.includes('commerce') || slug.includes('inventory')) return 'commerce'
+  if (slug.includes('risk') || slug.includes('intelligence')) return 'risk-ai'
+  if (slug.includes('learning') || slug.includes('assessment')) return 'edtech'
+  if (slug.includes('patient') || slug.includes('health')) return 'healthcare'
+  if (tag === 'AI') return 'risk-ai'
+  if (tag === 'WEB') return 'edtech'
+  if (tag === 'MOBILE') return 'healthcare'
+  if (tag === 'SOFTWARE') return 'commerce'
+  return undefined
+}
 
 export function HomePageClient({
   blogPostsData,
-  caseStudyData,
+  caseStudiesData,
 }: {
   industriesData?: Industry[]
   blogPostsData?: BlogPostItem[]
-  caseStudyData?: CaseStudyItem
+  caseStudiesData?: CaseStudyItem[]
 } = {}) {
   const allArticles =
     blogPostsData && blogPostsData.length > 0
       ? blogPostsData.slice(0, 3)
       : fallbackBlogPosts.slice(0, 3)
 
-  // If Supabase supplies a live featured case study not already in the default list, prepend it
-  const stackCards: CaseCard[] = (() => {
-    if (!caseStudyData) return defaultPulseCaseCards
-    const targetHref = `/case-studies/${caseStudyData.slug}`
-    const alreadyExists = defaultPulseCaseCards.some((c) => c.href === targetHref)
-    if (alreadyExists) return defaultPulseCaseCards
-    return [
-      {
-        title: caseStudyData.title,
-        category: caseStudyData.industry,
-        subtitle: caseStudyData.solution,
-        image: caseStudyData.coverImageUrl || undefined,
-        face: 'commerce',
-        href: targetHref,
-      },
-      ...defaultPulseCaseCards.slice(0, 9),
-    ]
-  })()
+  // Single source of truth for published case studies / reference blueprints
+  const publishedCases =
+    caseStudiesData && caseStudiesData.length > 0 ? caseStudiesData : fallbackCaseStudies
+
+  const stackCards: CaseCard[] = publishedCases.map((cs) => ({
+    title: cs.title,
+    category: cs.industry,
+    subtitle: cs.solution,
+    image: cs.coverImageUrl || undefined,
+    face: resolveCaseFace(cs.slug, cs.tag),
+    href: `/case-studies/${cs.slug}`,
+  }))
 
   return (
     <div className="page-enter">
@@ -105,7 +112,11 @@ export function HomePageClient({
         </div>
 
         <div className="w-full">
-          <CaseStackScroll cards={stackCards} />
+          <CaseStackScroll
+            cards={stackCards}
+            countLabel="blueprints"
+            tagline={["Reference", "blueprints"]}
+          />
         </div>
       </section>
 

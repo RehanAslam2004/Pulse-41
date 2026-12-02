@@ -176,7 +176,7 @@ export function InsideStudioSection() {
                     setActiveIdx(idx);
                   }
                 }}
-                aria-label={`View ${card.title} (${card.platform})`}
+                aria-label={`View ${card.title} (${card.category})`}
                 animate={{
                   x: `calc(${translateXPercent}% + ${liveXOffset}px)`,
                   y: translateY,
@@ -194,7 +194,7 @@ export function InsideStudioSection() {
               >
                 <img
                   src={card.imageUrl}
-                  alt={card.title}
+                  alt={card.imageAlt}
                   draggable={false}
                   className="h-full w-full object-cover pointer-events-none transition-transform duration-500 group-hover:scale-105"
                 />
@@ -208,10 +208,10 @@ export function InsideStudioSection() {
                   }`}
                 />
 
-                {/* Top-right platform indicator */}
+                {/* Top-right capability label */}
                 {isCenter && (
                   <span className="pointer-events-none absolute top-3.5 right-3.5 rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold text-[#0F172A] shadow-sm backdrop-blur-md">
-                    {card.platform}
+                    {card.category}
                   </span>
                 )}
 
@@ -261,11 +261,11 @@ export function InsideStudioSection() {
             id="inside-studio-heading"
             className="text-[clamp(32px,4.5vw,56px)] font-extrabold tracking-[-0.035em] text-[#0F172A] leading-[1.08] m-0"
           >
-            Inside the <span className="text-[#2563EB]">Studio</span>
+            Engineering <span className="text-[#2563EB]">Focus</span>
           </h2>
 
           <p className="mx-auto mt-3 max-w-lg text-sm sm:text-base text-slate-600 leading-relaxed">
-            Drag cards left or right to browse how our engineers and delivery teams ship across products, AI, and design systems.
+            Drag cards left or right to browse our core delivery practices across custom software, applied AI, cloud platforms, and analytics.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
@@ -274,22 +274,26 @@ export function InsideStudioSection() {
               className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] hover:bg-[#2563EB] px-6 py-2.5 text-sm font-semibold text-white transition-colors"
               style={{ textDecoration: 'none' }}
             >
-              <span>Explore {activeCard.platform} Highlight</span>
+              <span>Explore {activeCard.ctaLabel}</span>
               <ArrowUpRight className="size-4" />
             </Link>
 
-            <div className="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm font-semibold text-slate-600">
-              {studioSocialLinks.map((social) => (
-                <Link
-                  key={social.name}
-                  href={social.href}
-                  className="hover:text-[#2563EB] transition-colors underline underline-offset-4 decoration-slate-300 hover:decoration-[#2563EB]"
-                  style={{ textDecoration: 'underline' }}
-                >
-                  {social.name}
-                </Link>
-              ))}
-            </div>
+            {studioSocialLinks.length > 0 && (
+              <div className="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm font-semibold text-slate-600">
+                {studioSocialLinks.map((social) => (
+                  <a
+                    key={social.name}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#2563EB] transition-colors underline underline-offset-4 decoration-slate-300 hover:decoration-[#2563EB]"
+                    style={{ textDecoration: 'underline' }}
+                  >
+                    {social.name}
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>
