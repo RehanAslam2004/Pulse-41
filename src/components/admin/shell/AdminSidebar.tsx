@@ -80,7 +80,7 @@ const SECTIONS: NavSection[] = [
       { name: 'AI Solutions', href: '/admin/content/ai-solutions', icon: Sparkles },
       { name: 'Industries', href: '/admin/content/industries', icon: Factory },
       { name: 'Products & Solutions', href: '/admin/content/solutions', icon: Layers },
-      { name: 'Case Studies', href: '/admin/content/case-studies', icon: Trophy },
+      { name: 'Projects', href: '/admin/content/case-studies', icon: Trophy },
       { name: 'Insights', href: '/admin/content/insights', icon: FileText },
       { name: 'Testimonials', href: '/admin/content/testimonials', icon: Quote },
       { name: 'Pricing', href: '/admin/content/pricing', icon: CreditCard },

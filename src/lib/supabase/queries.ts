@@ -2,24 +2,85 @@ import { createAdminClient } from './admin'
 import { services as fallbackServices, type ServicePractice } from '@/content/services'
 import { solutions as fallbackSolutions, type Solution } from '@/content/solutions'
 import { industries as fallbackIndustries, type Industry } from '@/content/industries'
-import { fallbackCaseStudies, type CaseStudy } from '@/content/case-studies'
+import {
+  fallbackProjects,
+  type Project,
+  type ProjectStatus,
+  type ProjectType,
+} from '@/content/projects'
 import { fallbackBlogPosts, type BlogPost } from '@/content/blog'
 
-export interface CaseStudyItem {
+export interface ProjectItem {
   id?: string
   tag: string
   industry: string
   title: string
   slug: string
+  projectType: ProjectType
+  division: string
+  divisionLabel: string
+  summary: string
   challenge: string
+  approach: string
   solution: string
   result: string
+  capabilities: string[]
   tech: string[]
   coverImageUrl?: string
+  status?: ProjectStatus
   isFeatured?: boolean
   metrics?: { label: string; value: string }[]
   timeline?: string
   clientType?: string
+}
+
+export type CaseStudyItem = ProjectItem
+
+const VALID_PROJECT_TYPES: ProjectType[] = [
+  'client-project',
+  'previous-work',
+  'founder-experience',
+  'team-experience',
+  'demonstration',
+]
+
+function normalizeProjectType(val: unknown): ProjectType {
+  if (typeof val === 'string' && VALID_PROJECT_TYPES.includes(val as ProjectType)) {
+    return val as ProjectType
+  }
+  return 'demonstration'
+}
+
+function mapProjectRow(row: Record<string, any>): ProjectItem {
+  const fallbackMatch = fallbackProjects.find((p) => p.slug === row.slug)
+  const projectType = normalizeProjectType(row.project_type ?? fallbackMatch?.projectType)
+  const status: ProjectStatus =
+    row.status === 'available' || row.status === 'in-development'
+      ? row.status
+      : fallbackMatch?.status || (projectType === 'demonstration' ? 'in-development' : 'available')
+
+  return {
+    id: row.id,
+    tag: row.tag || fallbackMatch?.tag || 'PROJECT',
+    industry: row.industry || fallbackMatch?.industry || 'Technology Solutions',
+    title: row.title,
+    slug: row.slug,
+    projectType,
+    division: row.division || fallbackMatch?.division || 'software-development',
+    divisionLabel: row.industry || fallbackMatch?.divisionLabel || 'Technology Solutions',
+    summary: row.summary || row.solution_text || fallbackMatch?.summary || '',
+    challenge: row.challenge || fallbackMatch?.challenge || '',
+    approach: row.approach || row.solution_text || fallbackMatch?.approach || '',
+    solution: row.solution_text || fallbackMatch?.solution || '',
+    result: row.result || fallbackMatch?.result || '',
+    capabilities: Array.isArray(row.capabilities)
+      ? row.capabilities
+      : fallbackMatch?.capabilities || [],
+    tech: Array.isArray(row.tech_stack) ? row.tech_stack : fallbackMatch?.tech || [],
+    coverImageUrl: row.cover_image_url || fallbackMatch?.coverImageUrl || undefined,
+    status,
+    isFeatured: Boolean(row.is_featured),
+  }
 }
 
 export interface BlogPostItem {
@@ -71,6 +132,15 @@ export async function getServices(): Promise<ServicePractice[]> {
       .order('sort_order', { ascending: true })
 
     if (error || !data || data.length === 0) {
+      return fallbackServices
+    }
+
+    // If migration 004 (9 divisions) has not been applied to Supabase yet,
+    // serve the updated 9-division fallback so the site stays consistent immediately.
+    const hasNewDivisions = data.some(
+      (row) => row.slug === 'software-development' || row.slug === 'call-center'
+    )
+    if (!hasNewDivisions) {
       return fallbackServices
     }
 
@@ -297,9 +367,9 @@ export async function getAllIndustrySlugs(): Promise<string[]> {
 }
 
 /**
- * Fetch published case studies from Supabase with fallback
+ * Fetch published projects from Supabase (case_studies table) with fallback to projects.ts
  */
-export async function getCaseStudies(): Promise<CaseStudyItem[]> {
+export async function getProjects(): Promise<ProjectItem[]> {
   try {
     const supabase = createAdminClient()
     const { data, error } = await supabase
@@ -309,32 +379,29 @@ export async function getCaseStudies(): Promise<CaseStudyItem[]> {
       .order('sort_order', { ascending: true })
 
     if (error || !data || data.length === 0) {
-      return fallbackCaseStudies
+      return fallbackProjects
     }
 
-    return data.map((row) => ({
-      id: row.id,
-      tag: row.tag,
-      industry: row.industry,
-      title: row.title,
-      slug: row.slug,
-      challenge: row.challenge,
-      solution: row.solution_text,
-      result: row.result,
-      tech: row.tech_stack,
-      coverImageUrl: row.cover_image_url || undefined,
-      isFeatured: row.is_featured,
-    }))
+    // If migration 004 (project_type + 5 demonstrations) has not been applied to Supabase yet,
+    // serve the updated Projects fallback until the team runs 004_projects_and_divisions.sql.
+    const hasProjectTypeColumn = data.some(
+      (row) => typeof (row as Record<string, unknown>).project_type === 'string'
+    )
+    if (!hasProjectTypeColumn) {
+      return fallbackProjects
+    }
+
+    return data.map((row) => mapProjectRow(row as Record<string, any>))
   } catch (err) {
-    console.error('getCaseStudies error:', err)
-    return fallbackCaseStudies
+    console.error('getProjects error:', err)
+    return fallbackProjects
   }
 }
 
 /**
- * Fetch single case study by slug
+ * Fetch single project by slug
  */
-export async function getCaseStudyBySlug(slug: string): Promise<CaseStudyItem | null> {
+export async function getProjectBySlug(slug: string): Promise<ProjectItem | null> {
   try {
     const supabase = createAdminClient()
     const { data, error } = await supabase
@@ -345,40 +412,32 @@ export async function getCaseStudyBySlug(slug: string): Promise<CaseStudyItem | 
       .single()
 
     if (error || !data) {
-      const fallback = fallbackCaseStudies.find((c) => c.slug === slug)
+      const fallback = fallbackProjects.find((c) => c.slug === slug)
       return fallback || null
     }
 
-    return {
-      id: data.id,
-      tag: data.tag,
-      industry: data.industry,
-      title: data.title,
-      slug: data.slug,
-      challenge: data.challenge,
-      solution: data.solution_text,
-      result: data.result,
-      tech: data.tech_stack,
-      coverImageUrl: data.cover_image_url || undefined,
-      isFeatured: data.is_featured,
-    }
+    return mapProjectRow(data as Record<string, any>)
   } catch {
-    const fallback = fallbackCaseStudies.find((c) => c.slug === slug)
+    const fallback = fallbackProjects.find((c) => c.slug === slug)
     return fallback || null
   }
 }
 
 /**
- * Fetch all case study slugs for static generation
+ * Fetch all project slugs for static generation
  */
-export async function getAllCaseStudySlugs(): Promise<string[]> {
+export async function getAllProjectSlugs(): Promise<string[]> {
   try {
-    const items = await getCaseStudies()
+    const items = await getProjects()
     return items.map((c) => c.slug)
   } catch {
-    return fallbackCaseStudies.map((c) => c.slug)
+    return fallbackProjects.map((c) => c.slug)
   }
 }
+
+export const getCaseStudies = getProjects
+export const getCaseStudyBySlug = getProjectBySlug
+export const getAllCaseStudySlugs = getAllProjectSlugs
 
 /**
  * Fetch published blog posts from Supabase with fallback

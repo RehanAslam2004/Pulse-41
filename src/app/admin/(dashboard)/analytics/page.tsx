@@ -138,7 +138,7 @@ export default async function AdminAnalyticsPage() {
             <span>Primary Target Markets</span>
             <Globe2 className="w-4 h-4 text-purple-400" />
           </div>
-          <div className="mt-3 text-2xl font-bold text-white">US, UK, EU</div>
+          <div className="mt-3 text-2xl font-bold text-white">US &amp; Global</div>
           <p className="mt-1 text-[11px] text-slate-400 font-medium">Delivered from Pakistan</p>
         </div>
       </div>

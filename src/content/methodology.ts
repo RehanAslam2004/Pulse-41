@@ -1,5 +1,4 @@
-/* ── Pulse41 Delivery Methodology, Quality & Security ────────────────── */
-/* From: P41-COR-CP-002 Global Corporate Profile V2.0 (Page 16)         */
+/* ── Pulse41 Working Approach — 5-Step Delivery Process ─────────────── */
 
 export interface MethodologyStep {
   num: string
@@ -11,81 +10,54 @@ export interface MethodologyStep {
 export const methodology: MethodologyStep[] = [
   {
     num: '01',
-    title: 'DISCOVER',
-    description: 'Objectives, constraints, stakeholders, systems and business context.',
-    focus: 'Stakeholder interviews, legacy audit, business economics and requirement scope.',
+    title: 'UNDERSTAND',
+    description: 'We learn about your business, objectives, operational challenges, and customer requirements.',
+    focus: 'Discovery conversations, business goals, current workflows, and requirement scoping.',
   },
   {
     num: '02',
-    title: 'DEFINE',
-    description: 'Scope, user journeys, requirements, acceptance criteria and metrics.',
-    focus: 'Detailed functional specs, acceptance criteria, KPIs, risk log and boundary setting.',
+    title: 'STRATEGIZE',
+    description: 'We identify practical solutions, technologies, channels, and operational resources.',
+    focus: 'Solution architecture, technology selection, campaign direction, and team structure.',
   },
   {
     num: '03',
-    title: 'TECHNICAL DESIGN',
-    description: 'System design, data modeling, integrations, security and cloud hosting.',
-    focus: 'High-availability infrastructure, schema design, security model and API mapping.',
+    title: 'PLAN',
+    description: 'We establish written project scope, responsibilities, timelines, and delivery expectations.',
+    focus: 'Milestones, SOW clarity, communication cadence, and acceptance criteria.',
   },
   {
     num: '04',
-    title: 'PLAN',
-    description: 'Roadmap, sprints, milestones, risk register and resource allocation.',
-    focus: 'Sprint cadence, communication schedule, mitigation paths and sign-off gates.',
+    title: 'EXECUTE',
+    description: 'Our technical and operational teams deliver software, AI workflows, marketing, or sales operations.',
+    focus: 'Structured engineering, QA testing, campaign launch, and transparent progress updates.',
   },
   {
     num: '05',
-    title: 'BUILD OR CONFIGURE',
-    description: 'Software, integrations, automations, content and data pipeline.',
-    focus: 'Disciplined code craft, clean components, automated tests and integration hooks.',
-  },
-  {
-    num: '06',
-    title: 'VERIFY',
-    description: 'Quality assurance, regression, performance, security review and UAT support.',
-    focus: 'End-to-end testing, performance audits, vulnerability scans and client UAT.',
-  },
-  {
-    num: '07',
-    title: 'ACCEPT AND DEPLOY',
-    description: 'Client acceptance, release management, production launch and rollback readiness.',
-    focus: 'Formal acceptance sign-off, zero-downtime deployment and rollback validation.',
-  },
-  {
-    num: '08',
-    title: 'ENABLE',
-    description: 'Knowledge transfer, documentation, team training and handover checklist.',
-    focus: 'Technical runbooks, admin user training, code repository transfer and operational readiness.',
-  },
-  {
-    num: '09',
-    title: 'SUPPORT AND IMPROVE',
-    description: 'Hypercare, ongoing support, monitoring and optimization cycles.',
-    focus: 'SLA-backed maintenance, uptime telemetry, continuous feature iterations and marketing sync.',
+    title: 'SUPPORT & IMPROVE',
+    description: 'We maintain clear communication, monitor performance, and refine systems for lasting growth.',
+    focus: 'Ongoing maintenance, KPI reviews, optimization cycles, and long-term partnership support.',
   },
 ]
 
 export const qualityAssuranceControls = [
-  'Automated code quality checks and peer review for all software commits.',
-  'Structured test plans covering functional, regression, integration and user-acceptance scenarios.',
-  'Formal deployment checklists, version control discipline and rollback procedures.',
-  'Cross-browser, cross-device and performance verification on representative environments.',
-  'Accessibility-aware development practices aligned with current web standards (WCAG).',
+  'Peer code reviews and structured testing across web, mobile, and integration deliverables.',
+  'Written acceptance criteria and milestone sign-off before production releases.',
+  'Cross-browser, mobile responsiveness, and performance checks prior to launch.',
+  'Clear communication cadence aligned with US business hours.',
+  'WCAG-aware interface practices for public websites and customer portals.',
 ]
 
 export const informationSecurityPractices = [
-  'Role-based access control, least-privilege principles and multi-factor authentication on all project infrastructure.',
-  'Secure secrets management; no credentials in source repositories or uncontrolled channels.',
-  'Encrypted data transmission (TLS/HTTPS) and industry-standard encryption for data at rest.',
-  'Regular dependency vulnerability scanning and patch management.',
-  'NDAs, IP assignment agreements and confidentiality controls with all personnel and contractors.',
-  'Data protection practices aligned with GDPR, UK GDPR and applicable privacy regulations.',
+  'Role-based access control, least-privilege principles, and multi-factor authentication on project infrastructure.',
+  'Secure secrets management with zero credentials stored in source repositories.',
+  'Encrypted data transmission (TLS/HTTPS) and encryption for stored application data.',
+  'Regular dependency vulnerability scanning and timely patch management.',
+  'Confidentiality agreements and IP ownership terms defined clearly in each Statement of Work.',
 ]
 
 export const evidenceStandard = [
-  'Tested, documented code in client-accessible repositories.',
-  'Test execution records and acceptance sign-offs.',
-  'Architecture, integration, and configuration documentation.',
-  'Deployment and runbook documentation for operational continuity.',
-  'Regular status reporting against agreed milestones, deliverables and SLAs.',
+  'Written scope, milestones, and change requests agreed before work proceeds.',
+  'Transparent reporting across software sprints, marketing campaigns, and outbound sales.',
+  'Clear labeling of demonstrations, prior experience, and Pulse41 client projects.',
 ]

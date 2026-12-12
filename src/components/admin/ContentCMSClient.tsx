@@ -457,7 +457,7 @@ export function ContentCMSClient({
                   <tr key={item.id} className="hover:bg-slate-900/40 transition-colors">
                     <td className="py-3 px-4">
                       <div className="font-semibold text-slate-200">{item.title}</div>
-                      <div className="text-[11px] text-blue-400 font-mono">/case-studies/{item.slug}</div>
+                      <div className="text-[11px] text-blue-400 font-mono">/projects/{item.slug}</div>
                     </td>
                     <td className="py-3 px-4">
                       <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/20 font-medium">
@@ -482,7 +482,7 @@ export function ContentCMSClient({
                     <td className="py-3 px-4 text-right">
                       <div className="flex items-center justify-end gap-2">
                         <Link
-                          href={`/case-studies/${item.slug}`}
+                          href={`/projects/${item.slug}`}
                           target="_blank"
                           className="p-1.5 rounded-lg text-slate-400 hover:text-white"
                           title="View Live Page"

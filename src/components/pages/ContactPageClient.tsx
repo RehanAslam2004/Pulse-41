@@ -3,18 +3,11 @@
 import { useState } from 'react'
 import { C } from '@/lib/design/tokens'
 import { CheckCircle, Mail, MapPin, Phone, Globe } from 'lucide-react'
+import { company } from '@/content/company'
 import { budgetRanges } from '@/content/pricing'
 
 const projectTypes = [
-  'Applied AI & Intelligent Automation',
-  'Custom Software & Web Engineering',
-  'Enterprise SaaS & Custom Platform',
-  'Mobile Application Development',
-  'Cloud, DevOps & Infrastructure',
-  'Cybersecurity & Trust Assessment',
-  'Data Engineering & Executive BI',
-  'Digital Transformation Consulting',
-  'Staff Augmentation / Dedicated Team',
+  ...company.coreServicePillars.map((p) => p.label),
   'Other / Custom Scope',
 ]
 
@@ -126,9 +119,9 @@ export function ContactPageClient() {
               </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 {[
-                  { label: 'Response time', value: 'Within 24 hours' },
-                  { label: 'Technical consultation', value: 'Complimentary initial discovery' },
-                  { label: 'Global delivery hub', value: 'Pakistan + Remote (Serving US, EU, UK)' },
+                  { label: 'Response time', value: 'Within 1 business day' },
+                  { label: 'US Office', value: company.offices.us.singleLine },
+                  { label: 'Operational base', value: 'Pakistan (US-aligned business hours)' },
                 ].map((item) => (
                   <div key={item.label} style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
                     <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#22C55E', flexShrink: 0 }} />
@@ -163,21 +156,12 @@ export function ContactPageClient() {
           <div className="p41-form-layout" style={{ display: 'grid', gridTemplateColumns: '5fr 7fr', gap: 64 }}>
             {/* Left: context */}
             <div>
-              <div style={{ fontSize: 11, fontWeight: 800, color: C.blue, letterSpacing: '0.16em', marginBottom: 12 }}>PRACTICE COVERAGE</div>
+              <div style={{ fontSize: 11, fontWeight: 800, color: C.blue, letterSpacing: '0.16em', marginBottom: 12 }}>BUSINESS DIVISIONS</div>
               <h2 style={{ fontSize: 'clamp(20px,2vw,28px)', fontWeight: 800, color: C.navy, letterSpacing: '-0.02em', margin: '0 0 24px' }}>
-                Engineering across 8 major domains.
+                9 integrated divisions under one partner.
               </h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 40 }}>
-                {[
-                  'AI & Intelligent Automation',
-                  'Software, Product & Digital Experience',
-                  'Cloud, DevOps & Platform Engineering',
-                  'Cybersecurity & Digital Trust',
-                  'Data & Executive Intelligence',
-                  'Digital Marketing & Growth',
-                  'Managed IT & Outsourcing',
-                  'Consulting, Training & Assurance',
-                ].map((s, i) => (
+                {company.coreServicePillars.map((p, i) => (
                   <div
                     key={i}
                     style={{
@@ -191,7 +175,7 @@ export function ContactPageClient() {
                     }}
                   >
                     <div style={{ width: 6, height: 6, borderRadius: '50%', background: C.blue, flexShrink: 0 }} />
-                    <span style={{ fontSize: 14, fontWeight: 500, color: C.navy }}>{s}</span>
+                    <span style={{ fontSize: 14, fontWeight: 500, color: C.navy }}>{p.label}</span>
                   </div>
                 ))}
               </div>
@@ -200,9 +184,9 @@ export function ContactPageClient() {
               <div style={{ background: 'white', borderRadius: 14, padding: '24px', border: `1px solid ${C.gray}` }}>
                 <div style={{ fontSize: 11, fontWeight: 800, color: '#94A3B8', letterSpacing: '0.14em', marginBottom: 18 }}>DIRECT COMMUNICATIONS</div>
                 {[
-                  { icon: Mail, label: 'EMAIL', value: 'contact@pulse41.com' },
-                  { icon: MapPin, label: 'HQ & OPERATIONS', value: 'Pakistan + Remote-First Delivery' },
-                  { icon: Globe, label: 'INTERNATIONAL REACH', value: 'Serving US, EU, UK, and Global Markets' },
+                  { icon: Mail, label: 'EMAIL', value: company.email },
+                  { icon: MapPin, label: 'US OFFICE', value: company.offices.us.singleLine },
+                  { icon: Globe, label: 'OPERATIONS', value: `${company.offices.operations.singleLine} · Serving US & International Markets` },
                 ].map((item) => (
                   <div key={item.label} style={{ marginBottom: 14 }}>
                     <div style={{ fontSize: 10, fontWeight: 700, color: C.blue, letterSpacing: '0.1em', marginBottom: 3 }}>{item.label}</div>

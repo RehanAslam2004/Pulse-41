@@ -122,7 +122,7 @@ export function CareersPageClient({
               THAT MATTER GLOBALLY.
             </h1>
             <p style={{ fontSize: 18, lineHeight: 1.75, color: '#8DADC8', maxWidth: 600 }}>
-              Join Pakistan&apos;s premier engineering team building high-performance technology for US, UK, and European enterprises. Competitive global compensation and genuine engineering autonomy.
+              Join our technical and operational teams in Pakistan delivering software, AI automation, digital marketing, and business development for US and international clients.
             </p>
           </Reveal>
         </div>

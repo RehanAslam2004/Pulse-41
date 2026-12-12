@@ -36,37 +36,25 @@ export type TimelineProps = {
   bottomData?: JourneyItem[];
 };
 
-/* ── Pulse41 9-Step Delivery Methodology ── */
+/* ── Pulse41 5-Step Working Approach ── */
 export const defaultTopJourneyData: JourneyItem[] = [
   {
     id: "step-01",
     stepNumber: "01",
-    stepTitle: "Discover",
-    content: "Objectives, constraints, stakeholders, systems and business context.",
+    stepTitle: "Understand",
+    content: "We learn about your business, objectives, operational challenges, and customer requirements.",
   },
   {
     id: "step-03",
     stepNumber: "03",
-    stepTitle: "Technical Design",
-    content: "System design, data modeling, integrations, security and hosting.",
+    stepTitle: "Plan",
+    content: "We establish written project scope, responsibilities, timelines, and delivery expectations.",
   },
   {
     id: "step-05",
     stepNumber: "05",
-    stepTitle: "Build & Configure",
-    content: "Software, integrations, automations, content and data pipeline.",
-  },
-  {
-    id: "step-07",
-    stepNumber: "07",
-    stepTitle: "Accept & Deploy",
-    content: "Client acceptance, release management, production launch and rollback readiness.",
-  },
-  {
-    id: "step-09",
-    stepNumber: "09",
     stepTitle: "Support & Improve",
-    content: "Hypercare, ongoing support, telemetry monitoring and optimization cycles.",
+    content: "We maintain clear communication, monitor performance, and refine systems for lasting growth.",
   },
 ];
 
@@ -74,26 +62,14 @@ export const defaultBottomJourneyData: JourneyItem[] = [
   {
     id: "step-02",
     stepNumber: "02",
-    stepTitle: "Define",
-    content: "Scope, user journeys, requirements, acceptance criteria and metrics.",
+    stepTitle: "Strategize",
+    content: "We identify practical solutions, technologies, channels, and operational resources.",
   },
   {
     id: "step-04",
     stepNumber: "04",
-    stepTitle: "Plan",
-    content: "Roadmap, sprints, milestones, risk register and resource allocation.",
-  },
-  {
-    id: "step-06",
-    stepNumber: "06",
-    stepTitle: "Verify",
-    content: "Quality assurance, regression, performance, security review and UAT support.",
-  },
-  {
-    id: "step-08",
-    stepNumber: "08",
-    stepTitle: "Enable",
-    content: "Knowledge transfer, documentation, team training and handover checklist.",
+    stepTitle: "Execute",
+    content: "Our technical and operational teams deliver software, AI workflows, marketing, or sales operations.",
   },
 ];
 

@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 import {
   getAllServiceSlugs,
   getAllSolutionSlugs,
-  getAllCaseStudySlugs,
+  getAllProjectSlugs,
   getAllBlogPostSlugs,
 } from '@/lib/supabase/queries'
 
@@ -15,7 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/ai-solutions',
     '/industries',
     '/solutions',
-    '/case-studies',
+    '/projects',
     '/insights',
     '/pricing',
     '/careers',
@@ -36,10 +36,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route === '' ? 1.0 : 0.8,
   }))
 
-  const [serviceSlugs, solutionSlugs, caseStudySlugs, blogSlugs] = await Promise.all([
+  const [serviceSlugs, solutionSlugs, projectSlugs, blogSlugs] = await Promise.all([
     getAllServiceSlugs(),
     getAllSolutionSlugs(),
-    getAllCaseStudySlugs(),
+    getAllProjectSlugs(),
     getAllBlogPostSlugs(),
   ])
 
@@ -57,8 +57,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }))
 
-  const caseStudyEntries: MetadataRoute.Sitemap = caseStudySlugs.map((slug) => ({
-    url: `${baseUrl}/case-studies/${slug}`,
+  const projectEntries: MetadataRoute.Sitemap = projectSlugs.map((slug) => ({
+    url: `${baseUrl}/projects/${slug}`,
     lastModified: new Date(),
     changeFrequency: 'monthly',
     priority: 0.8,
@@ -75,7 +75,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticEntries,
     ...serviceEntries,
     ...solutionEntries,
-    ...caseStudyEntries,
+    ...projectEntries,
     ...blogEntries,
   ]
 }

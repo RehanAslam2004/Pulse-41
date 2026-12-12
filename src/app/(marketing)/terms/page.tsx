@@ -35,7 +35,7 @@ export default function TermsPage() {
       content: (
         <>
           <p className="m-0">
-            All paid software engineering, AI, cloud, cybersecurity, digital marketing, and consulting services are governed by a separate written Master Services Agreement (MSA) or Statement of Work (SOW) signed by both Pulse41 and the client.
+            All paid software development, AI and automation, digital marketing, call center operations, business development, international trade support, cloud, analytics, and consulting services are governed by a separate written Master Services Agreement (MSA) or Statement of Work (SOW) signed by both Pulse41 and the client.
           </p>
           <ul className="m-0 pl-5 list-disc space-y-1.5">
             <li>
@@ -43,6 +43,12 @@ export default function TermsPage() {
             </li>
             <li>
               <strong className="text-slate-900">Deliverables &amp; Acceptance:</strong> Project scope, milestones, review periods, acceptance criteria, and change requests are defined explicitly in the applicable SOW.
+            </li>
+            <li>
+              <strong className="text-slate-900">Outbound Calling &amp; Outreach Services:</strong> Where an engagement includes outbound calling, lead generation, or telemarketing support, campaigns are conducted under client-approved scripts, call lists, and applicable telemarketing rules (such as TCPA/TSR where applicable), with compliance responsibilities allocated explicitly in the signed SOW.
+            </li>
+            <li>
+              <strong className="text-slate-900">International Trade &amp; Export Support:</strong> Pulse41’s exact commercial role (such as business development representative, commission-based sales partner, or sourcing intermediary) is defined per signed agreement and does not constitute a guarantee of supplier performance or buyer purchase commitments.
             </li>
             <li>
               <strong className="text-slate-900">Client Responsibilities:</strong> Timely delivery depends on client provision of agreed requirements, access credentials, third-party accounts, and milestone feedback.

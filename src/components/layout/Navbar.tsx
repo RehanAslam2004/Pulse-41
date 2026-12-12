@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { C } from '@/lib/design/tokens'
+import { company } from '@/content/company'
 import { PulseLogo } from '@/components/brand/PulseLogo'
 import {
   ChevronDown,
@@ -416,15 +417,15 @@ export function Navbar() {
                 Pricing
               </Link>
 
-              {/* CASE STUDIES (DIRECT LINK) */}
+              {/* PROJECTS (DIRECT LINK) */}
               <Link
-                href="/case-studies"
+                href="/projects"
                 onClick={() => setActiveDropdown(null)}
                 style={{
                   fontFamily: 'var(--font-inter, Inter, sans-serif)',
                   fontSize: 14,
-                  fontWeight: isCurrent('/case-studies') ? 700 : 500,
-                  color: isCurrent('/case-studies') ? C.navy : '#475569',
+                  fontWeight: isCurrent('/projects') ? 700 : 500,
+                  color: isCurrent('/projects') ? C.navy : '#475569',
                   padding: '0 14px',
                   height: '100%',
                   display: 'flex',
@@ -432,12 +433,12 @@ export function Navbar() {
                   textDecoration: 'none',
                   whiteSpace: 'nowrap',
                   flexShrink: 0,
-                  borderBottom: isCurrent('/case-studies') ? `2px solid ${C.blue}` : '2px solid transparent',
+                  borderBottom: isCurrent('/projects') ? `2px solid ${C.blue}` : '2px solid transparent',
                   transition: 'color 0.15s, border-color 0.15s',
                 }}
                 className="hover:text-blue-600"
               >
-                Case Studies
+                Projects
               </Link>
             </nav>
           </div>
@@ -461,8 +462,8 @@ export function Navbar() {
                 transition: 'all 0.2s ease',
               }}
             >
-              <span className="p41-cta-full">Start a Project</span>
-              <span className="p41-cta-short">Start</span>
+              <span className="p41-cta-full">Discuss Your Project</span>
+              <span className="p41-cta-short">Contact</span>
               <ArrowRight size={14} />
             </Link>
 
@@ -603,57 +604,30 @@ export function Navbar() {
                           marginBottom: 16,
                         }}
                       >
-                        Core Engineering
+                        Technology &amp; Growth Divisions
                       </div>
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-                        <Link
-                          href="/ai-solutions"
-                          onClick={() => setActiveDropdown(null)}
-                          className="group"
-                          style={{ textDecoration: 'none', display: 'block' }}
-                        >
-                          <div style={{ fontSize: 15, fontWeight: 700, color: '#2563EB', marginBottom: 3, display: 'flex', alignItems: 'center', gap: 6 }}>
-                            AI & Intelligent Automation
-                            <ArrowRight size={13} className="opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-                          </div>
-                          <div style={{ fontSize: 13, color: '#64748B', lineHeight: 1.45 }}>
-                            Enterprise RAG, document intelligence & workflow agents with human oversight
-                          </div>
-                        </Link>
-
-                        <Link
-                          href="/services/software-engineering"
-                          onClick={() => setActiveDropdown(null)}
-                          className="group"
-                          style={{ textDecoration: 'none', display: 'block' }}
-                        >
-                          <div style={{ fontSize: 15, fontWeight: 700, color: '#2563EB', marginBottom: 3, display: 'flex', alignItems: 'center', gap: 6 }}>
-                            Software & Product Engineering
-                            <ArrowRight size={13} className="opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-                          </div>
-                          <div style={{ fontSize: 13, color: '#64748B', lineHeight: 1.45 }}>
-                            Fit-for-purpose web & mobile platforms, resilient microservices, and APIs
-                          </div>
-                        </Link>
-
-                        <Link
-                          href="/services/cloud-devops"
-                          onClick={() => setActiveDropdown(null)}
-                          className="group"
-                          style={{ textDecoration: 'none', display: 'block' }}
-                        >
-                          <div style={{ fontSize: 15, fontWeight: 700, color: '#2563EB', marginBottom: 3, display: 'flex', alignItems: 'center', gap: 6 }}>
-                            Cloud & Platform Engineering
-                            <ArrowRight size={13} className="opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-                          </div>
-                          <div style={{ fontSize: 13, color: '#64748B', lineHeight: 1.45 }}>
-                            Reliable releases, Kubernetes clusters, multi-region AWS/Azure, and FinOps
-                          </div>
-                        </Link>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                        {company.coreServicePillars.slice(0, 5).map((p) => (
+                          <Link
+                            key={p.slug}
+                            href={p.href}
+                            onClick={() => setActiveDropdown(null)}
+                            className="group"
+                            style={{ textDecoration: 'none', display: 'block' }}
+                          >
+                            <div style={{ fontSize: 14, fontWeight: 700, color: '#2563EB', marginBottom: 2, display: 'flex', alignItems: 'center', gap: 6 }}>
+                              {p.label}
+                              <ArrowRight size={13} className="opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                            </div>
+                            <div style={{ fontSize: 12.5, color: '#64748B', lineHeight: 1.4 }}>
+                              {p.shortDesc}
+                            </div>
+                          </Link>
+                        ))}
                       </div>
                     </div>
 
-                    {/* Right Column: Specialized Practices */}
+                    {/* Right Column: Specialized Divisions */}
                     <div>
                       <div
                         style={{
@@ -665,51 +639,39 @@ export function Navbar() {
                           marginBottom: 16,
                         }}
                       >
-                        Specialized Practices
+                        Trade, Advisory &amp; Platforms
                       </div>
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-                        <Link
-                          href="/services/cybersecurity"
-                          onClick={() => setActiveDropdown(null)}
-                          className="group"
-                          style={{ textDecoration: 'none', display: 'block' }}
-                        >
-                          <div style={{ fontSize: 15, fontWeight: 700, color: '#2563EB', marginBottom: 3, display: 'flex', alignItems: 'center', gap: 6 }}>
-                            Cybersecurity & Digital Trust
-                            <ArrowRight size={13} className="opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-                          </div>
-                          <div style={{ fontSize: 13, color: '#64748B', lineHeight: 1.45 }}>
-                            Reduced attack exposure, compliance readiness, and zero-trust safeguards
-                          </div>
-                        </Link>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                        {company.coreServicePillars.slice(5).map((p) => (
+                          <Link
+                            key={p.slug}
+                            href={p.href}
+                            onClick={() => setActiveDropdown(null)}
+                            className="group"
+                            style={{ textDecoration: 'none', display: 'block' }}
+                          >
+                            <div style={{ fontSize: 14, fontWeight: 700, color: '#2563EB', marginBottom: 2, display: 'flex', alignItems: 'center', gap: 6 }}>
+                              {p.label}
+                              <ArrowRight size={13} className="opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                            </div>
+                            <div style={{ fontSize: 12.5, color: '#64748B', lineHeight: 1.4 }}>
+                              {p.shortDesc}
+                            </div>
+                          </Link>
+                        ))}
 
                         <Link
-                          href="/services/data-bi"
+                          href="/ai-solutions"
                           onClick={() => setActiveDropdown(null)}
                           className="group"
                           style={{ textDecoration: 'none', display: 'block' }}
                         >
-                          <div style={{ fontSize: 15, fontWeight: 700, color: '#2563EB', marginBottom: 3, display: 'flex', alignItems: 'center', gap: 6 }}>
-                            Data & Business Intelligence
+                          <div style={{ fontSize: 14, fontWeight: 700, color: '#0F172A', marginBottom: 2, display: 'flex', alignItems: 'center', gap: 6 }}>
+                            AI Solutions Hub
                             <ArrowRight size={13} className="opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
                           </div>
-                          <div style={{ fontSize: 13, color: '#64748B', lineHeight: 1.45 }}>
-                            Data pipelines, analytics warehouses, and executive intelligence dashboards
-                          </div>
-                        </Link>
-
-                        <Link
-                          href="/services/consulting"
-                          onClick={() => setActiveDropdown(null)}
-                          className="group"
-                          style={{ textDecoration: 'none', display: 'block' }}
-                        >
-                          <div style={{ fontSize: 15, fontWeight: 700, color: '#2563EB', marginBottom: 3, display: 'flex', alignItems: 'center', gap: 6 }}>
-                            Consulting & Assurance
-                            <ArrowRight size={13} className="opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-                          </div>
-                          <div style={{ fontSize: 13, color: '#64748B', lineHeight: 1.45 }}>
-                            Technical architecture reviews, delivery governance, and legacy modernization
+                          <div style={{ fontSize: 12.5, color: '#64748B', lineHeight: 1.4 }}>
+                            Deep dive into Pulse41 AI voice agents, copilots, and workflow automation
                           </div>
                         </Link>
 
@@ -1189,11 +1151,26 @@ export function Navbar() {
                           style={{ textDecoration: 'none', display: 'block' }}
                         >
                           <div style={{ fontSize: 15, fontWeight: 700, color: '#2563EB', marginBottom: 3, display: 'flex', alignItems: 'center', gap: 6 }}>
-                            Executive Direction & Leadership
+                            About Pulse41
                             <ArrowRight size={13} className="opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
                           </div>
                           <div style={{ fontSize: 13, color: '#64748B', lineHeight: 1.45 }}>
-                            Our leadership team, offshore delivery positioning, and technical standards
+                            US presence in Frisco, TX, Pakistan operations, and core strengths
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/about#leadership"
+                          onClick={() => setActiveDropdown(null)}
+                          className="group"
+                          style={{ textDecoration: 'none', display: 'block' }}
+                        >
+                          <div style={{ fontSize: 15, fontWeight: 700, color: '#2563EB', marginBottom: 3, display: 'flex', alignItems: 'center', gap: 6 }}>
+                            Our Leadership
+                            <ArrowRight size={13} className="opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                          </div>
+                          <div style={{ fontSize: 13, color: '#64748B', lineHeight: 1.45 }}>
+                            Founder Kashif Hussain’s US market and operational background
                           </div>
                         </Link>
 
@@ -1410,41 +1387,30 @@ export function Navbar() {
                 </button>
               </div>
               {mobileAccordion === 'services' && (
-                <div style={{ padding: '10px 0 14px 12px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+                <div style={{ padding: '10px 0 14px 12px', display: 'flex', flexDirection: 'column', gap: 11 }}>
                   <Link
                     href="/services"
                     onClick={() => setMobileMenuOpen(false)}
                     style={{ fontSize: 14, fontWeight: 700, color: C.blue, textDecoration: 'none' }}
                   >
-                    Explore Services Overview →
+                    All 9 Business Divisions →
                   </Link>
+                  {company.coreServicePillars.map((p) => (
+                    <Link
+                      key={p.slug}
+                      href={p.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      style={{ fontSize: 13, color: '#475569', textDecoration: 'none' }}
+                    >
+                      {p.label}
+                    </Link>
+                  ))}
                   <Link
                     href="/ai-solutions"
                     onClick={() => setMobileMenuOpen(false)}
-                    style={{ fontSize: 14, fontWeight: 600, color: '#2563EB', textDecoration: 'none' }}
+                    style={{ fontSize: 13, fontWeight: 600, color: '#2563EB', textDecoration: 'none' }}
                   >
-                    AI & Intelligent Automation
-                  </Link>
-                  <Link
-                    href="/services/software-engineering"
-                    onClick={() => setMobileMenuOpen(false)}
-                    style={{ fontSize: 13, color: '#475569', textDecoration: 'none' }}
-                  >
-                    Software & Product Engineering
-                  </Link>
-                  <Link
-                    href="/services/cloud-devops"
-                    onClick={() => setMobileMenuOpen(false)}
-                    style={{ fontSize: 13, color: '#475569', textDecoration: 'none' }}
-                  >
-                    Cloud & Platform Engineering
-                  </Link>
-                  <Link
-                    href="/services/cybersecurity"
-                    onClick={() => setMobileMenuOpen(false)}
-                    style={{ fontSize: 13, color: '#475569', textDecoration: 'none' }}
-                  >
-                    Cybersecurity & Digital Trust
+                    AI Solutions Hub
                   </Link>
                 </div>
               )}
@@ -1760,7 +1726,7 @@ export function Navbar() {
             </Link>
 
             <Link
-              href="/case-studies"
+              href="/projects"
               onClick={() => setMobileMenuOpen(false)}
               style={{
                 fontSize: 16,
@@ -1771,7 +1737,7 @@ export function Navbar() {
                 borderBottom: '1px solid rgba(226, 232, 240, 0.8)',
               }}
             >
-              Case Studies
+              Projects
             </Link>
 
             {/* Mobile Actions: Primary CTA */}
@@ -1790,7 +1756,7 @@ export function Navbar() {
                   fontWeight: 600,
                 }}
               >
-                Start a Project →
+                Discuss Your Project →
               </Link>
             </div>
           </div>

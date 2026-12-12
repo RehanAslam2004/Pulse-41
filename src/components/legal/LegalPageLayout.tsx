@@ -151,6 +151,14 @@ export function LegalPageLayout({
               </div>
               <div>
                 <span className="text-[11px] text-slate-400 block uppercase tracking-wider font-bold mb-0.5">
+                  Mailing Address
+                </span>
+                <span className="text-sm sm:text-[15px] font-medium text-slate-200">
+                  {company.legalConfig.mailingAddress}
+                </span>
+              </div>
+              <div>
+                <span className="text-[11px] text-slate-400 block uppercase tracking-wider font-bold mb-0.5">
                   Contact Form
                 </span>
                 <Link

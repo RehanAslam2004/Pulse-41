@@ -16,7 +16,7 @@ export function ConversionCTA({
   title = 'Ready to Build Your Next Software Project?',
   description = 'Speak with our engineering team to review your goals, technical requirements, and delivery plan. We provide clear scoping and practical recommendations.',
   badge = 'PARTNER WITH PULSE41',
-  primaryCtaText = 'Start a Project',
+  primaryCtaText = 'Discuss Your Project',
   primaryCtaHref = '/contact',
   secondaryCtaText = 'Explore Services',
   secondaryCtaHref = '/services',
@@ -74,7 +74,7 @@ export function ConversionCTA({
             <span>Direct Partner Consultation</span>
           </div>
           <div className="text-slate-500">
-            Official Brand Tagline: <span className="text-slate-300 font-semibold">TECH. THINK. THRIVE.</span>
+            <span className="text-slate-300 font-semibold">Technology. AI. Business Growth.</span>
           </div>
         </div>
       </div>

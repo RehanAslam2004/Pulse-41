@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Pulse41 — Tech. Think. Thrive.'
+export const alt = 'Pulse41 — Technology. AI. Business Growth.'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -50,7 +50,7 @@ export default async function Image() {
             marginTop: 14,
           }}
         >
-          TECH · THINK · THRIVE
+          TECHNOLOGY · AI · BUSINESS GROWTH
         </div>
         <div
           style={{

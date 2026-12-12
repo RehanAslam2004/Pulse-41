@@ -178,6 +178,10 @@ export interface Database {
           industry: string
           title: string
           slug: string
+          project_type?: string
+          division?: string | null
+          approach?: string | null
+          status?: string
           challenge: string
           solution_text: string
           result: string
@@ -196,6 +200,10 @@ export interface Database {
           industry: string
           title: string
           slug: string
+          project_type?: string
+          division?: string | null
+          approach?: string | null
+          status?: string
           challenge: string
           solution_text: string
           result: string
@@ -214,6 +222,10 @@ export interface Database {
           industry?: string
           title?: string
           slug?: string
+          project_type?: string
+          division?: string | null
+          approach?: string | null
+          status?: string
           challenge?: string
           solution_text?: string
           result?: string

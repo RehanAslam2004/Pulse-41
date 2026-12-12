@@ -24,25 +24,25 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
   // Form states initialized from server props
   const [general, setGeneral] = useState({
     companyName: initialSettings.general?.companyName || 'Pulse41',
-    tagline: initialSettings.general?.tagline || 'Tech. Think. Thrive.',
+    tagline: initialSettings.general?.tagline || 'Technology. AI. Business Growth.',
     contactEmail: initialSettings.general?.contactEmail || 'contact@pulse41.com',
-    supportEmail: initialSettings.general?.supportEmail || 'sysadmin@pulse41.com',
-    hqLocation: initialSettings.general?.hqLocation || 'Zurich, Switzerland & Silicon Valley, CA',
+    supportEmail: initialSettings.general?.supportEmail || 'contact@pulse41.com',
+    hqLocation: initialSettings.general?.hqLocation || '5 Cowboys Way, Ste 300, Frisco, TX 75034',
   })
 
   const [seo, setSeo] = useState({
-    defaultTitle: initialSettings.seo?.defaultTitle || 'Pulse41 — Tech. Think. Thrive.',
+    defaultTitle: initialSettings.seo?.defaultTitle || 'Pulse41 — Technology. AI. Business Growth.',
     defaultDescription:
       initialSettings.seo?.defaultDescription ||
-      'AI-powered products, digital experiences and technology solutions for forward-thinking enterprises.',
+      'US-focused technology and business solutions company combining software development, AI automation, digital marketing, and sales operations.',
     ogImage: initialSettings.seo?.ogImage || '/og-image.png',
     twitterCard: initialSettings.seo?.twitterCard || 'summary_large_image',
   })
 
   const [social, setSocial] = useState({
-    linkedin: initialSettings.social?.linkedin || 'https://linkedin.com/company/pulse41',
-    github: initialSettings.social?.github || 'https://github.com/pulse41',
-    twitter: initialSettings.social?.twitter || 'https://twitter.com/pulse41',
+    linkedin: initialSettings.social?.linkedin || '',
+    github: initialSettings.social?.github || '',
+    twitter: initialSettings.social?.twitter || '',
     youtube: initialSettings.social?.youtube || 'https://youtube.com/@pulse41',
   })
 

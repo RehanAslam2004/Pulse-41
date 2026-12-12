@@ -61,6 +61,19 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      { source: '/services/software-engineering', destination: '/services/software-development', permanent: true },
+      { source: '/services/cloud-devops', destination: '/services/cloud-cybersecurity', permanent: true },
+      { source: '/services/cybersecurity', destination: '/services/cloud-cybersecurity', permanent: true },
+      { source: '/services/managed-it', destination: '/services/call-center', permanent: true },
+      { source: '/services/consulting-assurance', destination: '/services/technology-consulting', permanent: true },
+      { source: '/services/data-bi', destination: '/services/data-analytics', permanent: true },
+      { source: '/services/consulting', destination: '/services/technology-consulting', permanent: true },
+      { source: '/case-studies', destination: '/projects', permanent: true },
+      { source: '/case-studies/:slug', destination: '/projects', permanent: true },
+    ]
+  },
   async headers() {
     return [
       {

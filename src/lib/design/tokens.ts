@@ -20,6 +20,7 @@ export type Page =
   | 'ai-solutions'
   | 'industries'
   | 'solutions'
+  | 'projects'
   | 'case-studies'
   | 'insights'
   | 'pricing'
@@ -34,7 +35,8 @@ export const pageRoutes: Record<Page, string> = {
   'ai-solutions': '/ai-solutions',
   industries: '/industries',
   solutions: '/solutions',
-  'case-studies': '/case-studies',
+  projects: '/projects',
+  'case-studies': '/projects',
   insights: '/insights',
   pricing: '/pricing',
   careers: '/careers',

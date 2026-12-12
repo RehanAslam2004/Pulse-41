@@ -261,11 +261,11 @@ export function InsideStudioSection() {
             id="inside-studio-heading"
             className="text-[clamp(32px,4.5vw,56px)] font-extrabold tracking-[-0.035em] text-[#0F172A] leading-[1.08] m-0"
           >
-            Engineering <span className="text-[#2563EB]">Focus</span>
+            Demonstrations <span className="text-[#2563EB]">In Development</span>
           </h2>
 
           <p className="mx-auto mt-3 max-w-lg text-sm sm:text-base text-slate-600 leading-relaxed">
-            Drag cards left or right to browse our core delivery practices across custom software, applied AI, cloud platforms, and analytics.
+            Drag cards left or right to preview the five demonstration projects currently in development across AI voice agents, websites, CRM automation, and sales operations.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
@@ -274,7 +274,7 @@ export function InsideStudioSection() {
               className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] hover:bg-[#2563EB] px-6 py-2.5 text-sm font-semibold text-white transition-colors"
               style={{ textDecoration: 'none' }}
             >
-              <span>Explore {activeCard.ctaLabel}</span>
+              <span>View {activeCard.ctaLabel}</span>
               <ArrowUpRight className="size-4" />
             </Link>
 

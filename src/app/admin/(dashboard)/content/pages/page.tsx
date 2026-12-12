@@ -74,8 +74,8 @@ const PAGES_MANIFEST: PageManifestItem[] = [
   },
   {
     title: 'Case Studies',
-    route: '/case-studies',
-    cmsModule: { name: 'Manage Case Studies', href: '/admin/content/case-studies' },
+    route: '/projects',
+    cmsModule: { name: 'Manage Projects', href: '/admin/content/case-studies' },
     icon: Trophy,
     type: 'Dynamic Catalog',
     description: 'Production client outcomes, quantifiable metrics, client testimonials.',

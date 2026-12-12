@@ -17,63 +17,63 @@ export interface SocialLink {
 }
 
 /**
- * Engineering focus showcase cards for the homepage draggable card stack.
- * Uses abstract/technology visuals (zero stock-photo models presented as Pulse41 employees).
+ * Demonstration projects showcase cards for the homepage draggable card stack.
+ * All 5 entries are clearly labeled "Demonstration · In Development".
  */
 export const studioCards: StudioCard[] = [
   {
-    id: 'ai-systems',
-    category: 'Applied AI',
-    title: 'Governed AI & RAG Systems',
-    caption: 'How we scope, ground, and verify enterprise AI assistants and document workflows before rollout.',
-    imageUrl: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=900&h=1200&fit=crop&q=85',
-    imageAlt: 'Abstract 3D neural structure representing applied AI engineering',
-    ctaLabel: 'AI Solutions',
-    href: '/ai-solutions',
+    id: 'ai-receptionist',
+    category: 'Demonstration · In Development',
+    title: 'AI-Powered Business Receptionist',
+    caption: '24/7 inbound call answering, FAQ responses, smart call routing, and instant CRM lead capture.',
+    imageUrl: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900&h=1200&fit=crop&q=85',
+    imageAlt: 'Abstract neural network visual representing an AI business receptionist',
+    ctaLabel: 'AI Receptionist Demo',
+    href: '/projects/ai-business-receptionist',
     accent: '#2563EB',
   },
   {
-    id: 'design-systems',
-    category: 'Product UI',
-    title: 'Design Systems & Web UX',
-    caption: 'From technical wireframes to responsive, WCAG-aware component libraries across web and mobile.',
-    imageUrl: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=900&h=1200&fit=crop&q=85',
-    imageAlt: 'Abstract blue geometric surfaces representing product design systems',
-    ctaLabel: 'Services',
-    href: '/services/software-engineering',
+    id: 'ai-voice-booking',
+    category: 'Demonstration · In Development',
+    title: 'AI Voice Agent for Appointment Booking',
+    caption: 'Automated prospect qualification, real-time calendar booking, and follow-up reminders.',
+    imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&h=1200&fit=crop&q=85',
+    imageAlt: 'Analytics and scheduling dashboard representing AI voice appointment booking',
+    ctaLabel: 'Voice Booking Demo',
+    href: '/projects/ai-voice-agent-appointment-booking',
     accent: '#3B82F6',
   },
   {
-    id: 'software-delivery',
-    category: 'Engineering',
-    title: 'Structured Software Delivery',
-    caption: 'Milestone-based execution, automated testing, and cross-time-zone shipping for US, UK, and EU teams.',
-    imageUrl: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900&h=1200&fit=crop&q=85',
-    imageAlt: 'Global digital network visualization representing remote software delivery',
-    ctaLabel: 'About Pulse41',
-    href: '/about',
+    id: 'modern-website',
+    category: 'Demonstration · In Development',
+    title: 'Modern Business Website',
+    caption: 'Fast, mobile-first corporate website template engineered for technical SEO and lead conversion.',
+    imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&h=1200&fit=crop&q=85',
+    imageAlt: 'Modern web interface layout representing a business website build',
+    ctaLabel: 'Business Website Demo',
+    href: '/projects/modern-business-website',
     accent: '#1D4ED8',
   },
   {
-    id: 'cloud-systems',
-    category: 'Cloud & DevOps',
-    title: 'Cloud Platforms & Security',
-    caption: 'Infrastructure-as-code templates, CI/CD release gates, access governance, and observability.',
+    id: 'crm-automation',
+    category: 'Demonstration · In Development',
+    title: 'CRM & Business Workflow Automation',
+    caption: 'Connected web forms, CRM pipeline stages, automated follow-up tasks, and internal alerts.',
     imageUrl: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&h=1200&fit=crop&q=85',
-    imageAlt: 'Macro circuit board hardware representing cloud and platform engineering',
-    ctaLabel: 'Solutions',
-    href: '/solutions',
+    imageAlt: 'Circuit architecture visual representing CRM and workflow automation',
+    ctaLabel: 'CRM Automation Demo',
+    href: '/projects/crm-business-workflow-automation',
     accent: '#0F172A',
   },
   {
-    id: 'growth-analytics',
-    category: 'Data & Growth',
-    title: 'Analytics & Digital Growth',
-    caption: 'Connecting technical SEO, conversion engineering, and structured reporting dashboards.',
-    imageUrl: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=900&h=1200&fit=crop&q=85',
-    imageAlt: 'Digital analytics charts representing data intelligence and growth engineering',
-    ctaLabel: 'Insights',
-    href: '/insights',
+    id: 'lead-gen-sales',
+    category: 'Demonstration · In Development',
+    title: 'Lead Generation & Sales Process',
+    caption: 'Structured B2B ICP research, multi-channel outreach cadences, and appointment handoff workflows.',
+    imageUrl: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=900&h=1200&fit=crop&q=85',
+    imageAlt: 'Structured pipeline workflow visual representing B2B lead generation and sales operations',
+    ctaLabel: 'Sales Process Demo',
+    href: '/projects/lead-generation-sales-process-demo',
     accent: '#2563EB',
   },
 ]
@@ -81,6 +81,5 @@ export const studioCards: StudioCard[] = [
 /**
  * Official external social media links.
  * Intentionally empty until management supplies verified LinkedIn, GitHub, Instagram, and YouTube URLs.
- * Do not populate with internal website routes.
  */
 export const studioSocialLinks: SocialLink[] = []

@@ -105,7 +105,7 @@ export function ContentStudioClient({
   const openPreview = (item: ContentItem) => {
     let url = '/'
     if (activeTable === 'case_studies' && item.slug) {
-      url = `/case-studies/${item.slug}`
+      url = `/projects/${item.slug}`
     } else if (activeTable === 'blog_posts' && item.slug) {
       url = `/insights/${item.slug}`
     } else if (activeTable === 'services' && item.slug) {
@@ -543,6 +543,44 @@ export function ContentStudioClient({
                           placeholder="e.g. 99.99% Availability & 40% Cost Reduction"
                           className="w-full px-3 py-2 rounded-xl border border-slate-200"
                         />
+                      </div>
+                    </div>
+                  )}
+
+                  {activeTable === 'case_studies' && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="font-bold text-slate-700 block mb-1">
+                          Project Type
+                        </label>
+                        <select
+                          value={formFields.project_type || 'demonstration'}
+                          onChange={(e) =>
+                            setFormFields({ ...formFields, project_type: e.target.value })
+                          }
+                          className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white"
+                        >
+                          <option value="demonstration">Demonstration</option>
+                          <option value="client-project">Pulse41 Client Project</option>
+                          <option value="previous-work">Selected Previous Work</option>
+                          <option value="founder-experience">Founder Experience</option>
+                          <option value="team-experience">Team Experience</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="font-bold text-slate-700 block mb-1">
+                          Project Status
+                        </label>
+                        <select
+                          value={formFields.status || 'in-development'}
+                          onChange={(e) =>
+                            setFormFields({ ...formFields, status: e.target.value })
+                          }
+                          className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white"
+                        >
+                          <option value="in-development">In Development</option>
+                          <option value="available">Available</option>
+                        </select>
                       </div>
                     </div>
                   )}

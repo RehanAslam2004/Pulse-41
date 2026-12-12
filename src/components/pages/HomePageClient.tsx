@@ -10,6 +10,7 @@ import { PaddleStackingSection } from '@/components/home/PaddleStackingSection'
 import { ProudClientsSection } from '@/components/home/ProudClientsSection'
 import Timeline from '@/components/ui/timeline'
 import { InsideStudioSection } from '@/components/home/InsideStudioSection'
+import { OperatingModelSection } from '@/components/home/OperatingModelSection'
 import CaseStackScroll, {
   type CaseCard,
   type CaseFaceKind,
@@ -18,46 +19,49 @@ import { FeatureBento } from '@/components/ui/feature-bento'
 
 import type { Industry } from '@/content/industries'
 import { fallbackBlogPosts } from '@/content/blog'
-import { fallbackCaseStudies } from '@/content/case-studies'
-import type { BlogPostItem, CaseStudyItem } from '@/lib/supabase/queries'
+import { fallbackProjects, projectTypeLabels } from '@/content/projects'
+import type { BlogPostItem, ProjectItem } from '@/lib/supabase/queries'
 
-function resolveCaseFace(slug: string, tag: string): CaseFaceKind | undefined {
-  if (slug.includes('commerce') || slug.includes('inventory')) return 'commerce'
-  if (slug.includes('risk') || slug.includes('intelligence')) return 'risk-ai'
-  if (slug.includes('learning') || slug.includes('assessment')) return 'edtech'
-  if (slug.includes('patient') || slug.includes('health')) return 'healthcare'
-  if (tag === 'AI') return 'risk-ai'
-  if (tag === 'WEB') return 'edtech'
-  if (tag === 'MOBILE') return 'healthcare'
-  if (tag === 'SOFTWARE') return 'commerce'
-  return undefined
+function resolveProjectFace(slug: string, tag: string): CaseFaceKind | undefined {
+  if (slug.includes('receptionist')) return 'pulsedesk'
+  if (slug.includes('voice-agent') || slug.includes('appointment')) return 'pulsecontact'
+  if (slug.includes('website')) return 'commerce'
+  if (slug.includes('crm') || slug.includes('workflow')) return 'pulsecore'
+  if (slug.includes('lead-generation') || slug.includes('sales')) return 'risk-ai'
+  if (tag === 'AI') return 'pulsedesk'
+  if (tag === 'WEB') return 'commerce'
+  if (tag === 'SALES') return 'risk-ai'
+  return 'pulsecore'
 }
 
 export function HomePageClient({
   blogPostsData,
-  caseStudiesData,
+  projectsData,
 }: {
   industriesData?: Industry[]
   blogPostsData?: BlogPostItem[]
-  caseStudiesData?: CaseStudyItem[]
+  projectsData?: ProjectItem[]
 } = {}) {
   const allArticles =
     blogPostsData && blogPostsData.length > 0
       ? blogPostsData.slice(0, 3)
       : fallbackBlogPosts.slice(0, 3)
 
-  // Single source of truth for published case studies / reference blueprints
-  const publishedCases =
-    caseStudiesData && caseStudiesData.length > 0 ? caseStudiesData : fallbackCaseStudies
+  // Single source of truth for published projects / demonstrations
+  const publishedProjects =
+    projectsData && projectsData.length > 0 ? projectsData : fallbackProjects
 
-  const stackCards: CaseCard[] = publishedCases.map((cs) => ({
-    title: cs.title,
-    category: cs.industry,
-    subtitle: cs.solution,
-    image: cs.coverImageUrl || undefined,
-    face: resolveCaseFace(cs.slug, cs.tag),
-    href: `/case-studies/${cs.slug}`,
-  }))
+  const stackCards: CaseCard[] = publishedProjects.map((p) => {
+    const typeLabel = projectTypeLabels[p.projectType] || 'Demonstration'
+    return {
+      title: p.title,
+      category: p.status === 'in-development' ? `${typeLabel} · In Development` : typeLabel,
+      subtitle: p.summary || p.solution,
+      image: p.coverImageUrl || undefined,
+      face: resolveProjectFace(p.slug, p.tag),
+      href: `/projects/${p.slug}`,
+    }
+  })
 
   return (
     <div className="page-enter">
@@ -76,16 +80,19 @@ export function HomePageClient({
       {/* ── 5. OUR PROCESS (WHITE THEME, BLUE LIGHT RAY ANIMATION) ────── */}
       <Timeline />
 
-      {/* ── 6. INSIDE THE STUDIO (SOCIAL MEDIA SHOWCASE) ──────────────── */}
+      {/* ── 6. DEMONSTRATIONS SHOWCASE ────────────────────────────────── */}
       <InsideStudioSection />
 
-      {/* ── 7. CASE STUDIES (MOVED UP + FULL-BLEED 3D STACKED DRAWER) ─ */}
+      {/* ── 6B. US PRESENCE · PAKISTAN OPERATIONS & FOUNDER TEASER ────── */}
+      <OperatingModelSection />
+
+      {/* ── 7. PROJECTS & SELECTED WORK (3D STACKED DRAWER) ───────────── */}
       <section className="relative bg-white pt-16 sm:pt-24 pb-8 border-b border-slate-200/80">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-4 sm:mb-8">
             <Reveal>
               <div>
-                <div className="section-label">CASE STUDIES &amp; PLATFORMS</div>
+                <div className="section-label">PROJECTS &amp; SELECTED WORK</div>
                 <h2
                   style={{
                     fontSize: 'clamp(28px,3vw,44px)',
@@ -96,16 +103,16 @@ export function HomePageClient({
                     lineHeight: 1.1,
                   }}
                 >
-                  SOLUTIONS THAT
+                  WHAT WE CAN BUILD
                   <br />
-                  CREATE IMPACT.
+                  FOR YOUR BUSINESS.
                 </h2>
               </div>
             </Reveal>
 
             <Reveal delay={0.1}>
-              <Link href="/case-studies" className="btn-secondary" style={{ textDecoration: 'none' }}>
-                All Case Studies <span className="arrow">→</span>
+              <Link href="/projects" className="btn-secondary" style={{ textDecoration: 'none' }}>
+                All Projects <span className="arrow">→</span>
               </Link>
             </Reveal>
           </div>
@@ -114,8 +121,10 @@ export function HomePageClient({
         <div className="w-full">
           <CaseStackScroll
             cards={stackCards}
-            countLabel="blueprints"
-            tagline={["Reference", "blueprints"]}
+            countLabel="projects"
+            ctaLabel="View All Projects"
+            ctaHref="/projects"
+            tagline={["Selected", "work"]}
           />
         </div>
       </section>

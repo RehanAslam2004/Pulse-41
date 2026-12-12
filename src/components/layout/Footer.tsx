@@ -63,25 +63,25 @@ export function Footer() {
       heading: 'COMPANY',
       items: [
         { label: 'About', href: '/about' },
+        { label: 'Our Leadership', href: '/about#leadership' },
         { label: 'Careers', href: '/careers' },
         { label: 'Contact', href: '/contact' },
       ],
     },
     {
       heading: 'SERVICES',
-      items: [
-        { label: 'Software Engineering', href: '/services/software-engineering' },
-        { label: 'AI & Automation', href: '/ai-solutions' },
-        { label: 'Cloud & Cybersecurity', href: '/services/cloud-devops' },
-        { label: 'Digital Growth', href: '/services/digital-marketing' },
-      ],
+      items: company.coreServicePillars.map((p) => ({
+        label: p.shortLabel,
+        href: p.href,
+      })),
     },
     {
       heading: 'RESOURCES',
       items: [
-        { label: 'Insights', href: '/insights' },
-        { label: 'Case Studies', href: '/case-studies' },
+        { label: 'Projects', href: '/projects' },
         { label: 'Solutions', href: '/solutions' },
+        { label: 'Industries', href: '/industries' },
+        { label: 'Insights', href: '/insights' },
         { label: 'Pricing & Models', href: '/pricing' },
       ],
     },
@@ -133,7 +133,7 @@ export function Footer() {
               <PulseLogo height={20} dark={true} />
             </Link>
             <p style={{ fontSize: 14, color: '#94A3B8', lineHeight: 1.7, maxWidth: 290, margin: '0 0 18px' }}>
-              International software engineering, applied AI, cloud, and digital technology partner for organizations across the US, UK, and Europe.
+              US-focused technology and business solutions company combining software development, AI automation, digital marketing, and operational teams.
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 16 }}>
               <a
@@ -143,8 +143,11 @@ export function Footer() {
               >
                 {company.email}
               </a>
+              <span style={{ fontSize: 12, color: '#CBD5E1', lineHeight: 1.5 }}>
+                US Office: {company.offices.us.singleLine}
+              </span>
               <span style={{ fontSize: 12, color: '#8DADC8' }}>
-                Serving US, EU, UK &amp; International Markets
+                Operations: {company.offices.operations.singleLine}
               </span>
             </div>
             <div

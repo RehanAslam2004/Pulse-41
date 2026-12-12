@@ -158,11 +158,11 @@ export function ProudClientsSection() {
               transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: 0.08 }}
               className="text-[clamp(34px,4.8vw,62px)] font-extrabold leading-[1.06] tracking-[-0.035em] text-[#0F172A]"
             >
-              Built on proven
+              One partner.
               <br />
-              technology &amp;{' '}
+              Nine{' '}
               <span className="relative inline-block italic text-[#2563EB]">
-                standards:
+                divisions:
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 200 20"
@@ -181,7 +181,7 @@ export function ProudClientsSection() {
             </motion.h2>
 
             <p className="mt-4 max-w-md text-sm sm:text-base text-slate-600 leading-relaxed">
-              Delivering custom software, applied AI, cloud infrastructure, and data systems for organizations across the US, UK, and Europe.
+              Combining software development, AI automation, digital marketing, call center operations, business development, international trade, consulting, cloud, and analytics for US and international businesses.
             </p>
           </div>
         </div>

@@ -42,142 +42,142 @@ interface SlideItem {
 
 const slides: SlideItem[] = [
   {
-    id: 'why-pulse41',
-    category: 'Core Philosophy',
-    title: "We don't just advise — we build and deliver.",
+    id: 'us-market-experience',
+    category: 'Core Strength 01',
+    title: 'US Market Experience',
     description:
-      'Every Pulse41 engagement ends with deployed, working software in production — never just strategy decks. We engineer for measurable outcomes with senior delivery teams and full intellectual property transfer.',
-    highlight: 'Full IP ownership transferred cleanly upon delivery with clear milestone governance.',
-    ctaText: 'Discover Why Pulse41',
+      'Years of collective industry experience working with US businesses—understanding American customer expectations, communication standards, and day-to-day commercial realities.',
+    highlight: 'Practical familiarity with US SMBs, startups, professional services, and multi-location businesses.',
+    ctaText: 'About Pulse41',
     ctaHref: '/about',
-    panelTitle: 'Governed Engineering Delivery',
-    rows: [
-      {
-        icon: FileCheck2,
-        label: 'Full IP Ownership',
-        detail: 'Source code and technical documentation transferred on handoff',
-      },
-      {
-        icon: Code2,
-        label: 'Production Software',
-        detail: 'Documented releases verified in staging and production',
-      },
-      {
-        icon: Workflow,
-        label: 'Senior Delivery Pods',
-        detail: 'Dedicated engineering, design and QA specialists',
-      },
-    ],
-  },
-  {
-    id: 'core-engineering',
-    category: 'Software & Cloud',
-    title: 'Software Development & Cloud Solutions',
-    description:
-      'We build responsive web applications, portals, SaaS products, and enterprise integrations designed for long-term reliability and clean maintainability.',
-    highlight: 'TypeScript-first engineering, API integrations, and automated testing discipline.',
-    ctaText: 'Explore Services',
-    ctaHref: '/services',
-    panelTitle: 'Modern Software Engineering',
+    panelTitle: 'US Business Alignment',
     rows: [
       {
         icon: Globe2,
-        label: 'Web & Portals',
-        detail: 'Fast Next.js interfaces and accessible design systems',
-      },
-      {
-        icon: Server,
-        label: 'API & Integrations',
-        detail: 'Structured middleware across CRM, ERP and payments',
-      },
-      {
-        icon: GitBranch,
-        label: 'Automated QA & CI/CD',
-        detail: 'Controlled release pipelines and regression checks',
-      },
-    ],
-  },
-  {
-    id: 'ai-solutions',
-    category: 'AI & Automation',
-    title: 'Enterprise AI & Intelligent Automation',
-    description:
-      'We design practical artificial intelligence inside everyday business workflows — from enterprise RAG assistants to document processing and human-in-the-loop automation.',
-    highlight: 'Controlled access, data minimization, and human oversight for high-impact actions.',
-    ctaText: 'Discover AI Solutions',
-    ctaHref: '/ai-solutions',
-    panelTitle: 'Applied AI Systems',
-    rows: [
-      {
-        icon: Sparkles,
-        label: 'Knowledge & RAG Systems',
-        detail: 'Cited answers grounded in approved company records',
-      },
-      {
-        icon: Bot,
-        label: 'Conversational Agents',
-        detail: 'Web, WhatsApp and support routing workflows',
-      },
-      {
-        icon: Database,
-        label: 'Document Intelligence',
-        detail: 'Automated extraction, validation and system sync',
-      },
-    ],
-  },
-  {
-    id: 'cloud-trust',
-    category: 'Security & Infrastructure',
-    title: 'Resilient Cloud & Privacy-Ready Security',
-    description:
-      'Built for reliability, security and scalability across cloud environments with least-privilege access controls, secrets management, and US/EU privacy alignment.',
-    highlight: 'Security and privacy built into every stage of delivery and managed operations.',
-    ctaText: 'Explore Cloud & Security',
-    ctaHref: '/services',
-    panelTitle: 'Security & Cloud Governance',
-    rows: [
-      {
-        icon: Lock,
-        label: 'Least-Privilege Access',
-        detail: 'Role-based permissions and encrypted secrets handling',
-      },
-      {
-        icon: ShieldCheck,
-        label: 'Privacy-Aware Design',
-        detail: 'GDPR and US state privacy readiness controls',
+        label: 'US Presence',
+        detail: 'Direct commercial presence in Frisco, Texas',
       },
       {
         icon: CheckCircle2,
-        label: 'Continuity & Recovery',
-        detail: 'Verified backups, monitoring and patching schedules',
+        label: 'Communication Standards',
+        detail: 'Clear reporting aligned with US business hours',
+      },
+      {
+        icon: FileCheck2,
+        label: 'Written Accountability',
+        detail: 'Defined scope, milestones, and expectations in writing',
       },
     ],
   },
   {
-    id: 'enterprise-platforms',
-    category: 'Productized Solutions',
-    title: 'Configurable Solution Suites, Faster Launch',
+    id: 'technical-expertise',
+    category: 'Core Strength 02',
+    title: 'Technical Expertise',
     description:
-      'Accelerate delivery using modular solution accelerators across customer experience, portals, workflow automation, credential verification, and business intelligence.',
-    highlight: 'Tailored to your operational scope, integrations and governance requirements.',
-    ctaText: 'Explore Solutions Suite',
-    ctaHref: '/solutions',
-    panelTitle: 'Modular Solution Accelerators',
+      'Experienced technical professionals delivering custom websites, web and mobile applications, AI voice agents, CRM integrations, cloud platforms, and analytics.',
+    highlight: 'Modern software engineering paired with practical AI and workflow automation.',
+    ctaText: 'Explore Services',
+    ctaHref: '/services/software-development',
+    panelTitle: 'Software, AI & Cloud Delivery',
+    rows: [
+      {
+        icon: Code2,
+        label: 'Web, Mobile & Software',
+        detail: 'Custom business applications, portals, and WordPress/Next.js sites',
+      },
+      {
+        icon: Bot,
+        label: 'AI Voice & Automation',
+        detail: 'AI receptionists, appointment booking, and CRM workflow automation',
+      },
+      {
+        icon: Server,
+        label: 'Cloud & Security Controls',
+        detail: 'Reliable hosting, CI/CD pipelines, and access governance',
+      },
+    ],
+  },
+  {
+    id: 'sales-business-dev',
+    category: 'Core Strength 03',
+    title: 'Sales & Business Development',
+    description:
+      'Strong capabilities in B2B lead generation, outbound calling, appointment setting, customer support, and structured relationship management to help clients win business.',
+    highlight: 'Combining digital marketing with dedicated call center and sales development teams.',
+    ctaText: 'Explore Sales Solutions',
+    ctaHref: '/services/business-development',
+    panelTitle: 'Growth & Outbound Operations',
+    rows: [
+      {
+        icon: Sparkles,
+        label: 'B2B Lead Generation',
+        detail: 'ICP research, cold calling, email, and LinkedIn prospecting',
+      },
+      {
+        icon: Workflow,
+        label: 'Call Center Operations',
+        detail: 'Inbound customer support, scheduling, and retention campaigns',
+      },
+      {
+        icon: Database,
+        label: 'Digital Marketing & SEO',
+        detail: 'Local SEO, Google Business Profile, Google Ads, and CRO',
+      },
+    ],
+  },
+  {
+    id: 'global-operations',
+    category: 'Core Strength 04',
+    title: 'Global Operations',
+    description:
+      'A US business presence in Frisco, Texas supported by dedicated technical, operational, and call center resources in Pakistan for flexible, cost-effective execution.',
+    highlight: 'Also connecting Pakistani manufacturers and exporters with US and international B2B buyers.',
+    ctaText: 'See Operating Model',
+    ctaHref: '/about#leadership',
+    panelTitle: 'US Presence · Pakistan Operations',
     rows: [
       {
         icon: Layers,
-        label: 'PulseCore & PulseEngine',
-        detail: 'Corporate web platforms and multi-tenant operations',
+        label: 'Dedicated Remote Teams',
+        detail: 'Scalable engineering, sales, and customer support pods',
       },
       {
-        icon: Zap,
-        label: 'PulseDesk & PulseWork',
-        detail: 'Service desk routing and automated approvals',
+        icon: Globe2,
+        label: 'International Trade Support',
+        detail: 'Structured buyer outreach for Pakistani manufacturers and exporters',
       },
       {
         icon: ShieldCheck,
-        label: 'PulseCert & PulseVault',
-        detail: 'Digital verification and audit-ready compliance',
+        label: 'Flexible Engagement Models',
+        detail: 'Projects, monthly retainers, dedicated teams, and campaigns',
+      },
+    ],
+  },
+  {
+    id: 'business-focused',
+    category: 'Core Strength 05',
+    title: 'Business-Focused Approach',
+    description:
+      'We focus on understanding real business objectives first—delivering practical technology, automation, and operational support that address actual growth requirements.',
+    highlight: 'Built for long-term commercial partnerships rather than one-off handoffs.',
+    ctaText: 'Discuss Your Project',
+    ctaHref: '/contact',
+    panelTitle: 'Practical Commercial Execution',
+    rows: [
+      {
+        icon: Zap,
+        label: 'Business-First Scoping',
+        detail: 'Solutions matched to operational needs and budgets',
+      },
+      {
+        icon: GitBranch,
+        label: '5-Step Working Approach',
+        detail: 'Understand, Strategize, Plan, Execute, Support & Improve',
+      },
+      {
+        icon: Lock,
+        label: 'Transparent Collaboration',
+        detail: 'Honest timelines, clear reporting, and direct ownership',
       },
     ],
   },

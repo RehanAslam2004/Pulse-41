@@ -6,25 +6,30 @@ import { services, type ServicePractice } from '@/content/services'
 import { ServicesStack } from '@/components/ui/services-stack'
 
 const matrix = [
-  { challenge: 'Manual & repetitive operational bottlenecks', capability: 'AI & Intelligent Automation', tech: 'GenAI, RPA, Agentic Workflows', result: 'Accelerated processing speed' },
-  { challenge: 'Need for high-scale, custom digital products', capability: 'Software, Product & Digital Experience', tech: 'Next.js, React, Node, Mobile, APIs', result: 'Robust product velocity' },
-  { challenge: 'Infrastructure scaling & deployment friction', capability: 'Cloud, DevOps & Platform Engineering', tech: 'AWS, Azure, Docker, Kubernetes', result: 'Automated CI/CD & resilient hosting' },
-  { challenge: 'Vulnerabilities & regulatory compliance', capability: 'Cybersecurity & Digital Trust', tech: 'Zero Trust, Audits, Encryption', result: 'Proactive posture & audit readiness' },
-  { challenge: 'Siloed data & lack of decision intelligence', capability: 'Data & Executive Intelligence', tech: 'Data Pipelines, Executive BI, ML Models', result: 'Unified visibility & insights' },
-  { challenge: 'Inconsistent brand reach & client conversion', capability: 'Digital Marketing & Growth', tech: 'Performance, SEO, Brand Systems', result: 'Measurable audience growth' },
-  { challenge: 'Resource shortages & operational support', capability: 'Managed IT & Outsourcing', tech: 'ODC, Monitoring, Staff Augmentation', result: 'Flexible engineering capacity' },
-  { challenge: 'Unclear technology roadmap & governance', capability: 'Consulting, Training & Assurance', tech: 'Architecture Audits, Enablement, Advisory', result: 'Strategic architectural clarity' },
+  { challenge: 'Outdated websites, portals, or manual internal tools', capability: 'Technology & Software Development', tech: 'Next.js, React, WordPress, Mobile, APIs', result: 'Modern, maintainable digital products' },
+  { challenge: 'Missed inbound calls & repetitive customer inquiries', capability: 'AI & Business Automation', tech: 'AI Voice Agents, Chatbots, CRM Automation', result: 'Faster response & lower manual work' },
+  { challenge: 'Low search visibility & inconsistent inbound leads', capability: 'Digital Marketing & Online Growth', tech: 'SEO, Local SEO, Google Ads, CRO', result: 'Measurable online visibility & leads' },
+  { challenge: 'Need for scalable support or calling capacity', capability: 'Call Center & Outsourced Operations', tech: 'Inbound/Outbound, SDRs, Remote Teams', result: 'Dedicated customer & sales coverage' },
+  { challenge: 'Inconsistent B2B sales pipeline & prospecting', capability: 'Business Development & Sales Solutions', tech: 'ICP Research, Multi-Channel Outreach, CRM', result: 'Repeatable B2B appointment pipeline' },
+  { challenge: 'Reaching US & overseas B2B buyers for exports', capability: 'International Trade & Export Development', tech: 'Buyer Research, B2B Outreach, Trade Support', result: 'Structured manufacturer-buyer introductions' },
+  { challenge: 'Unclear software roadmap or disconnected workflows', capability: 'Technology Consulting & Transformation', tech: 'Audits, Digitization, CRM Adoption', result: 'Clear roadmap & streamlined operations' },
+  { challenge: 'Cloud reliability, release friction & security gaps', capability: 'Cloud & Cybersecurity', tech: 'AWS, Azure, CI/CD, Vulnerability Scans', result: 'Resilient hosting & stronger access controls' },
+  { challenge: 'Disconnected spreadsheets & slow executive reporting', capability: 'Data & Analytics', tech: 'Data Pipelines, KPI Dashboards, BI', result: 'Trusted, automated operational reporting' },
 ]
 
 export function ServicesPageClient({ servicesData }: { servicesData?: ServicePractice[] } = {}) {
   const currentServices = servicesData && servicesData.length > 0 ? servicesData : services
 
-  // Extended 4 practices (complementing the 4 flagship stacking cards)
-  const extendedSlugs = ['cloud-devops', 'data-analytics', 'managed-it', 'consulting-assurance']
+  // 5 additional divisions complementing the 4 flagship stacking cards
+  const extendedSlugs = [
+    'call-center',
+    'business-development',
+    'international-trade',
+    'technology-consulting',
+    'data-analytics',
+  ]
   const extendedServices = currentServices.filter((s) => extendedSlugs.includes(s.slug))
-  const displayExtended = extendedServices.length === 4 ? extendedServices : currentServices.slice(4)
-
-  const flagshipSlugs = ['ai-automation', 'software-engineering', 'cybersecurity', 'digital-marketing']
+  const displayExtended = extendedServices.length > 0 ? extendedServices : currentServices.slice(4)
 
   return (
     <div className="page-enter bg-[#0F172A] text-white">
@@ -43,34 +48,34 @@ export function ServicesPageClient({ servicesData }: { servicesData?: ServicePra
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-6 xl:col-span-7">
               <div className="hero-animate hero-d1 text-xs font-semibold tracking-[0.16em] uppercase text-blue-400 mb-4">
-                Core Practices & Capabilities
+                Services &amp; Capabilities Portfolio
               </div>
               <h1
                 className="hero-animate hero-d2 text-[clamp(2.75rem,5.5vw,5rem)] font-extrabold leading-[1.02] text-white tracking-[-0.035em] mb-6"
               >
-                DISCIPLINED
+                TECHNOLOGY. AI.
                 <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#CBD5E1] to-[#93C5FD]">
-                  ENGINEERING.
+                  BUSINESS GROWTH.
                 </span>
               </h1>
               <p className="hero-animate hero-d3 text-lg sm:text-xl leading-relaxed text-[#CBD5E1] max-w-xl mb-8">
-                Eight major practices spanning applied AI, software engineering, cloud platforms, digital trust, data intelligence, and enterprise managed delivery.
+                Nine integrated divisions spanning software development, AI automation, digital marketing, call center operations, business development, international trade, consulting, cloud, and analytics.
               </p>
 
               {/* Trust Badges */}
               <div className="hero-animate hero-d4 flex flex-wrap items-center gap-6 pt-6 border-t border-[#CBD5E1]/15 text-sm text-[#93C5FD]">
                 <div className="flex items-center gap-2">
                   <div className="w-1.5 h-1.5 rounded-full bg-[#3B82F6]" />
-                  <span className="text-[#CBD5E1]">8 Core Practices</span>
+                  <span className="text-[#CBD5E1]">{currentServices.length} Business Divisions</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-1.5 h-1.5 rounded-full bg-[#3B82F6]" />
-                  <span className="text-[#CBD5E1]">Enterprise SLA Assurance</span>
+                  <span className="text-[#CBD5E1]">US Presence · Pakistan Operations</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-1.5 h-1.5 rounded-full bg-[#3B82F6]" />
-                  <span className="text-[#CBD5E1]">100% Governed Execution</span>
+                  <span className="text-[#CBD5E1]">Flexible Engagement Models</span>
                 </div>
               </div>
             </div>
@@ -80,7 +85,7 @@ export function ServicesPageClient({ servicesData }: { servicesData?: ServicePra
               <div className="rounded-2xl p-6 sm:p-7 bg-[#1E293B]/80 border border-[#CBD5E1]/20 shadow-2xl backdrop-blur-md">
                 <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#CBD5E1]/10">
                   <div className="text-xs font-bold tracking-[0.16em] text-[#93C5FD] uppercase">
-                    Service Practices
+                    Business Divisions
                   </div>
                 </div>
                 <div className="flex flex-col gap-2">
@@ -115,13 +120,13 @@ export function ServicesPageClient({ servicesData }: { servicesData?: ServicePra
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <Reveal className="mb-14">
             <div className="text-xs font-bold tracking-[0.16em] text-[#2563EB] uppercase mb-3">
-              Additional Services
+              Additional Divisions
             </div>
             <h2 className="text-[clamp(1.85rem,3.2vw,2.75rem)] font-extrabold text-[#1E293B] tracking-[-0.025em] mb-4 leading-tight">
-              Full-Spectrum Technology Delivery
+              Operations, Sales, Trade &amp; Advisory
             </h2>
             <p className="text-base sm:text-lg text-[#64748B] max-w-2xl leading-relaxed">
-              Complementing our core engineering practices with cloud modernization, business intelligence, managed IT operations, and technical advisory.
+              Complementing our software, AI, marketing, and cloud capabilities with dedicated call center operations, B2B business development, international export outreach, consulting, and analytics.
             </p>
           </Reveal>
 
@@ -166,12 +171,12 @@ export function ServicesPageClient({ servicesData }: { servicesData?: ServicePra
                 </div>
 
                 <div className="pt-4 border-t border-[#CBD5E1]/50 flex items-center justify-between text-xs text-[#64748B]">
-                  <span className="font-medium text-[#1E293B]">Enterprise Delivery</span>
+                  <span className="font-medium text-[#1E293B]">Flexible Delivery</span>
                   <Link
                     href={`/services/${s.slug}`}
                     className="font-semibold text-[#3B82F6] hover:underline"
                   >
-                    Explore Details & Specifications →
+                    Explore Division Details →
                   </Link>
                 </div>
               </div>
@@ -275,7 +280,7 @@ export function ServicesPageClient({ servicesData }: { servicesData?: ServicePra
                     href="/contact"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-bold text-white bg-[#3B82F6] hover:bg-[#2563EB] transition-all duration-200 shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 text-sm tracking-wide"
                   >
-                    <span>Start a Project</span>
+                    <span>Discuss Your Project</span>
                     <span className="text-base">→</span>
                   </Link>
                   <Link
