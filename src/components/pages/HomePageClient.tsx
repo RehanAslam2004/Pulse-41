@@ -10,7 +10,6 @@ import { PaddleStackingSection } from '@/components/home/PaddleStackingSection'
 import { ProudClientsSection } from '@/components/home/ProudClientsSection'
 import Timeline from '@/components/ui/timeline'
 import { InsideStudioSection } from '@/components/home/InsideStudioSection'
-import { OperatingModelSection } from '@/components/home/OperatingModelSection'
 import CaseStackScroll, {
   type CaseCard,
   type CaseFaceKind,
@@ -57,7 +56,6 @@ export function HomePageClient({
       title: p.title,
       category: p.status === 'in-development' ? `${typeLabel} · In Development` : typeLabel,
       subtitle: p.summary || p.solution,
-      image: p.coverImageUrl || undefined,
       face: resolveProjectFace(p.slug, p.tag),
       href: `/projects/${p.slug}`,
     }
@@ -83,13 +81,10 @@ export function HomePageClient({
       {/* ── 6. DEMONSTRATIONS SHOWCASE ────────────────────────────────── */}
       <InsideStudioSection />
 
-      {/* ── 6B. US PRESENCE · PAKISTAN OPERATIONS & FOUNDER TEASER ────── */}
-      <OperatingModelSection />
-
       {/* ── 7. PROJECTS & SELECTED WORK (3D STACKED DRAWER) ───────────── */}
-      <section className="relative bg-white pt-16 sm:pt-24 pb-8 border-b border-slate-200/80">
+      <section className="relative bg-white pt-14 sm:pt-20 pb-4 border-b border-slate-200/80">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-4 sm:mb-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-2">
             <Reveal>
               <div>
                 <div className="section-label">PROJECTS &amp; SELECTED WORK</div>
@@ -118,24 +113,25 @@ export function HomePageClient({
           </div>
         </div>
 
-        <div className="w-full">
+        <div className="w-full -mt-2">
           <CaseStackScroll
             cards={stackCards}
             countLabel="projects"
             ctaLabel="View All Projects"
             ctaHref="/projects"
             tagline={["Selected", "work"]}
+            height="clamp(400px, 48svh, 470px)"
           />
         </div>
       </section>
 
-      {/* ── 8. INDUSTRIES — MOVED ONE STEP DOWN (FEATURE BENTO GRID) ──── */}
+      {/* ── 8. OPERATING MODEL, LEADERSHIP & INDUSTRIES (BENTO GRID) ─── */}
       <section className="bg-[#F8FAFC] py-16 sm:py-24 border-b border-slate-200/80">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap justify-between items-end gap-6 mb-10 sm:mb-12">
             <Reveal>
               <div>
-                <div className="section-label">INDUSTRIES</div>
+                <div className="section-label">OPERATING MODEL &amp; LEADERSHIP</div>
                 <h2
                   style={{
                     fontSize: 'clamp(28px,3vw,44px)',
@@ -146,15 +142,15 @@ export function HomePageClient({
                     lineHeight: 1.1,
                   }}
                 >
-                  TECHNOLOGY ACROSS
+                  US PRESENCE.
                   <br />
-                  INDUSTRIES.
+                  GLOBAL DELIVERY.
                 </h2>
               </div>
             </Reveal>
             <Reveal delay={0.1}>
-              <Link href="/industries" className="btn-secondary" style={{ textDecoration: 'none' }}>
-                All Industries <span className="arrow">→</span>
+              <Link href="/about#leadership" className="btn-secondary" style={{ textDecoration: 'none' }}>
+                About &amp; Leadership <span className="arrow">→</span>
               </Link>
             </Reveal>
           </div>

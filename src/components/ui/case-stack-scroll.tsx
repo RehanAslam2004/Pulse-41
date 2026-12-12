@@ -219,8 +219,8 @@ function Face({ card }: { card: CaseCard }) {
               <div style={{ fontSize: 15, fontWeight: 700, color: "#1D4ED8", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 18 }}>
                 {card.category}
               </div>
-              <b style={{ fontSize: 70, lineHeight: 0.98, letterSpacing: "-0.035em", fontWeight: 800, display: "block", marginBottom: 22 }}>
-                Digital Commerce &amp; Inventory
+              <b style={{ fontSize: 64, lineHeight: 1.02, letterSpacing: "-0.035em", fontWeight: 800, display: "block", marginBottom: 22 }}>
+                {card.title}
               </b>
               <p style={{ fontSize: 22, lineHeight: 1.5, color: "#334155", margin: 0 }}>{card.subtitle}</p>
             </div>
@@ -297,8 +297,8 @@ function Face({ card }: { card: CaseCard }) {
               <div style={{ fontSize: 15, fontWeight: 700, color: "#60A5FA", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 18 }}>
                 {card.category}
               </div>
-              <b style={{ fontSize: 66, lineHeight: 0.98, letterSpacing: "-0.035em", fontWeight: 800, display: "block", marginBottom: 22 }}>
-                Automated Risk &amp; Intelligence
+              <b style={{ fontSize: 62, lineHeight: 1.02, letterSpacing: "-0.035em", fontWeight: 800, display: "block", marginBottom: 22 }}>
+                {card.title}
               </b>
               <p style={{ fontSize: 22, lineHeight: 1.5, color: "#94A3B8", margin: 0 }}>{card.subtitle}</p>
             </div>
@@ -405,8 +405,8 @@ function Face({ card }: { card: CaseCard }) {
               <div style={{ fontSize: 15, fontWeight: 700, color: "#34D399", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 22 }}>
                 {card.category}
               </div>
-              <b style={{ fontSize: 78, lineHeight: 0.98, letterSpacing: "-0.035em", fontWeight: 800, display: "block", maxWidth: 960, marginBottom: 28 }}>
-                AI Customer Experience Suite
+              <b style={{ fontSize: 72, lineHeight: 1.02, letterSpacing: "-0.035em", fontWeight: 800, display: "block", maxWidth: 960, marginBottom: 28 }}>
+                {card.title}
               </b>
               <p style={{ fontSize: 24, color: "#A7F3D0", maxWidth: 740, lineHeight: 1.45, margin: 0 }}>{card.subtitle}</p>
             </div>
@@ -431,8 +431,8 @@ function Face({ card }: { card: CaseCard }) {
               <div style={{ fontSize: 15, fontWeight: 700, color: "#2563EB", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 18 }}>
                 {card.category}
               </div>
-              <b style={{ fontSize: 72, lineHeight: 0.98, letterSpacing: "-0.035em", fontWeight: 800, display: "block", marginBottom: 22 }}>
-                Omnichannel Contact Centre
+              <b style={{ fontSize: 64, lineHeight: 1.02, letterSpacing: "-0.035em", fontWeight: 800, display: "block", marginBottom: 22 }}>
+                {card.title}
               </b>
               <p style={{ fontSize: 22, color: "#475569", lineHeight: 1.5, margin: 0 }}>{card.subtitle}</p>
             </div>
@@ -506,8 +506,8 @@ function Face({ card }: { card: CaseCard }) {
             <div style={{ fontSize: 15, fontWeight: 700, color: "#1D4ED8", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 20 }}>
               {card.category}
             </div>
-            <b style={{ fontSize: 78, lineHeight: 0.98, letterSpacing: "-0.035em", fontWeight: 800, display: "block", maxWidth: 960, marginBottom: 26 }}>
-              Enterprise Portal &amp; Knowledge Management
+            <b style={{ fontSize: 72, lineHeight: 1.02, letterSpacing: "-0.035em", fontWeight: 800, display: "block", maxWidth: 960, marginBottom: 26 }}>
+              {card.title}
             </b>
             <p style={{ fontSize: 24, color: "#1E293B", maxWidth: 740, margin: 0 }}>{card.subtitle}</p>
           </div>
@@ -1021,16 +1021,16 @@ export default function CaseStackScroll({
 }
 
 const CSS = `
-.cs-root{position:relative;height:var(--cs-h);min-height:540px;width:100%;overflow:hidden;background:#FFFFFF;color:#0F172A;font-family:var(--font-inter,'Inter',ui-sans-serif,system-ui,sans-serif);container:cs/inline-size;user-select:none;-webkit-user-select:none}
+.cs-root{position:relative;height:var(--cs-h);min-height:390px;width:100%;overflow:hidden;background:#FFFFFF;color:#0F172A;font-family:var(--font-inter,'Inter',ui-sans-serif,system-ui,sans-serif);container:cs/inline-size;user-select:none;-webkit-user-select:none}
 .cs-root img{max-width:none}
 .cs-stage{position:absolute;inset:0;z-index:1;isolation:isolate;perspective:1100px;perspective-origin:50% 0%;touch-action:pan-y}
-.cs-card{position:absolute;left:50%;top:84%;width:var(--cs-cw);height:var(--cs-ch);margin-top:calc(var(--cs-ch) / -2);padding:0;border:1px solid rgba(15,23,42,0.1);border-bottom:0;border-radius:10px 10px 0 0;overflow:hidden;background:#FFFFFF;cursor:pointer;transform-origin:50% 50%;backface-visibility:hidden;will-change:transform;outline:none;box-shadow:0 -4px 16px rgba(15,23,42,0.06),0 22px 46px -18px rgba(15,23,42,0.28)}
+.cs-card{position:absolute;left:50%;top:68%;width:var(--cs-cw);height:var(--cs-ch);margin-top:calc(var(--cs-ch) / -2);padding:0;border:1px solid rgba(15,23,42,0.1);border-bottom:0;border-radius:10px 10px 0 0;overflow:hidden;background:#FFFFFF;cursor:pointer;transform-origin:50% 50%;backface-visibility:hidden;will-change:transform;outline:none;box-shadow:0 -4px 16px rgba(15,23,42,0.06),0 22px 46px -18px rgba(15,23,42,0.28)}
 .cs-card::after{content:"";position:absolute;inset:0;background:#0F172A;opacity:var(--cs-shade,0);pointer-events:none;transition:opacity .2s}
 .cs-card:focus-visible{outline:2px solid #2563EB;outline-offset:4px}
 .cs-card-in{position:absolute;inset:0;overflow:hidden;display:block}
 .cs-card-in img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .cs-root.cs-lifting .cs-card.cs-on{cursor:none}
-.cs-label{position:absolute;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.35rem;pointer-events:none;z-index:20;max-width:22%}
+.cs-label{position:absolute;top:38%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.35rem;pointer-events:none;z-index:20;max-width:22%}
 .cs-left{left:clamp(18px,3cqw,48px)}
 .cs-right{right:clamp(18px,3cqw,48px);text-align:right;align-items:flex-end}
 .cs-big{font-size:clamp(15px,1.3cqw,22px);font-weight:700;letter-spacing:-.015em;line-height:1.15;color:#0F172A}

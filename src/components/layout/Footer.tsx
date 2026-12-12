@@ -70,10 +70,13 @@ export function Footer() {
     },
     {
       heading: 'SERVICES',
-      items: company.coreServicePillars.map((p) => ({
-        label: p.shortLabel,
-        href: p.href,
-      })),
+      items: [
+        ...company.coreServicePillars.slice(0, 5).map((p) => ({
+          label: p.shortLabel,
+          href: p.href,
+        })),
+        { label: 'View All Services →', href: '/services' },
+      ],
     },
     {
       heading: 'RESOURCES',

@@ -566,7 +566,7 @@ export function Navbar() {
                           margin: '0 0 24px',
                         }}
                       >
-                        End-to-end software development, applied AI, cloud platforms, and cybersecurity built to scale across global markets.
+                        Software development, AI automation, digital marketing, and business operations built for US and international growth.
                       </p>
                       <Link
                         href="/services"
@@ -592,7 +592,7 @@ export function Navbar() {
                       </Link>
                     </div>
 
-                    {/* Middle Column: Core Engineering */}
+                    {/* Middle Column: Core Technology & Growth (3 items) */}
                     <div>
                       <div
                         style={{
@@ -604,10 +604,10 @@ export function Navbar() {
                           marginBottom: 16,
                         }}
                       >
-                        Technology &amp; Growth Divisions
+                        Technology &amp; Growth
                       </div>
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-                        {company.coreServicePillars.slice(0, 5).map((p) => (
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                        {company.coreServicePillars.slice(0, 3).map((p) => (
                           <Link
                             key={p.slug}
                             href={p.href}
@@ -615,11 +615,11 @@ export function Navbar() {
                             className="group"
                             style={{ textDecoration: 'none', display: 'block' }}
                           >
-                            <div style={{ fontSize: 14, fontWeight: 700, color: '#2563EB', marginBottom: 2, display: 'flex', alignItems: 'center', gap: 6 }}>
+                            <div style={{ fontSize: 14.5, fontWeight: 700, color: '#2563EB', marginBottom: 3, display: 'flex', alignItems: 'center', gap: 6 }}>
                               {p.label}
                               <ArrowRight size={13} className="opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
                             </div>
-                            <div style={{ fontSize: 12.5, color: '#64748B', lineHeight: 1.4 }}>
+                            <div style={{ fontSize: 12.5, color: '#64748B', lineHeight: 1.45 }}>
                               {p.shortDesc}
                             </div>
                           </Link>
@@ -627,7 +627,7 @@ export function Navbar() {
                       </div>
                     </div>
 
-                    {/* Right Column: Specialized Divisions */}
+                    {/* Right Column: Operations & Sales (3 items + View All) */}
                     <div>
                       <div
                         style={{
@@ -639,10 +639,10 @@ export function Navbar() {
                           marginBottom: 16,
                         }}
                       >
-                        Trade, Advisory &amp; Platforms
+                        Operations &amp; Business Growth
                       </div>
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-                        {company.coreServicePillars.slice(5).map((p) => (
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                        {company.coreServicePillars.slice(3, 6).map((p) => (
                           <Link
                             key={p.slug}
                             href={p.href}
@@ -650,32 +650,17 @@ export function Navbar() {
                             className="group"
                             style={{ textDecoration: 'none', display: 'block' }}
                           >
-                            <div style={{ fontSize: 14, fontWeight: 700, color: '#2563EB', marginBottom: 2, display: 'flex', alignItems: 'center', gap: 6 }}>
+                            <div style={{ fontSize: 14.5, fontWeight: 700, color: '#2563EB', marginBottom: 3, display: 'flex', alignItems: 'center', gap: 6 }}>
                               {p.label}
                               <ArrowRight size={13} className="opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
                             </div>
-                            <div style={{ fontSize: 12.5, color: '#64748B', lineHeight: 1.4 }}>
+                            <div style={{ fontSize: 12.5, color: '#64748B', lineHeight: 1.45 }}>
                               {p.shortDesc}
                             </div>
                           </Link>
                         ))}
 
-                        <Link
-                          href="/ai-solutions"
-                          onClick={() => setActiveDropdown(null)}
-                          className="group"
-                          style={{ textDecoration: 'none', display: 'block' }}
-                        >
-                          <div style={{ fontSize: 14, fontWeight: 700, color: '#0F172A', marginBottom: 2, display: 'flex', alignItems: 'center', gap: 6 }}>
-                            AI Solutions Hub
-                            <ArrowRight size={13} className="opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-                          </div>
-                          <div style={{ fontSize: 12.5, color: '#64748B', lineHeight: 1.4 }}>
-                            Deep dive into Pulse41 AI voice agents, copilots, and workflow automation
-                          </div>
-                        </Link>
-
-                        <div style={{ paddingTop: 8, borderTop: '1px solid rgba(226, 232, 240, 0.7)' }}>
+                        <div style={{ paddingTop: 10, borderTop: '1px solid rgba(226, 232, 240, 0.7)' }}>
                           <Link
                             href="/services"
                             onClick={() => setActiveDropdown(null)}
@@ -690,7 +675,7 @@ export function Navbar() {
                             }}
                             className="hover:underline"
                           >
-                            View all 8 engineering practices →
+                            View all 9 business divisions →
                           </Link>
                         </div>
                       </div>
