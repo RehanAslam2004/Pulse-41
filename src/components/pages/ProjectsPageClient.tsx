@@ -1,73 +1,56 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useMemo } from "react";
 import Link from "next/link";
 import DimensionalWorkflowHero, {
   type ScrollExperienceContent,
 } from "@/components/ui/dimensional-workflow-hero";
 import { ProjectShowcase, type ShowcaseItem } from "@/components/ui/project-showcase";
 import { Reveal } from "@/components/motion/Reveal";
-import {
-  ArrowRight,
-  PhoneCall,
-  Calendar,
-  Globe,
-  GitBranch,
-  Target,
-  Clock,
-  CheckCircle2,
-  Info,
-} from "lucide-react";
-import {
-  fallbackProjects,
-  projectTypeLabels,
-  type ProjectType,
-} from "@/content/projects";
+import { ArrowRight, Calendar, GitBranch, Target } from "lucide-react";
+import { fallbackProjects, projectTypeLabels } from "@/content/projects";
 import type { ProjectItem } from "@/lib/supabase/queries";
 
 /* ── 1. Pulse41 3-Chapter Dimensional Workflow Hero Content ─────────── */
 const PULSE41_WORKFLOW_HERO_CONTENT: ScrollExperienceContent = {
-  ariaLabel: "Explore how Pulse41 designs AI, automation, and software systems",
-  skip: { label: "Skip interactive workflow to Project Library", target: "#project-library" },
+  ariaLabel: "How Pulse41 builds software, AI systems, and business automation",
+  skip: { label: "Skip to demonstration projects", target: "#project-library" },
   intro: {
-    eyebrow: "OUR EXPERTISE · SELECTED WORK",
+    eyebrow: "PULSE41 · SELECTED WORK",
     title: {
-      lines: ["Built to run.", "Engineered to scale."],
-      emphasis: "scale.",
+      lines: ["Practical software.", "Built for operations."],
     },
     description: [
-      "How Pulse41 connects AI voice receptionists, CRM automation,",
-      "and modern web software into practical business systems.",
+      "Custom web applications, AI voice receptionists, and CRM workflows engineered for US businesses and international teams.",
     ],
-    cta: "See how it flows",
-    secondaryCta: { label: "Jump to Project Library", href: "#project-library" },
+    cta: "Explore workflows",
   },
   chapters: [
     {
       kind: "workflow",
       name: "AI Voice & Receptionist",
-      tag: "INBOUND CUSTOMER CALLS",
-      title: ["Every call answered.", "A human when it matters."],
+      tag: "INBOUND CALL HANDLING",
+      title: ["Every call answered.", "Instant live transfer."],
       description:
-        "Handle inbound calls around the clock, answer approved business questions, book appointments, or transfer urgent callers directly to your staff.",
-      color: "#2563EB",
-      panelLabel: "Voice flow",
-      footerLabel: "US business-hour & after-hours routing",
+        "Answer business calls around the clock, respond using approved company information, schedule appointments, or transfer callers directly to your team.",
+      color: "#3B82F6",
+      panelLabel: "Voice workflow",
+      footerLabel: "Business-hour and after-hours call routing",
       steps: [
         {
           title: "Inbound caller connects",
-          body: "A prospect or customer calls your business line during peak or after-hours.",
+          body: "Calls are answered immediately during peak volume or after hours.",
         },
         {
-          title: "AI receptionist qualifies",
-          body: "Greets naturally, answers approved FAQs, and captures caller intent.",
+          title: "Intent & FAQ handling",
+          body: "Captures caller requirements and answers approved service questions.",
         },
         {
-          title: "Book or escalate live",
-          body: "Schedules into your calendar and logs to CRM, or transfers to your team.",
+          title: "Schedule or transfer",
+          body: "Books directly into your calendar and logs to CRM, or transfers live.",
         },
       ],
-      status: "Approved knowledge grounded",
+      status: "Approved knowledge base",
       diagram: {
         nodes: [
           {
@@ -77,7 +60,7 @@ const PULSE41_WORKFLOW_HERO_CONTENT: ScrollExperienceContent = {
             x: 5,
             y: 34,
             step: 0,
-            color: "#2563EB",
+            color: "#0F172A",
           },
           {
             icon: "bot",
@@ -86,7 +69,7 @@ const PULSE41_WORKFLOW_HERO_CONTENT: ScrollExperienceContent = {
             x: 36,
             y: 34,
             step: 1,
-            color: "#4F46E5",
+            color: "#334155",
           },
           {
             icon: "calendar",
@@ -95,16 +78,16 @@ const PULSE41_WORKFLOW_HERO_CONTENT: ScrollExperienceContent = {
             x: 72,
             y: 16,
             step: 2,
-            color: "#0D9488",
+            color: "#0F172A",
           },
           {
             icon: "user-round",
             label: "Live transfer",
-            caption: "NEEDS YOUR TEAM",
+            caption: "STAFF HANDOFF",
             x: 72,
             y: 58,
             step: 2,
-            color: "#D97706",
+            color: "#475569",
           },
         ],
         edges: [
@@ -112,32 +95,32 @@ const PULSE41_WORKFLOW_HERO_CONTENT: ScrollExperienceContent = {
           { from: 1, to: 2 },
           { from: 1, to: 3 },
         ],
-        gradient: ["#2563EB", "#4F46E5", "#0D9488"],
-        note: "ONE INBOUND CALL · STRUCTURED QUALIFICATION & ROUTING",
+        gradient: ["#3B82F6", "#93C5FD", "#3B82F6"],
+        note: "INBOUND CALL ROUTING · QUALIFICATION & ESCALATION",
       },
     },
     {
       kind: "workflow",
       name: "CRM & Sales Automation",
-      tag: "CONNECTED OPERATIONS",
-      title: ["One incoming lead.", "Zero manual re-entry."],
+      tag: "OPERATIONAL WORKFLOWS",
+      title: ["Connected pipelines.", "No manual re-entry."],
       description:
-        "Replace spreadsheet copy-paste with reliable webhooks that validate incoming inquiries, update CRM pipelines, and alert account owners immediately.",
-      color: "#0284C7",
+        "Replace repetitive spreadsheet updates with structured webhooks that validate leads, sync CRM stages, and assign follow-up tasks automatically.",
+      color: "#3B82F6",
       panelLabel: "CRM pipeline",
-      footerLabel: "Rule-based routing & audit trail",
+      footerLabel: "Rule-based routing and audit logs",
       steps: [
         {
           title: "Lead enters pipeline",
-          body: "A website form, call summary, or outbound campaign triggers the workflow.",
+          body: "Website forms, inbound calls, or outbound campaigns trigger intake.",
         },
         {
-          title: "Validate & enrich",
-          body: "Checks required fields, deduplicates contacts, and applies routing rules.",
+          title: "Validate & deduplicate",
+          body: "Verifies required fields and applies territory or service routing rules.",
         },
         {
           title: "Sync CRM & notify owner",
-          body: "Creates the deal stage, schedules follow-up tasks, and alerts sales.",
+          body: "Creates the deal record, schedules follow-ups, and notifies sales.",
         },
       ],
       status: "Routing rules active",
@@ -150,34 +133,34 @@ const PULSE41_WORKFLOW_HERO_CONTENT: ScrollExperienceContent = {
             x: 5,
             y: 20,
             step: 0,
-            color: "#2563EB",
+            color: "#0F172A",
           },
           {
             icon: "shield-check",
             label: "Validate rules",
-            caption: "DEDUPE & SCORE",
+            caption: "DEDUPE & ROUTE",
             x: 36,
             y: 20,
             step: 1,
-            color: "#6366F1",
+            color: "#334155",
           },
           {
             icon: "database",
             label: "Sync CRM stage",
-            caption: "PIPELINE UPDATED",
+            caption: "RECORD UPDATED",
             x: 71,
             y: 20,
             step: 2,
-            color: "#0D9488",
+            color: "#0F172A",
           },
           {
             icon: "bell",
-            label: "Alert sales rep",
+            label: "Notify sales rep",
             caption: "TASK ASSIGNED",
             x: 36,
             y: 64,
             step: 2,
-            color: "#0284C7",
+            color: "#475569",
           },
         ],
         edges: [
@@ -185,96 +168,85 @@ const PULSE41_WORKFLOW_HERO_CONTENT: ScrollExperienceContent = {
           { from: 1, to: 2 },
           { from: 1, to: 3, out: "bottom", in: "top" },
         ],
-        gradient: ["#2563EB", "#6366F1", "#0D9488"],
-        note: "ONE LEAD EVENT · SYNCHRONIZED CRM & TEAM ACTION",
+        gradient: ["#3B82F6", "#93C5FD", "#3B82F6"],
+        note: "AUTOMATED LEAD INTAKE · SYNCHRONIZED CRM WORKFLOW",
       },
     },
     {
       kind: "build",
       name: "Websites & Custom Software",
-      tag: "DESIGN, ENGINEERING & INTEGRATION",
-      title: ["Modern web software.", "Built around your business."],
+      tag: "SOFTWARE ENGINEERING",
+      title: ["Modern web software.", "Built to last."],
       description:
-        "Fast corporate websites, customer portals, and custom business applications engineered with clean data models and maintainable TypeScript code.",
-      color: "#1D4ED8",
+        "Corporate websites, customer portals, and custom business applications engineered with clean database schemas and maintainable TypeScript.",
+      color: "#3B82F6",
       steps: [
         {
-          title: "Model the data",
-          body: "Start with clean relational schemas, permissions, and API boundaries.",
+          title: "Structured data model",
+          body: "Clean relational schemas, access controls, and typed APIs.",
         },
         {
-          title: "Engineer the application",
-          body: "Build responsive, accessible components connected to real workflows.",
+          title: "Application engineering",
+          body: "Responsive interfaces built around real business workflows.",
         },
         {
-          title: "Launch & support",
-          body: "Deploy with SEO foundations, analytics, and ongoing maintenance.",
+          title: "Launch & maintenance",
+          body: "Deployed with technical SEO, analytics, and ongoing support.",
         },
       ],
       status: "Schema to production UI",
       footer: "Corporate websites · Customer portals · Custom business software",
     },
   ],
-  finale: {
-    eyebrow: "ONE ACCOUNTABLE TECHNOLOGY PARTNER",
-    title: {
-      lines: ["Practical systems.", "Your team stays in control."],
-      emphasis: "Your team stays in control.",
-    },
-    cta: { label: "Explore Project Library", href: "#project-library" },
-  },
-  navLabel: "Select a demonstration flow",
+  navLabel: "Select a capability workflow",
   footer: {
     disclaimer: "ILLUSTRATIVE WORKFLOWS · DEMONSTRATIONS IN DEVELOPMENT",
     scrollHint: "SCROLL TO EXPLORE",
   },
 };
 
-/* ── 2. Custom UI Preview Frames for the 5 Demonstrations ───────────── */
+/* ── 2. Restrained Executive UI Preview Frames for the 5 Demonstrations ─ */
 function buildProjectPreview(project: ProjectItem): React.ReactNode | undefined {
   switch (project.slug) {
     case "ai-business-receptionist":
       return (
-        <div className="h-full w-full bg-[#0F172A] text-white p-5 sm:p-7 flex flex-col justify-between select-none">
-          <div className="flex items-center justify-between pb-3.5 border-b border-slate-800">
-            <div className="flex items-center gap-2.5">
-              <span className="size-2.5 rounded-full bg-emerald-400" />
-              <span className="text-xs font-bold tracking-wide text-slate-200">
-                Pulse41 Voice Receptionist
-              </span>
-            </div>
-            <span className="px-2.5 py-0.5 rounded-md bg-blue-500/20 border border-blue-400/30 text-[10px] font-mono font-bold text-blue-300">
+        <div className="h-full w-full bg-[#1E293B] text-[#F8FAFC] p-5 sm:p-7 flex flex-col justify-between select-none">
+          <div className="flex items-center justify-between pb-3.5 border-b border-slate-700/80">
+            <span className="text-xs font-semibold tracking-wide text-[#F8FAFC]">
+              Pulse41 Voice Receptionist
+            </span>
+            <span className="text-[10px] font-mono text-[#93C5FD]">
               INBOUND CALL · 00:42
             </span>
           </div>
 
           <div className="space-y-2.5 my-auto py-3">
-            <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300">
-              <span className="text-[10px] font-mono font-bold text-slate-400 block mb-1">
+            <div className="p-3 rounded-lg bg-[#0F172A]/60 border border-slate-700/70 text-xs text-[#CBD5E1]">
+              <span className="text-[10px] font-mono text-slate-400 block mb-1">
                 CALLER
               </span>
               &ldquo;Hi, do you service commercial properties in Dallas and can someone inspect our system this week?&rdquo;
             </div>
-            <div className="p-3 rounded-xl bg-blue-600/15 border border-blue-500/30 text-xs text-blue-100">
-              <span className="text-[10px] font-mono font-bold text-blue-300 block mb-1">
-                AI RECEPTIONIST · FAQ GROUNDED
+            <div className="p-3 rounded-lg bg-[#3B82F6]/15 border border-[#3B82F6]/40 text-xs text-[#F8FAFC]">
+              <span className="text-[10px] font-mono text-[#93C5FD] block mb-1">
+                RECEPTIONIST · APPROVED FAQ
               </span>
               &ldquo;Yes, we cover commercial properties across DFW. I can book a site visit for Thursday at 10:00 AM or connect you with dispatch now.&rdquo;
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 pt-3 border-t border-slate-800 text-[10px]">
-            <div className="p-2 rounded-lg bg-slate-900">
+          <div className="grid grid-cols-3 gap-2 pt-3 border-t border-slate-700/80 text-[10px]">
+            <div className="p-2 rounded bg-[#0F172A]/60">
               <span className="text-slate-400 block">Intent</span>
-              <strong className="text-white">Service Inquiry</strong>
+              <strong className="text-[#F8FAFC] font-medium">Service Inquiry</strong>
             </div>
-            <div className="p-2 rounded-lg bg-slate-900">
-              <span className="text-slate-400 block">CRM Lead</span>
-              <strong className="text-emerald-400">Auto-Logged</strong>
+            <div className="p-2 rounded bg-[#0F172A]/60">
+              <span className="text-slate-400 block">CRM Record</span>
+              <strong className="text-[#93C5FD] font-medium">Auto-Logged</strong>
             </div>
-            <div className="p-2 rounded-lg bg-slate-900">
+            <div className="p-2 rounded bg-[#0F172A]/60">
               <span className="text-slate-400 block">Escalation</span>
-              <strong className="text-blue-300">Ready</strong>
+              <strong className="text-[#F8FAFC] font-medium">Live Transfer</strong>
             </div>
           </div>
         </div>
@@ -282,94 +254,92 @@ function buildProjectPreview(project: ProjectItem): React.ReactNode | undefined 
 
     case "ai-voice-agent-appointment-booking":
       return (
-        <div className="h-full w-full bg-[#F8FAFC] text-[#0F172A] p-5 sm:p-7 flex flex-col justify-between select-none">
-          <div className="flex items-center justify-between pb-3.5 border-b border-slate-200">
+        <div className="h-full w-full bg-[#F8FAFC] text-[#1E293B] p-5 sm:p-7 flex flex-col justify-between select-none">
+          <div className="flex items-center justify-between pb-3.5 border-b border-[#CBD5E1]">
             <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-[#2563EB]" />
-              <span className="text-xs font-extrabold tracking-tight">
+              <Calendar className="w-4 h-4 text-[#3B82F6]" />
+              <span className="text-xs font-semibold tracking-tight">
                 Voice Calendar Scheduler
               </span>
             </div>
-            <span className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[10px] font-bold text-[#2563EB]">
-              Two-Way Sync
+            <span className="text-[10px] font-mono text-[#3B82F6]">
+              CALENDAR SYNC
             </span>
           </div>
 
           <div className="grid grid-cols-2 gap-3 my-auto py-3">
-            <div className="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+            <div className="p-3.5 rounded-lg bg-white border border-[#CBD5E1]">
+              <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-2">
                 Available Slots
               </div>
-              <div className="space-y-1.5 text-xs font-semibold">
-                <div className="px-2.5 py-1.5 rounded-lg bg-slate-50 text-slate-600 flex justify-between">
+              <div className="space-y-1.5 text-xs font-medium">
+                <div className="px-2.5 py-1.5 rounded bg-[#F8FAFC] text-slate-600 flex justify-between">
                   <span>Thu · 09:30 AM</span>
                   <span className="text-slate-400">Open</span>
                 </div>
-                <div className="px-2.5 py-1.5 rounded-lg bg-[#2563EB] text-white flex justify-between shadow-xs">
+                <div className="px-2.5 py-1.5 rounded bg-[#3B82F6] text-white flex justify-between">
                   <span>Thu · 11:00 AM</span>
-                  <span>Booked ✓</span>
+                  <span>Booked</span>
                 </div>
-                <div className="px-2.5 py-1.5 rounded-lg bg-slate-50 text-slate-600 flex justify-between">
+                <div className="px-2.5 py-1.5 rounded bg-[#F8FAFC] text-slate-600 flex justify-between">
                   <span>Fri · 02:00 PM</span>
                   <span className="text-slate-400">Open</span>
                 </div>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#0F172A] text-white flex flex-col justify-between">
+            <div className="p-3.5 rounded-lg bg-[#1E293B] text-[#F8FAFC] flex flex-col justify-between">
               <div>
-                <div className="text-[10px] font-bold uppercase tracking-wider text-blue-300 mb-1">
-                  Qualification Check
+                <div className="text-[10px] font-mono uppercase tracking-wider text-[#93C5FD] mb-1">
+                  Qualification
                 </div>
-                <div className="text-xs font-bold mb-2">Consultation Confirmed</div>
-                <ul className="space-y-1 text-[11px] text-slate-300">
+                <div className="text-xs font-semibold mb-2">Consultation Confirmed</div>
+                <ul className="space-y-1 text-[11px] text-[#CBD5E1]">
                   <li>• Service scope verified</li>
                   <li>• Calendar invite sent</li>
-                  <li>• SMS reminder queued</li>
+                  <li>• Reminder queued</li>
                 </ul>
               </div>
-              <div className="text-[10px] font-mono text-emerald-400 pt-2 border-t border-slate-800">
+              <div className="text-[10px] font-mono text-[#93C5FD] pt-2 border-t border-slate-700">
                 status: synced_to_crm
               </div>
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-200">
-            <span>Zero phone tag</span>
-            <span className="font-semibold text-[#0F172A]">Automated Reminders Active</span>
+          <div className="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-[#CBD5E1]">
+            <span>Automated scheduling</span>
+            <span className="font-medium text-[#1E293B]">CRM &amp; Calendar Connected</span>
           </div>
         </div>
       );
 
     case "modern-business-website":
       return (
-        <div className="h-full w-full bg-white text-[#0F172A] p-5 sm:p-7 flex flex-col justify-between select-none">
-          {/* Browser Chrome */}
-          <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+        <div className="h-full w-full bg-white text-[#1E293B] p-5 sm:p-7 flex flex-col justify-between select-none">
+          <div className="flex items-center justify-between pb-3 border-b border-[#CBD5E1]">
             <div className="flex items-center gap-1.5">
-              <span className="size-2.5 rounded-full bg-slate-300" />
-              <span className="size-2.5 rounded-full bg-slate-300" />
-              <span className="size-2.5 rounded-full bg-slate-300" />
+              <span className="size-2 rounded-full bg-[#CBD5E1]" />
+              <span className="size-2 rounded-full bg-[#CBD5E1]" />
+              <span className="size-2 rounded-full bg-[#CBD5E1]" />
             </div>
-            <div className="px-3 py-1 rounded-md bg-slate-100 text-[10px] font-mono text-slate-600">
+            <div className="px-3 py-1 rounded bg-[#F8FAFC] border border-[#CBD5E1]/70 text-[10px] font-mono text-slate-600">
               https://yourbusiness.com
             </div>
-            <span className="text-[10px] font-bold text-emerald-600">SEO Ready</span>
+            <span className="text-[10px] font-mono text-[#3B82F6]">SSR · SEO</span>
           </div>
 
-          {/* Mini Website Hero */}
           <div className="my-auto py-3">
-            <div className="rounded-2xl p-5 bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#1D4ED8] text-white">
-              <div className="text-[9.5px] font-bold uppercase tracking-[0.16em] text-blue-300 mb-1.5">
-                US SERVICE PROVIDER TEMPLATE
+            <div className="rounded-xl p-5 bg-[#1E293B] text-[#F8FAFC]">
+              <div className="text-[9.5px] font-mono uppercase tracking-[0.16em] text-[#93C5FD] mb-1.5">
+                CORPORATE WEB PLATFORM
               </div>
-              <div className="text-base sm:text-lg font-extrabold leading-snug mb-2">
-                Fast, Conversion-Focused Web Platform
+              <div className="text-base sm:text-lg font-bold leading-snug mb-2">
+                Fast, Conversion-Focused Business Website
               </div>
-              <p className="text-[11px] text-slate-300 mb-3.5 max-w-sm">
-                Server-rendered Next.js architecture with structured schema, mobile clarity, and direct CRM lead forms.
+              <p className="text-[11px] text-[#CBD5E1] mb-3.5 max-w-sm">
+                Server-rendered Next.js architecture with structured schema, mobile responsiveness, and direct CRM lead capture.
               </p>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#2563EB] text-[11px] font-bold">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#3B82F6] text-white text-[11px] font-semibold">
                 <span>Request Consultation</span>
                 <ArrowRight className="w-3 h-3" />
               </div>
@@ -377,17 +347,17 @@ function buildProjectPreview(project: ProjectItem): React.ReactNode | undefined 
           </div>
 
           <div className="grid grid-cols-3 gap-2.5 pt-2 text-[10.5px]">
-            <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1]">
               <span className="text-slate-400 block">Architecture</span>
-              <strong className="text-slate-900">Next.js SSR</strong>
+              <strong className="text-[#1E293B] font-semibold">Next.js SSR</strong>
             </div>
-            <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-              <span className="text-slate-400 block">Local Search</span>
-              <strong className="text-slate-900">JSON-LD Schema</strong>
+            <div className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1]">
+              <span className="text-slate-400 block">Search</span>
+              <strong className="text-[#1E293B] font-semibold">JSON-LD Schema</strong>
             </div>
-            <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1]">
               <span className="text-slate-400 block">Lead Capture</span>
-              <strong className="text-[#2563EB]">CRM Connected</strong>
+              <strong className="text-[#3B82F6] font-semibold">CRM Connected</strong>
             </div>
           </div>
         </div>
@@ -395,80 +365,80 @@ function buildProjectPreview(project: ProjectItem): React.ReactNode | undefined 
 
     case "crm-business-workflow-automation":
       return (
-        <div className="h-full w-full bg-[#0F172A] text-white p-5 sm:p-7 flex flex-col justify-between select-none">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div className="h-full w-full bg-[#1E293B] text-[#F8FAFC] p-5 sm:p-7 flex flex-col justify-between select-none">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-700/80">
             <div className="flex items-center gap-2">
-              <GitBranch className="w-4 h-4 text-blue-400" />
-              <span className="text-xs font-bold">Lead-to-Onboarding Pipeline</span>
+              <GitBranch className="w-4 h-4 text-[#93C5FD]" />
+              <span className="text-xs font-semibold">Lead-to-Onboarding Pipeline</span>
             </div>
-            <span className="text-[10px] font-mono text-blue-300">webhook_sync: active</span>
+            <span className="text-[10px] font-mono text-[#93C5FD]">webhook_sync: active</span>
           </div>
 
           <div className="space-y-2.5 my-auto py-3">
             {[
-              { step: "01", title: "Web Form & Call Intake", status: "Validated", tone: "text-blue-300" },
-              { step: "02", title: "CRM Contact & Deal Stage Created", status: "Synced", tone: "text-emerald-400" },
-              { step: "03", title: "Account Owner & Follow-Up Task Assigned", status: "Dispatched", tone: "text-sky-300" },
+              { step: "01", title: "Web Form & Call Intake", status: "Validated" },
+              { step: "02", title: "CRM Contact & Deal Stage Created", status: "Synced" },
+              { step: "03", title: "Account Owner & Follow-Up Assigned", status: "Dispatched" },
             ].map((row) => (
               <div
                 key={row.step}
-                className="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800"
+                className="flex items-center justify-between p-3 rounded-lg bg-[#0F172A]/60 border border-slate-700/70"
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-[10px] font-mono font-bold text-blue-400 px-2 py-0.5 rounded bg-blue-500/15">
+                  <span className="text-[10px] font-mono text-[#93C5FD]">
                     {row.step}
                   </span>
-                  <span className="text-xs font-semibold text-slate-100">{row.title}</span>
+                  <span className="text-xs font-medium text-[#F8FAFC]">{row.title}</span>
                 </div>
-                <span className={`text-[10.5px] font-mono font-bold ${row.tone}`}>{row.status}</span>
+                <span className="text-[10.5px] font-mono text-[#93C5FD]">{row.status}</span>
               </div>
             ))}
           </div>
 
-          <div className="flex items-center justify-between pt-3 border-t border-slate-800 text-[11px] text-slate-400">
+          <div className="flex items-center justify-between pt-3 border-t border-slate-700/80 text-[11px] text-[#CBD5E1]">
             <span>Eliminates manual spreadsheet entry</span>
-            <span className="text-white font-semibold">Full Audit Log</span>
+            <span className="text-[#F8FAFC] font-medium">Audit Log Enabled</span>
           </div>
         </div>
       );
 
     case "lead-generation-sales-process-demo":
       return (
-        <div className="h-full w-full bg-[#F8FAFC] text-[#0F172A] p-5 sm:p-7 flex flex-col justify-between select-none">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+        <div className="h-full w-full bg-[#F8FAFC] text-[#1E293B] p-5 sm:p-7 flex flex-col justify-between select-none">
+          <div className="flex items-center justify-between pb-3 border-b border-[#CBD5E1]">
             <div className="flex items-center gap-2">
-              <Target className="w-4 h-4 text-[#2563EB]" />
-              <span className="text-xs font-extrabold">B2B Outbound &amp; SDR Pipeline</span>
+              <Target className="w-4 h-4 text-[#3B82F6]" />
+              <span className="text-xs font-semibold">B2B Outbound &amp; SDR Pipeline</span>
             </div>
-            <span className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[10px] font-bold text-[#2563EB]">
-              Multi-Channel
+            <span className="text-[10px] font-mono text-[#3B82F6]">
+              MULTI-CHANNEL
             </span>
           </div>
 
           <div className="grid grid-cols-3 gap-2.5 my-auto py-3">
             {[
-              { stage: "1. ICP Research", items: ["Target accounts", "Decision-makers", "Verified contacts"] },
-              { stage: "2. Outreach", items: ["Outbound calling", "Email sequences", "LinkedIn touchpoints"] },
+              { stage: "1. Research", items: ["Target accounts", "Decision-makers", "Verified contacts"] },
+              { stage: "2. Outreach", items: ["Outbound calling", "Email sequences", "LinkedIn follow-up"] },
               { stage: "3. Handoff", items: ["Qualified need", "Calendar booked", "CRM notes logged"] },
             ].map((col, idx) => (
               <div
                 key={col.stage}
-                className={`p-3 rounded-xl border ${
+                className={`p-3 rounded-lg border ${
                   idx === 2
-                    ? "bg-[#0F172A] text-white border-slate-800"
-                    : "bg-white text-slate-800 border-slate-200"
+                    ? "bg-[#1E293B] text-[#F8FAFC] border-slate-700"
+                    : "bg-white text-[#1E293B] border-[#CBD5E1]"
                 }`}
               >
                 <div
-                  className={`text-[10.5px] font-extrabold mb-2 ${
-                    idx === 2 ? "text-blue-300" : "text-[#2563EB]"
+                  className={`text-[10.5px] font-semibold mb-2 ${
+                    idx === 2 ? "text-[#93C5FD]" : "text-[#3B82F6]"
                   }`}
                 >
                   {col.stage}
                 </div>
                 <ul
                   className={`space-y-1.5 text-[11px] ${
-                    idx === 2 ? "text-slate-300" : "text-slate-600"
+                    idx === 2 ? "text-[#CBD5E1]" : "text-slate-600"
                   }`}
                 >
                   {col.items.map((it) => (
@@ -479,9 +449,9 @@ function buildProjectPreview(project: ProjectItem): React.ReactNode | undefined 
             ))}
           </div>
 
-          <div className="flex items-center justify-between pt-2.5 border-t border-slate-200 text-[11px] text-slate-500">
+          <div className="flex items-center justify-between pt-2.5 border-t border-[#CBD5E1] text-[11px] text-slate-500">
             <span>US &amp; International B2B Prospecting</span>
-            <span className="font-bold text-[#0F172A]">Weekly Pipeline Reporting</span>
+            <span className="font-medium text-[#1E293B]">Weekly Pipeline Reporting</span>
           </div>
         </div>
       );
@@ -491,36 +461,15 @@ function buildProjectPreview(project: ProjectItem): React.ReactNode | undefined 
   }
 }
 
-type FilterId = "ALL" | ProjectType;
-
-const TYPE_FILTERS: { id: FilterId; label: string }[] = [
-  { id: "ALL", label: "All Projects" },
-  { id: "client-project", label: projectTypeLabels["client-project"] },
-  { id: "previous-work", label: projectTypeLabels["previous-work"] },
-  { id: "founder-experience", label: projectTypeLabels["founder-experience"] },
-  { id: "team-experience", label: projectTypeLabels["team-experience"] },
-  { id: "demonstration", label: projectTypeLabels.demonstration },
-];
-
-function formatBadge(project: ProjectItem): string {
+function formatSubtitle(project: ProjectItem): string {
   const typeLabel = projectTypeLabels[project.projectType] || "Demonstration";
   if (project.status === "in-development") {
-    return `${typeLabel} · In Development`;
+    return `${typeLabel} · In Development — ${project.divisionLabel}`;
   }
-  return typeLabel;
-}
-
-function getDivisionIcon(slug: string) {
-  if (slug.includes("receptionist") || slug.includes("call")) return PhoneCall;
-  if (slug.includes("voice") || slug.includes("appointment")) return Calendar;
-  if (slug.includes("website")) return Globe;
-  if (slug.includes("lead") || slug.includes("sales")) return Target;
-  return GitBranch;
+  return `${typeLabel} — ${project.divisionLabel}`;
 }
 
 export function ProjectsPageClient({ projects }: { projects?: ProjectItem[] } = {}) {
-  const [activeFilter, setActiveFilter] = useState<FilterId>("ALL");
-
   const allProjects = useMemo(() => {
     return projects && projects.length > 0 ? projects : fallbackProjects;
   }, [projects]);
@@ -530,10 +479,8 @@ export function ProjectsPageClient({ projects }: { projects?: ProjectItem[] } = 
       const customPreview = buildProjectPreview(project);
       return {
         name: project.title,
-        designation: project.divisionLabel,
-        badge: formatBadge(project),
-        quote: `${project.summary} ${project.approach}`,
-        tags: project.tech,
+        designation: formatSubtitle(project),
+        quote: project.summary,
         preview: customPreview,
         src: customPreview ? undefined : project.coverImageUrl,
         link: `/projects/${project.slug}`,
@@ -541,256 +488,63 @@ export function ProjectsPageClient({ projects }: { projects?: ProjectItem[] } = 
     });
   }, [allProjects]);
 
-  const filterCounts = useMemo(() => {
-    const counts: Record<string, number> = { ALL: allProjects.length };
-    TYPE_FILTERS.forEach((f) => {
-      if (f.id !== "ALL") {
-        counts[f.id] = allProjects.filter((p) => p.projectType === f.id).length;
-      }
-    });
-    return counts;
-  }, [allProjects]);
-
-  const visibleFilters = useMemo(() => {
-    return TYPE_FILTERS.filter((f) => f.id === "ALL" || (filterCounts[f.id] ?? 0) > 0);
-  }, [filterCounts]);
-
-  const filtered = useMemo(() => {
-    return activeFilter === "ALL"
-      ? allProjects
-      : allProjects.filter((p) => p.projectType === activeFilter);
-  }, [allProjects, activeFilter]);
-
   return (
     <div className="bg-white min-h-screen text-[#0F172A]">
-      {/* ── 1. 3D DIMENSIONAL WORKFLOW HERO (21ST.DEV INSPO) ─────────── */}
+      {/* ── 1. 3D DIMENSIONAL WORKFLOW HERO ──────────────────────────── */}
       <DimensionalWorkflowHero
         content={PULSE41_WORKFLOW_HERO_CONTENT}
-        accent="#2563EB"
-        motion={{ viewportsPerChapter: 1.05, maxChapterScroll: 950, scrub: 0.55 }}
+        accent="#3B82F6"
+        motion={{ viewportsPerChapter: 0.9, maxChapterScroll: 820, scrub: 0.5 }}
       />
 
-      {/* ── 2. INTERACTIVE PROJECT SHOWCASE SPOTLIGHT (21ST.DEV INSPO) ─ */}
+      {/* ── 2. DEMONSTRATION PROJECTS SHOWCASE ───────────────────────── */}
       <section
         id="project-library"
         tabIndex={-1}
-        className="scroll-mt-20 py-20 sm:py-28 bg-[#F8FAFC] border-y border-slate-200/90 outline-none"
+        className="scroll-mt-20 py-20 sm:py-28 bg-[#F8FAFC] border-y border-[#CBD5E1]/70 outline-none"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-14">
-              <div className="max-w-2xl">
-                <div className="section-label">INTERACTIVE PROJECT SHOWCASE</div>
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-[1.08] m-0">
-                  Demonstration Builds{" "}
-                  <span className="text-[#2563EB]">In Development.</span>
-                </h2>
-                <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed m-0">
-                  Step through our initial demonstration builds across AI voice receptionists, appointment booking, modern business websites, CRM automation, and B2B outbound sales.
-                </p>
-              </div>
-
-              {/* Truthful Portfolio Classification Note */}
-              <div className="lg:max-w-sm p-4 rounded-2xl bg-white border border-slate-200/90 flex items-start gap-3 shadow-2xs">
-                <Info className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
-                <p className="text-xs text-slate-600 leading-relaxed m-0">
-                  Every entry is labeled by project type. Demonstrations and prior experience are never presented as Pulse41 client deliveries.
-                </p>
-              </div>
-            </div>
-          </Reveal>
-
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <ProjectShowcase
             testimonials={showcaseItems}
             buttonInscriptions={{
               previousButton: "Previous",
               nextButton: "Next",
-              openWebAppButton: "View Project Details",
+              openWebAppButton: "View Project",
             }}
           />
         </div>
       </section>
 
-      {/* ── 3. FILTERABLE PROJECT DIRECTORY GRID ─────────────────────── */}
-      <section className="py-20 sm:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 mb-10 border-b border-slate-200">
-            <div>
-              <div className="section-label">PROJECT DIRECTORY</div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0F172A] tracking-[-0.025em] m-0">
-                {activeFilter === "ALL"
-                  ? "All Projects & Demonstrations"
-                  : projectTypeLabels[activeFilter]}
-              </h2>
-              <p className="text-sm text-slate-500 mt-1.5 mb-0">
-                Showing {filtered.length} {filtered.length === 1 ? "entry" : "entries"} · Filtered by verified classification
-              </p>
-            </div>
-
-            {/* Clean Project Type Filter Pills (0-count categories hidden) */}
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
-              {visibleFilters.map((f) => {
-                const count = filterCounts[f.id] ?? 0;
-                const isActive = activeFilter === f.id;
-
-                return (
-                  <button
-                    key={f.id}
-                    type="button"
-                    onClick={() => setActiveFilter(f.id)}
-                    className={`px-4 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap rounded-xl transition-all flex items-center gap-2 cursor-pointer border ${
-                      isActive
-                        ? "bg-[#0F172A] text-white border-[#0F172A] shadow-sm"
-                        : "bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300 hover:text-[#0F172A]"
-                    }`}
-                  >
-                    <span>{f.label}</span>
-                    <span
-                      className={`text-[11px] font-mono px-1.5 py-0.5 rounded-md ${
-                        isActive ? "bg-white/15 text-white" : "bg-white text-slate-500 border border-slate-200/80"
-                      }`}
-                    >
-                      {count}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Clean Editorial B2B Project Cards */}
-          <Reveal type="stagger" className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-            {filtered.map((project, idx) => {
-              const Icon = getDivisionIcon(project.slug);
-              return (
-                <article
-                  key={project.slug}
-                  className="group relative flex flex-col justify-between rounded-3xl bg-white border border-slate-200/90 hover:border-[#2563EB]/60 p-7 sm:p-9 shadow-xs hover:shadow-xl hover:shadow-blue-900/5 transition-all duration-300"
-                >
-                  <div>
-                    {/* Top Meta Bar */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-100">
-                      <div className="flex items-center gap-2.5">
-                        <div className="size-9 rounded-xl bg-blue-50 border border-blue-100 text-[#2563EB] flex items-center justify-center">
-                          <Icon className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB] block leading-none">
-                            {project.divisionLabel}
-                          </span>
-                          <span className="text-[11px] font-mono text-slate-400">
-                            PRJ-{String(idx + 1).padStart(2, "0")}
-                          </span>
-                        </div>
-                      </div>
-
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 group-hover:bg-blue-50 border border-slate-200 group-hover:border-blue-200 text-[11px] font-bold text-slate-700 group-hover:text-[#2563EB] transition-colors">
-                        {project.status === "in-development" && (
-                          <Clock className="w-3 h-3 text-amber-600" />
-                        )}
-                        {formatBadge(project)}
-                      </span>
-                    </div>
-
-                    {/* Title & Summary */}
-                    <Link
-                      href={`/projects/${project.slug}`}
-                      className="block no-underline group-hover:text-[#2563EB] transition-colors"
-                    >
-                      <h3 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] group-hover:text-[#2563EB] tracking-tight leading-snug mb-3 transition-colors">
-                        {project.title}
-                      </h3>
-                    </Link>
-
-                    <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed mb-6">
-                      {project.summary}
-                    </p>
-
-                    {/* Key Capabilities List */}
-                    {project.capabilities && project.capabilities.length > 0 && (
-                      <div className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200/70 mb-6">
-                        <div className="text-[10.5px] font-bold uppercase tracking-widest text-slate-400 mb-3">
-                          Capabilities Demonstrated
-                        </div>
-                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 m-0 p-0 list-none">
-                          {project.capabilities.slice(0, 4).map((cap) => (
-                            <li
-                              key={cap}
-                              className="flex items-start gap-2 text-xs font-medium text-slate-700 leading-snug"
-                            >
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB] shrink-0 mt-0.5" />
-                              <span>{cap}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Footer: Tech Chips + Action Link */}
-                  <div>
-                    <div className="flex flex-wrap gap-1.5 mb-6">
-                      {project.tech.map((t) => (
-                        <span
-                          key={t}
-                          className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-mono font-semibold text-slate-600"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                      <span className="text-xs font-semibold text-slate-400">
-                        {projectTypeLabels[project.projectType]}
-                      </span>
-                      <Link
-                        href={`/projects/${project.slug}`}
-                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#2563EB] hover:text-[#1D4ED8] no-underline"
-                      >
-                        <span>View Project Specification</span>
-                        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ── 4. CONCISE EXECUTIVE CONSULTATION CTA ────────────────────── */}
-      <section className="pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-7xl mx-auto">
+      {/* ── 3. EXECUTIVE CONSULTATION CTA ────────────────────────────── */}
+      <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-6xl mx-auto">
           <Reveal>
-            <div className="relative overflow-hidden rounded-3xl bg-[#0F172A] text-white p-8 sm:p-14 lg:p-16 border border-slate-800 shadow-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-              <div className="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-[#2563EB]/20 blur-3xl pointer-events-none" />
-              <div className="relative z-10 max-w-2xl">
-                <div className="text-xs font-bold tracking-[0.18em] text-blue-400 uppercase mb-3">
-                  BUILD WITH PULSE41
-                </div>
-                <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-3 leading-tight">
-                  Have a workflow, AI agent, or web platform to build?
+            <div className="rounded-2xl bg-[#1E293B] text-[#F8FAFC] p-8 sm:p-12 lg:p-14 border border-slate-700/80 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+              <div className="max-w-xl">
+                <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#93C5FD] mb-3">
+                  START A PROJECT
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F8FAFC] mb-2.5 leading-snug">
+                  Need custom software, AI voice systems, or CRM automation?
                 </h2>
-                <p className="text-sm sm:text-base text-slate-300 leading-relaxed m-0">
-                  Share your goals with our US and Pakistan delivery team. We scope projects clearly in writing with practical milestones and transparent communication.
+                <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed m-0">
+                  Speak with our US and Pakistan delivery team to define scope, timelines, and deliverables in writing.
                 </p>
               </div>
 
-              <div className="relative z-10 flex flex-wrap items-center gap-3.5 shrink-0">
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-sm transition-all shadow-lg shadow-blue-600/25 no-underline"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-white font-semibold text-sm transition-colors no-underline"
                 >
                   <span>Discuss Your Project</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/services"
-                  className="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-slate-700 text-white font-semibold text-sm transition-all no-underline"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-transparent hover:bg-white/10 border border-[#CBD5E1]/30 text-[#F8FAFC] font-semibold text-sm transition-colors no-underline"
                 >
-                  <span>Explore 9 Divisions</span>
+                  <span>Explore Services</span>
                 </Link>
               </div>
             </div>

@@ -3,15 +3,12 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState, useCallback, useRef } from "react";
 import type { ReactNode } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { HalomotButton } from "@/components/ui/project-showcase-utils/halomot-button";
+import Link from "next/link";
 
 export type ShowcaseItem = {
   quote: string;
   name: string;
   designation: string;
-  badge?: string;
-  tags?: string[];
   src?: string;
   preview?: ReactNode;
   link?: string;
@@ -20,92 +17,31 @@ export type ShowcaseItem = {
 export type ProjectShowcaseProps = {
   testimonials: ShowcaseItem[];
   autoplay?: boolean;
-  colors?: { name?: string; position?: string; testimony?: string };
-  fontSizes?: { name?: string; position?: string; testimony?: string };
-  spacing?: {
-    top?: string;
-    bottom?: string;
-    lineHeight?: string;
-    nameTop?: string;
-    nameBottom?: string;
-    positionTop?: string;
-    positionBottom?: string;
-    testimonyTop?: string;
-    testimonyBottom?: string;
-  };
   desktopVersionBottomThreshold?: number;
-  mobile?: {
-    fontSizes?: { name?: string; position?: string; testimony?: string };
-    spacing?: {
-      top?: string;
-      bottom?: string;
-      lineHeight?: string;
-      nameTop?: string;
-      nameBottom?: string;
-      positionTop?: string;
-      positionBottom?: string;
-      testimonyTop?: string;
-      testimonyBottom?: string;
-    };
-  };
   imageAspectRatio?: number;
   isRTL?: boolean;
   onItemClick?: (link: string) => void;
-  outerRounding?: string;
-  innerRounding?: string;
-  outlineColor?: string;
-  hoverOutlineColor?: string;
   buttonInscriptions?: {
     previousButton: string;
     nextButton: string;
     openWebAppButton: string;
   };
-  halomotButtonGradient?: string;
-  halomotButtonBackground?: string;
-  halomotButtonTextColor?: string;
-  halomotButtonOuterBorderRadius?: string;
-  halomotButtonInnerBorderRadius?: string;
-  halomotButtonHoverTextColor?: string;
 };
 
-const TILT_ANGLES = [-6, 5, -4, 6, -5, 4];
+const TILT_ANGLES = [-5, 4, -3.5, 5, -4, 3.5];
 
 export const ProjectShowcase = ({
   testimonials,
   autoplay = false,
-  colors = { name: "#0F172A", position: "#2563EB", testimony: "#475569" },
-  fontSizes = { name: "clamp(1.5rem, 2.3vw, 2.15rem)", position: "0.875rem", testimony: "1.02rem" },
-  spacing = {
-    top: "4",
-    bottom: "4",
-    lineHeight: "1.6",
-    nameTop: "0",
-    nameBottom: "0.35em",
-    positionTop: "0",
-    positionBottom: "0.5em",
-    testimonyTop: "1em",
-    testimonyBottom: "1.25em",
-  },
-  desktopVersionBottomThreshold = 980,
-  mobile = {},
+  desktopVersionBottomThreshold = 900,
   imageAspectRatio = 1.42,
   isRTL = false,
   onItemClick,
-  outerRounding = "20px",
-  innerRounding = "18.5px",
-  outlineColor = "#CBD5E1",
-  hoverOutlineColor = "#2563EB",
   buttonInscriptions = {
     previousButton: "Previous",
     nextButton: "Next",
-    openWebAppButton: "View Project Details",
+    openWebAppButton: "View Project",
   },
-  halomotButtonGradient = "linear-gradient(135deg, #2563EB 0%, #3B82F6 55%, #0EA5E9 100%)",
-  halomotButtonBackground = "#FFFFFF",
-  halomotButtonTextColor = "#0F172A",
-  halomotButtonOuterBorderRadius = "11px",
-  halomotButtonInnerBorderRadius = "9.5px",
-  halomotButtonHoverTextColor = "#FFFFFF",
 }: ProjectShowcaseProps) => {
   const [active, setActive] = useState(0);
   const [isMobileView, setIsMobileView] = useState(false);
@@ -114,13 +50,6 @@ export const ProjectShowcase = ({
 
   const count = testimonials.length;
   const safeActive = count > 0 ? active % count : 0;
-
-  const currentFontSizes =
-    isMobileView && mobile.fontSizes ? mobile.fontSizes : fontSizes;
-  const currentSpacing = {
-    ...spacing,
-    ...(isMobileView && mobile.spacing ? mobile.spacing : {}),
-  };
 
   const handleNext = useCallback(() => {
     if (!count) return;
@@ -136,7 +65,7 @@ export const ProjectShowcase = ({
 
   useEffect(() => {
     if (autoplay && count > 1) {
-      const interval = setInterval(handleNext, 5500);
+      const interval = setInterval(handleNext, 6000);
       return () => clearInterval(interval);
     }
   }, [autoplay, count, handleNext]);
@@ -161,11 +90,11 @@ export const ProjectShowcase = ({
   const tiltFor = (index: number) => TILT_ANGLES[index % TILT_ANGLES.length];
 
   const calculateGap = (width: number) => {
-    if (width < desktopVersionBottomThreshold) return 40;
-    const minWidth = 1024;
-    const maxWidth = 1456;
+    if (width < desktopVersionBottomThreshold) return 36;
+    const minWidth = 960;
+    const maxWidth = 1400;
     const minGap = 56;
-    const maxGap = 84;
+    const maxGap = 88;
     if (width <= minWidth) return minGap;
     if (width >= maxWidth) return maxGap;
     return minGap + (maxGap - minGap) * ((width - minWidth) / (maxWidth - minWidth));
@@ -178,12 +107,8 @@ export const ProjectShowcase = ({
   return (
     <div
       ref={componentRef}
-      className="w-full mx-auto antialiased font-sans py-4"
-      style={{
-        lineHeight: currentSpacing.lineHeight,
-        backgroundColor: "transparent",
-        direction: isRTL ? "rtl" : "ltr",
-      }}
+      className="w-full mx-auto antialiased font-sans"
+      style={{ direction: isRTL ? "rtl" : "ltr" }}
     >
       <div
         className="relative items-center"
@@ -193,8 +118,8 @@ export const ProjectShowcase = ({
           gap: `${calculateGap(componentWidth)}px`,
         }}
       >
-        {/* Left Column: 3D Stacked Card Frames */}
-        <div className="w-full px-2 sm:px-4">
+        {/* Left Column: Stacked Card Frames */}
+        <div className="w-full px-1 sm:px-3">
           <div
             className="relative"
             style={{ paddingTop: `${(1 / imageAspectRatio) * 100}%` }}
@@ -210,12 +135,12 @@ export const ProjectShowcase = ({
                     rotate: tiltFor(index),
                   }}
                   animate={{
-                    opacity: isActive(index) ? 1 : 0.62,
+                    opacity: isActive(index) ? 1 : 0.58,
                     scale: isActive(index) ? 1 : 0.94,
                     z: isActive(index) ? 0 : -100,
                     rotate: isActive(index) ? 0 : tiltFor(index),
                     zIndex: isActive(index) ? 40 : count + 2 - index,
-                    y: isActive(index) ? [0, -24, 0] : 0,
+                    y: isActive(index) ? [0, -20, 0] : 0,
                   }}
                   exit={{
                     opacity: 0,
@@ -223,7 +148,7 @@ export const ProjectShowcase = ({
                     z: 100,
                     rotate: tiltFor(index),
                   }}
-                  transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                   onClick={() => {
                     if (!isActive(index)) setActive(index);
                   }}
@@ -233,17 +158,14 @@ export const ProjectShowcase = ({
                     src={item.src}
                     preview={item.preview}
                     alt={item.name}
-                    outerRounding={outerRounding}
-                    innerRounding={innerRounding}
-                    outlineColor={isActive(index) ? "#93C5FD" : outlineColor}
-                    hoverOutlineColor={hoverOutlineColor}
+                    active={isActive(index)}
                   />
                 </motion.div>
               ))}
             </AnimatePresence>
           </div>
 
-          {/* Slide Dots */}
+          {/* Minimal Slide Dots */}
           <div className="flex items-center justify-center gap-2 mt-7">
             {testimonials.map((item, idx) => (
               <button
@@ -251,82 +173,43 @@ export const ProjectShowcase = ({
                 type="button"
                 aria-label={`Select project ${idx + 1}: ${item.name}`}
                 onClick={() => setActive(idx)}
-                className={`h-2 rounded-full transition-all cursor-pointer ${
+                className={`h-1.5 rounded-full transition-all cursor-pointer ${
                   idx === safeActive
-                    ? "w-7 bg-[#2563EB]"
-                    : "w-2 bg-slate-300 hover:bg-slate-400"
+                    ? "w-6 bg-[#3B82F6]"
+                    : "w-1.5 bg-[#CBD5E1] hover:bg-[#93C5FD]"
                 }`}
               />
             ))}
           </div>
         </div>
 
-        {/* Right Column: Project Copy, Tags & Halomot Controls */}
-        <div className="flex justify-between flex-col py-2 w-full">
+        {/* Right Column: Minimal Editorial Copy & Clean Controls */}
+        <div className="flex flex-col justify-between min-h-[260px] sm:min-h-[300px] py-2 w-full max-w-lg">
           <motion.div
             key={safeActive}
-            initial={{ y: 16, opacity: 0 }}
+            initial={{ y: 12, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -16, opacity: 0 }}
-            transition={{ duration: 0.24, ease: "easeOut" }}
+            exit={{ y: -12, opacity: 0 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
           >
-            {/* Counter + Badge */}
-            <div className="flex flex-wrap items-center gap-2.5 mb-4">
-              <span className="font-mono text-xs font-bold text-slate-400 tracking-wider">
-                {String(safeActive + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
-              </span>
-              {currentItem.badge && (
-                <span className="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
-                  {currentItem.badge}
-                </span>
-              )}
-            </div>
-
-            <h3
-              className="font-extrabold tracking-tight leading-tight"
-              style={{
-                fontSize: currentFontSizes.name,
-                color: colors.name,
-                marginTop: currentSpacing.nameTop,
-                marginBottom: currentSpacing.nameBottom,
-              }}
-            >
+            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1E293B] leading-snug m-0">
               {currentItem.name}
             </h3>
 
-            <p
-              className="font-bold uppercase tracking-wider"
-              style={{
-                fontSize: "0.75rem",
-                color: colors.position,
-                marginTop: currentSpacing.positionTop,
-                marginBottom: currentSpacing.positionBottom,
-              }}
-            >
+            <p className="text-sm text-[#3B82F6] font-medium mt-1 mb-5">
               {currentItem.designation}
             </p>
 
-            <motion.p
-              style={{
-                fontSize: currentFontSizes.testimony,
-                color: colors.testimony,
-                marginTop: currentSpacing.testimonyTop,
-                marginBottom: currentSpacing.testimonyBottom,
-              }}
-            >
+            <motion.p className="text-[15px] text-slate-700 leading-relaxed m-0">
               {currentItem.quote.split(" ").map((word, index) => (
                 <motion.span
                   key={`${safeActive}-${index}`}
-                  initial={{ filter: "blur(8px)", opacity: 0, y: 4 }}
-                  animate={{
-                    filter: "blur(0px)",
-                    opacity: 1,
-                    y: 0,
-                  }}
+                  initial={{ filter: "blur(6px)", opacity: 0, y: 3 }}
+                  animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
                   transition={{
-                    duration: 0.2,
+                    duration: 0.18,
                     ease: "easeOut",
-                    delay: 0.014 * index,
+                    delay: 0.012 * index,
                   }}
                   className="inline-block"
                 >
@@ -334,63 +217,34 @@ export const ProjectShowcase = ({
                 </motion.span>
               ))}
             </motion.p>
-
-            {/* Tech Stack Chips */}
-            {currentItem.tags && currentItem.tags.length > 0 && (
-              <div className="flex flex-wrap gap-2 mb-7">
-                {currentItem.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-mono font-semibold text-slate-700 shadow-2xs"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            )}
           </motion.div>
 
-          {/* Controls Row */}
-          <div className="flex flex-wrap sm:flex-nowrap gap-3 pt-2 w-full">
-            <HalomotButton
-              inscription={buttonInscriptions.previousButton}
+          {/* Clean Clean-Intelligence Controls Row */}
+          <div className="flex items-center gap-6 pt-8 mt-6 border-t border-[#CBD5E1]/70">
+            <button
+              type="button"
               onClick={handlePrev}
-              fixedWidth={isMobileView ? undefined : "134px"}
-              fillWidth={isMobileView}
-              gradient={halomotButtonGradient}
-              backgroundColor={halomotButtonBackground}
-              textColor={halomotButtonTextColor}
-              hoverTextColor={halomotButtonHoverTextColor}
-              innerBorderRadius={halomotButtonInnerBorderRadius}
-              outerBorderRadius={halomotButtonOuterBorderRadius}
-              icon={<ArrowLeft className="w-3.5 h-3.5 order-first" />}
-            />
-            <HalomotButton
-              inscription={buttonInscriptions.nextButton}
+              className="text-sm font-semibold text-[#1E293B] hover:text-[#3B82F6] transition-colors cursor-pointer bg-transparent border-0 p-0"
+            >
+              {buttonInscriptions.previousButton}
+            </button>
+            <button
+              type="button"
               onClick={handleNext}
-              fixedWidth={isMobileView ? undefined : "134px"}
-              fillWidth={isMobileView}
-              gradient={halomotButtonGradient}
-              backgroundColor={halomotButtonBackground}
-              textColor={halomotButtonTextColor}
-              hoverTextColor={halomotButtonHoverTextColor}
-              innerBorderRadius={halomotButtonInnerBorderRadius}
-              outerBorderRadius={halomotButtonOuterBorderRadius}
-              icon={<ArrowRight className="w-3.5 h-3.5" />}
-            />
-            <HalomotButton
-              inscription={buttonInscriptions.openWebAppButton}
-              onClick={() => onItemClick && currentItem.link && onItemClick(currentItem.link)}
-              fillWidth
-              gradient={halomotButtonGradient}
-              backgroundColor="#0F172A"
-              textColor="#FFFFFF"
-              hoverTextColor="#FFFFFF"
-              innerBorderRadius={halomotButtonInnerBorderRadius}
-              outerBorderRadius={halomotButtonOuterBorderRadius}
-              href={currentItem.link}
-              icon={<ArrowUpRight className="w-4 h-4" />}
-            />
+              className="text-sm font-semibold text-[#1E293B] hover:text-[#3B82F6] transition-colors cursor-pointer bg-transparent border-0 p-0"
+            >
+              {buttonInscriptions.nextButton}
+            </button>
+
+            {currentItem.link && (
+              <Link
+                href={currentItem.link}
+                onClick={() => onItemClick && currentItem.link && onItemClick(currentItem.link)}
+                className="ml-auto text-sm font-semibold text-[#3B82F6] hover:text-[#1E293B] transition-colors no-underline"
+              >
+                {buttonInscriptions.openWebAppButton}
+              </Link>
+            )}
           </div>
         </div>
       </div>
@@ -402,53 +256,29 @@ type FrameContainerProps = {
   src?: string;
   preview?: ReactNode;
   alt: string;
-  outerRounding: string;
-  innerRounding: string;
-  outlineColor: string;
-  hoverOutlineColor: string;
+  active: boolean;
 };
 
-const FrameContainer = ({
-  src,
-  preview,
-  alt,
-  outerRounding,
-  innerRounding,
-  outlineColor,
-  hoverOutlineColor,
-}: FrameContainerProps) => {
-  const [hovered, setHovered] = useState(false);
-
+const FrameContainer = ({ src, preview, alt, active }: FrameContainerProps) => {
   return (
     <div
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      className="relative h-full w-full shadow-2xl shadow-slate-900/12"
-      style={{
-        borderRadius: outerRounding,
-        padding: "1.5px",
-        backgroundColor: hovered ? hoverOutlineColor : outlineColor,
-        transition: "background-color 0.25s ease",
-      }}
+      className={`relative h-full w-full rounded-[20px] overflow-hidden border transition-shadow duration-300 bg-white ${
+        active
+          ? "border-[#93C5FD] shadow-2xl shadow-[#1E293B]/12"
+          : "border-[#CBD5E1] shadow-lg shadow-[#1E293B]/6"
+      }`}
     >
-      <div
-        className="relative h-full w-full overflow-hidden bg-white"
-        style={{
-          borderRadius: innerRounding,
-        }}
-      >
-        {preview ? (
-          preview
-        ) : src ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={src}
-            alt={alt}
-            draggable={false}
-            className="h-full w-full object-cover object-center select-none"
-          />
-        ) : null}
-      </div>
+      {preview ? (
+        preview
+      ) : src ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={src}
+          alt={alt}
+          draggable={false}
+          className="h-full w-full object-cover object-center select-none"
+        />
+      ) : null}
     </div>
   );
 };
