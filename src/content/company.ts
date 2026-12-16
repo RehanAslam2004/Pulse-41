@@ -264,7 +264,8 @@ export const company = {
     name: 'Kashif Hussain',
     initials: 'KH',
     role: 'Founder',
-    photo: '' as string, // Neutral monogram displayed until official photo is provided
+    photo: '/images/founder/kashif-hussain-portrait.jpg',
+    keynotePhoto: '/images/founder/kashif-hussain-keynote.jpg',
     linkedin: '' as string, // Hidden until official LinkedIn URL is provided
     disclaimer:
       'Founder background — represents professional experience prior to establishing Pulse41, presented separately from Pulse41 company history.',

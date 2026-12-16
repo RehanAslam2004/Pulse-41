@@ -2,13 +2,13 @@ import type { Metadata } from 'next'
 import { AboutPageClient } from '@/components/pages/AboutPageClient'
 
 export const metadata: Metadata = {
-  title: 'About Pulse41',
+  title: 'About Pulse41 — Company Profile & Capabilities',
   description:
-    'Pulse41 is a US-focused technology and business solutions company with a presence in Frisco, Texas and operational capabilities in Pakistan.',
+    'Explore the complete Pulse41 company profile: US-focused software development, AI automation, digital marketing, and operational delivery with a presence in Frisco, Texas and operations in Pakistan. Download the full PDF brochure.',
   openGraph: {
     title: 'About Pulse41 | Technology. AI. Business Growth.',
     description:
-      'Combining US market experience, technical expertise, sales capabilities, and global operations to help businesses grow and scale.',
+      'Complete company profile, leadership, 9 business divisions, and 1-click downloadable PDF brochure.',
   },
 }
 

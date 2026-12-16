@@ -314,9 +314,11 @@ export default function Timeline({
               {/* Header Block Anchoring the Left of the Continuous Rail */}
               <div className="relative h-full w-[300px] lg:w-[340px] shrink-0 mr-8 select-none">
                 <div className="absolute left-0 right-4 bottom-[calc(50%+26px)]">
-                  <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#2563EB] mb-3">
-                    {subtitle}
-                  </div>
+                  {subtitle && (
+                    <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#2563EB] mb-3">
+                      {subtitle}
+                    </div>
+                  )}
                   <h2
                     id="our-process-heading"
                     className="text-3xl lg:text-4xl font-extrabold text-[#0F172A] leading-[1.06] tracking-tight m-0"
@@ -352,9 +354,11 @@ export default function Timeline({
       {/* ── MOBILE VERTICAL BLUE LIGHT-RAY TIMELINE (< md) ────────────── */}
       <div className="relative md:hidden px-4 py-14">
         <div className="mb-8">
-          <div className="text-xs font-bold uppercase tracking-[0.18em] text-[#2563EB] mb-2">
-            {subtitle}
-          </div>
+          {subtitle && (
+            <div className="text-xs font-bold uppercase tracking-[0.18em] text-[#2563EB] mb-2">
+              {subtitle}
+            </div>
+          )}
           <h2 className="text-3xl font-extrabold text-[#0F172A] leading-tight tracking-tight mb-3">
             {title}
           </h2>
